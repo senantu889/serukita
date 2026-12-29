@@ -33,6 +33,9 @@
   #papan.polos div::before, #papan.polos div::after { display:none; }
   .riwayat { background:#2e2470; border-radius:10px; padding:10px; margin:8px 0; }
   .aksi { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  #papan div.pilih { box-shadow:inset 0 0 0 4px #ffd43b; }
+  #papan div.boleh { background-image:radial-gradient(circle,rgba(0,150,0,.75) 22%,transparent 24%); }
+  #papan div.boleh span { text-shadow:0 0 8px #0f0,0 0 8px #0f0; }
 </style>
 </head>
 <body>
@@ -54,9 +57,9 @@
     </details>
   </div>
 
-  <div class="baris"><div>Pemain hitam<small>Bidak dimakan: -</small></div><div class="jam">10:00</div></div>
+  <div class="baris"><div>Pemain hitam<small>Bidak dimakan: -</small></div><div class="jam" id="jamhitam">10:00</div></div>
   <div id="papan"></div>
-  <div class="baris"><div>Pemain putih<small>Bidak dimakan: -</small></div><div class="jam putihjalan">10:00</div></div>
+  <div class="baris"><div>Pemain putih<small>Bidak dimakan: -</small></div><div class="jam putihjalan" id="jamputih">10:00</div></div>
 
   <div class="riwayat">Riwayat langkah: belum ada</div>
   <div class="aksi">
@@ -101,33 +104,110 @@
     if (atur.getar && navigator.vibrate) navigator.vibrate(40);
   }
 
-  document.querySelectorAll('.aksi button').forEach(function (b) {
-    b.onclick = function () {
-      document.getElementById('pesan').textContent = b.textContent + ': segera hadir';
+  const pesan=document.getElementById('pesan');
+  // ATURAN
+  const N=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
+  const L=[[1,0],[-1,0],[0,1],[0,-1]], D=[[1,1],[1,-1],[-1,1],[-1,-1]];
+  const arah={N:N,B:D,R:L,Q:L.concat(D),K:L.concat(D)};
+  const di=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
+  function awal(){
+    const u='RNBQKBNR', p=Array(64).fill('');
+    for(let c=0;c<8;c++){p[c]='b'+u[c];p[8+c]='bP';p[48+c]='wP';p[56+c]='w'+u[c];}
+    return {p:p,giliran:'w',rokade:{0:true,4:true,7:true,56:true,60:true,63:true},ep:-1};
+  }
+  function sasaran(p,dari){
+    const warna=p[dari][0], j=p[dari][1], r=dari>>3, c=dari%8, h=[];
+    if(j==='P'){
+      const m=warna==='w'?-1:1;
+      if(di(r+m,c)&&!p[dari+8*m]){h.push(dari+8*m); if(r===(warna==='w'?6:1)&&!p[dari+16*m])h.push(dari+16*m);}
+      for(const k of [-1,1]) if(di(r+m,c+k)){const t=(r+m)*8+c+k; if(p[t]&&p[t][0]!==warna)h.push(t);}
+      return h;
+    }
+    for(const [a,b] of arah[j]){
+      let y=r+a,x=c+b;
+      while(di(y,x)){
+        const t=y*8+x;
+        if(p[t][0]!==warna)h.push(t);
+        if(p[t]||j==='N'||j==='K')break;
+        y+=a;x+=b;
+      }
+    }
+    return h;
+  }
+  function diserang(p,kotak,oleh){
+    return p.some((b,i)=>{
+      if(b[0]!==oleh)return false;
+      if(b[1]==='P')return (kotak>>3)===(i>>3)+(oleh==='w'?-1:1)&&Math.abs(kotak%8-i%8)===1;
+      return sasaran(p,i).includes(kotak);
+    });
+  }
+  const lawan=w=>w==='w'?'b':'w';
+  function skak(p,w){return diserang(p,p.indexOf(w+'K'),lawan(w));}
+  function jalan(s,dari,ke){
+    const p=s.p.slice(), b=p[dari], rokade=Object.assign({},s.rokade);
+    let ep=-1;
+    if(b[1]==='P'&&ke===s.ep)p[ke+(b[0]==='w'?8:-8)]='';
+    if(b[1]==='P'&&Math.abs(ke-dari)===16)ep=(ke+dari)/2;
+    if(b[1]==='K'&&ke-dari===2){p[dari+1]=p[dari+3];p[dari+3]='';}
+    if(b[1]==='K'&&dari-ke===2){p[dari-1]=p[dari-4];p[dari-4]='';}
+    p[ke]=b;p[dari]='';
+    if(b[1]==='P'&&(ke<8||ke>55))p[ke]=b[0]+'Q';
+    delete rokade[dari];delete rokade[ke];
+    return {p:p,giliran:lawan(s.giliran),rokade:rokade,ep:ep};
+  }
+  function sah(s,dari){
+    const p=s.p, b=p[dari], w=b[0], h=sasaran(p,dari);
+    if(b[1]==='P'&&s.ep>=0&&(s.ep>>3)===(dari>>3)+(w==='w'?-1:1)&&Math.abs(s.ep%8-dari%8)===1)h.push(s.ep);
+    if(b[1]==='K'&&s.rokade[dari]&&!skak(p,w)){
+      if(s.rokade[dari+3]&&p[dari+3]===w+'R'&&!p[dari+1]&&!p[dari+2]&&!diserang(p,dari+1,lawan(w)))h.push(dari+2);
+      if(s.rokade[dari-4]&&p[dari-4]===w+'R'&&!p[dari-1]&&!p[dari-2]&&!p[dari-3]&&!diserang(p,dari-1,lawan(w)))h.push(dari-2);
+    }
+    return h.filter(ke=>!skak(jalan(s,dari,ke).p,w));
+  }
+  // AKHIR ATURAN
+  const simbol={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
+  let s=awal(), pilih=-1, tujuan=[];
+  const kotak=[];
+  for(let i=0;i<64;i++){
+    const k=document.createElement('div');
+    k.className=((i>>3)+i%8)%2===0?'terang':'gelap';
+    if(i%8===0)k.dataset.angka=8-(i>>3);
+    if(i>55)k.dataset.huruf='abcdefgh'[i%8];
+    k.onclick=()=>sentuh(i);
+    papan.appendChild(k);kotak.push(k);
+  }
+  function gambar(){
+    kotak.forEach((k,i)=>{
+      k.textContent='';
+      k.classList.toggle('pilih',i===pilih);
+      k.classList.toggle('boleh',tujuan.includes(i));
+      if(s.p[i]){
+        const b=document.createElement('span');
+        b.className=s.p[i][0]==='w'?'putih':'hitam';
+        b.textContent=simbol[s.p[i][1]]+'\uFE0E';
+        k.appendChild(b);
+      }
+    });
+    document.getElementById('jamputih').classList.toggle('putihjalan',s.giliran==='w');
+    document.getElementById('jamhitam').classList.toggle('putihjalan',s.giliran==='b');
+    const nama=s.giliran==='w'?'Putih':'Hitam';
+    const ada=s.p.some((b,i)=>b[0]===s.giliran&&sah(s,i).length);
+    const cek=skak(s.p,s.giliran);
+    pesan.textContent=!ada?(cek?'Skakmat! '+nama+' kalah':'Remis (pat)'):(cek?'Skak! ':'')+'Giliran '+nama;
+  }
+  function sentuh(i){
+    if(tujuan.includes(i)){s=jalan(s,pilih,i);pilih=-1;tujuan=[];efek();}
+    else if(s.p[i][0]===s.giliran){pilih=i;tujuan=sah(s,i);}
+    else{pilih=-1;tujuan=[];}
+    gambar();
+  }
+  document.querySelectorAll('.aksi button').forEach(b=>{
+    b.onclick=()=>{
+      if(b.textContent==='Game baru'){s=awal();pilih=-1;tujuan=[];gambar();}
+      else pesan.textContent=b.textContent+': segera hadir';
     };
   });
-
-  const belakang = ['♜','♞','♝','♛','♚','♝','♞','♜'];
-  for (let baris = 0; baris < 8; baris++) {
-    for (let kolom = 0; kolom < 8; kolom++) {
-      const kotak = document.createElement('div');
-      kotak.className = (baris + kolom) % 2 === 0 ? 'terang' : 'gelap';
-      let bidak = '';
-      if (baris === 0 || baris === 7) bidak = belakang[kolom];
-      if (baris === 1 || baris === 6) bidak = '♟';
-      if (bidak) {
-        const b = document.createElement('span');
-        b.className = baris < 2 ? 'hitam' : 'putih';
-        b.textContent = bidak + '\uFE0E';
-        kotak.appendChild(b);
-      }
-      if (kolom === 0) kotak.dataset.angka = 8 - baris;
-      if (baris === 7) kotak.dataset.huruf = 'abcdefgh'[kolom];
-      kotak.onclick = efek;
-      papan.appendChild(kotak);
-    }
-  }
-  terapkan();
+  terapkan();gambar();
 </script>
 </body>
 </html>
