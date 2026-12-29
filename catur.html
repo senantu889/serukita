@@ -1,1 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catur - Serukita</title>
+<style>
+  body { margin:0; padding:16px; background:#1b1446; color:#fff; font-family:system-ui,sans-serif; text-align:center; }
+  h1 { color:#ffd43b; }
+  a { color:#fff; }
+  #papan { display:grid; grid-template-columns:repeat(8,1fr); max-width:420px; margin:16px auto; }
+  #papan div { aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:9vw; }
+  .terang { background:#d9b877; }
+  .gelap { background:#7a5530; }
+  .putih { color:#fff; text-shadow:0 0 3px #000; }
+  .hitam { color:#000; }
+  @media (min-width:452px) { #papan div { font-size:40px; } }
+</style>
+</head>
+<body>
+<a href="index.html">← Kembali</a>
+<h1>Catur</h1>
+<div id="papan"></div>
 
+<script>
+  const papan = document.getElementById('papan');
+  const belakang = ['♜','♞','♝','♛','♚','♝','♞','♜'];
+  for (let baris = 0; baris < 8; baris++) {
+    for (let kolom = 0; kolom < 8; kolom++) {
+      const kotak = document.createElement('div');
+      kotak.className = (baris + kolom) % 2 === 0 ? 'terang' : 'gelap';
+      let bidak = '';
+      if (baris === 0 || baris === 7) bidak = belakang[kolom];
+      if (baris === 1 || baris === 6) bidak = '♟';
+      if (bidak) {
+        const b = document.createElement('span');
+        b.className = baris < 2 ? 'hitam' : 'putih';
+        b.textContent = bidak + '\uFE0E';
+        kotak.appendChild(b);
+      }
+      papan.appendChild(kotak);
+    }
+  }
+</script>
+</body>
+</html>
