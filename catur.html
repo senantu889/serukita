@@ -15,6 +15,10 @@
   .putih { color:#fff; text-shadow:0 0 3px #000; }
   .hitam { color:#000; }
   @media (min-width:452px) { #papan div { font-size:40px; } }
+  #papan div { position:relative; }
+  #papan div::before, #papan div::after { position:absolute; font-size:11px; color:#000; }
+  #papan div::before { content:attr(data-angka); top:1px; left:2px; }
+  #papan div::after { content:attr(data-huruf); bottom:1px; right:2px; }
 </style>
 </head>
 <body>
@@ -38,6 +42,8 @@
         b.textContent = bidak + '\uFE0E';
         kotak.appendChild(b);
       }
+            if (kolom === 0) kotak.dataset.angka = 8 - baris;
+      if (baris === 7) kotak.dataset.huruf = 'abcdefgh'[kolom];
       papan.appendChild(kotak);
     }
   }
