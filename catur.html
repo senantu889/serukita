@@ -5,41 +5,108 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catur - Serukita</title>
 <style>
-  body { margin:0; padding:16px; background:#1b1446; color:#fff; font-family:system-ui,sans-serif; text-align:center; }
-  h1 { color:#ffd43b; }
-  a { color:#fff; }
-  #papan { display:grid; grid-template-columns:repeat(8,1fr); max-width:420px; margin:16px auto; }
-  #papan div { aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:9vw; }
-    .terang { background:var(--terang, #d9b877); }
-  .gelap { background:var(--gelap, #7a5530); }
-  #warna button { border:2px solid #fff; border-radius:20px; padding:8px 14px; color:#fff; font:inherit; margin:3px; }
-    #papan span { font-size:1.2em; line-height:1; }
-  .putih { color:#fff; text-shadow:-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 3px 4px #000; }
-  .hitam { color:#111; text-shadow:-1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff, 0 3px 4px #000; }
-  
-  @media (min-width:452px) { #papan div { font-size:40px; } }
-  #papan div { position:relative; }
-    #papan div::before, #papan div::after { position:absolute; font-size:14px; font-weight:bold; line-height:1; color:#fff; text-shadow:0 0 3px #000, 0 0 3px #000; }
+  body { margin:0; padding:12px; background:#1b1446; color:#fff; font-family:system-ui,sans-serif; }
+  main { max-width:420px; margin:0 auto; }
+  a { color:#fff; text-decoration:none; }
+  .baris { display:flex; justify-content:space-between; align-items:center; margin:8px 0; }
+  .jam { background:#2e2470; border-radius:8px; padding:6px 12px; font-size:20px; }
+  .putihjalan { background:#c2410c; }
+  small { display:block; color:#c5bfff; }
+  summary { list-style:none; text-align:right; font-size:24px; }
+  summary::-webkit-details-marker { display:none; }
+  .menu { background:#2e2470; border-radius:12px; padding:12px; }
+  label { display:block; margin:12px 0; }
+  button { border:0; border-radius:10px; padding:10px; background:#2e2470; color:#fff; font:inherit; }
+  .menu button { border:2px solid #fff; border-radius:20px; margin:3px 0; }
+  .atas { position:relative; }
+  details { position:absolute; right:0; top:0; z-index:2; }
+  details[open] { width:260px; }
+  #papan { display:grid; grid-template-columns:repeat(8,1fr); }
+  #papan div { position:relative; aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:min(11vw,48px); line-height:1; }
+  .terang { background:var(--terang,#d9b877); }
+  .gelap { background:var(--gelap,#7a5530); }
+  .putih { color:#fff; text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 3px 4px #000; }
+  .hitam { color:#111; text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 3px 4px #000; }
+  #papan div::before, #papan div::after { position:absolute; font:bold 13px/1 system-ui; color:#fff; text-shadow:0 0 3px #000,0 0 3px #000; }
   #papan div::before { content:attr(data-angka); top:1px; left:2px; }
   #papan div::after { content:attr(data-huruf); bottom:1px; right:2px; }
+  #papan.polos div::before, #papan.polos div::after { display:none; }
+  .riwayat { background:#2e2470; border-radius:10px; padding:10px; margin:8px 0; }
+  .aksi { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 </style>
 </head>
 <body>
-<a href="index.html">← Kembali</a>
-<h1>Catur</h1>
-<div id="papan"></div>
-  <div id="warna">
-  <button style="background:#7a5530" onclick="ganti('#d9b877','#7a5530')">Kayu</button>
-  <button style="background:#4a7a3a" onclick="ganti('#eeeed2','#4a7a3a')">Hijau</button>
-  <button style="background:#3b6ea5" onclick="ganti('#dee3e6','#3b6ea5')">Biru</button>
-  <button style="background:#6b4fa8" onclick="ganti('#e5dbff','#6b4fa8')">Ungu</button>
-</div>
-  function ganti(terang, gelap) {
-    document.body.style.setProperty('--terang', terang);
-    document.body.style.setProperty('--gelap', gelap);
-  }
+<main>
+  <div class="atas">
+    <div class="baris"><a href="index.html">← Catur</a></div>
+    <details>
+      <summary>⚙️</summary>
+      <div class="menu">
+        <div>Warna papan</div>
+        <button style="background:#7a5530" onclick="ganti('#d9b877','#7a5530')">Kayu</button>
+        <button style="background:#4a7a3a" onclick="ganti('#eeeed2','#4a7a3a')">Hijau</button>
+        <button style="background:#3b6ea5" onclick="ganti('#dee3e6','#3b6ea5')">Biru</button>
+        <button style="background:#6b4fa8" onclick="ganti('#e5dbff','#6b4fa8')">Ungu</button>
+        <label><input type="checkbox" id="suara"> Suara</label>
+        <label><input type="checkbox" id="getar"> Getar</label>
+        <label><input type="checkbox" id="koordinat"> Koordinat</label>
+      </div>
+    </details>
+  </div>
+
+  <div class="baris"><div>Pemain hitam<small>Bidak dimakan: -</small></div><div class="jam">10:00</div></div>
+  <div id="papan"></div>
+  <div class="baris"><div>Pemain putih<small>Bidak dimakan: -</small></div><div class="jam putihjalan">10:00</div></div>
+
+  <div class="riwayat">Riwayat langkah: belum ada</div>
+  <div class="aksi">
+    <button>Game baru</button><button>Batalkan langkah</button>
+    <button>Petunjuk</button><button>Putar papan</button>
+  </div>
+  <p id="pesan" aria-live="polite"></p>
+</main>
+
 <script>
   const papan = document.getElementById('papan');
+  let atur = { terang:'#d9b877', gelap:'#7a5530', suara:true, getar:true, koordinat:true };
+  try { Object.assign(atur, JSON.parse(localStorage.getItem('serukita-catur'))); } catch (e) {}
+
+  function terapkan() {
+    document.body.style.setProperty('--terang', atur.terang);
+    document.body.style.setProperty('--gelap', atur.gelap);
+    papan.classList.toggle('polos', !atur.koordinat);
+    try { localStorage.setItem('serukita-catur', JSON.stringify(atur)); } catch (e) {}
+  }
+  function ganti(terang, gelap) {
+    atur.terang = terang;
+    atur.gelap = gelap;
+    terapkan();
+  }
+  ['suara','getar','koordinat'].forEach(function (nama) {
+    const c = document.getElementById(nama);
+    c.checked = atur[nama];
+    c.onchange = function () { atur[nama] = c.checked; terapkan(); };
+  });
+
+  let audio;
+  function efek() {
+    if (atur.suara) {
+      audio = audio || new AudioContext();
+      const nada = audio.createOscillator();
+      nada.frequency.value = 500;
+      nada.connect(audio.destination);
+      nada.start();
+      nada.stop(audio.currentTime + 0.08);
+    }
+    if (atur.getar && navigator.vibrate) navigator.vibrate(40);
+  }
+
+  document.querySelectorAll('.aksi button').forEach(function (b) {
+    b.onclick = function () {
+      document.getElementById('pesan').textContent = b.textContent + ': segera hadir';
+    };
+  });
+
   const belakang = ['♜','♞','♝','♛','♚','♝','♞','♜'];
   for (let baris = 0; baris < 8; baris++) {
     for (let kolom = 0; kolom < 8; kolom++) {
@@ -54,11 +121,13 @@
         b.textContent = bidak + '\uFE0E';
         kotak.appendChild(b);
       }
-            if (kolom === 0) kotak.dataset.angka = 8 - baris;
+      if (kolom === 0) kotak.dataset.angka = 8 - baris;
       if (baris === 7) kotak.dataset.huruf = 'abcdefgh'[kolom];
+      kotak.onclick = efek;
       papan.appendChild(kotak);
     }
   }
+  terapkan();
 </script>
 </body>
 </html>
