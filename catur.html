@@ -10,8 +10,9 @@
   a { color:#fff; }
   #papan { display:grid; grid-template-columns:repeat(8,1fr); max-width:420px; margin:16px auto; }
   #papan div { aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:9vw; }
-  .terang { background:#d9b877; }
-  .gelap { background:#7a5530; }
+    .terang { background:var(--terang, #d9b877); }
+  .gelap { background:var(--gelap, #7a5530); }
+  #warna button { border:2px solid #fff; border-radius:20px; padding:8px 14px; color:#fff; font:inherit; margin:3px; }
     #papan span { font-size:1.2em; line-height:1; }
   .putih { color:#fff; text-shadow:-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 3px 4px #000; }
   .hitam { color:#111; text-shadow:-1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff, 0 3px 4px #000; }
@@ -27,7 +28,16 @@
 <a href="index.html">← Kembali</a>
 <h1>Catur</h1>
 <div id="papan"></div>
-
+  <div id="warna">
+  <button style="background:#7a5530" onclick="ganti('#d9b877','#7a5530')">Kayu</button>
+  <button style="background:#4a7a3a" onclick="ganti('#eeeed2','#4a7a3a')">Hijau</button>
+  <button style="background:#3b6ea5" onclick="ganti('#dee3e6','#3b6ea5')">Biru</button>
+  <button style="background:#6b4fa8" onclick="ganti('#e5dbff','#6b4fa8')">Ungu</button>
+</div>
+  function ganti(terang, gelap) {
+    document.body.style.setProperty('--terang', terang);
+    document.body.style.setProperty('--gelap', gelap);
+  }
 <script>
   const papan = document.getElementById('papan');
   const belakang = ['♜','♞','♝','♛','♚','♝','♞','♜'];
