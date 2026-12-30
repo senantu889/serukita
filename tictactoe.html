@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tic-tac-toe - Serukita</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#1b1446">
+<style>
+  body { margin:0; padding:16px; background:#1b1446; color:#fff; font-family:system-ui,sans-serif; text-align:center; touch-action:manipulation; user-select:none; }
+  main { max-width:380px; margin:0 auto; }
+  a { color:#fff; text-decoration:none; }
+  h1 { color:#ffd43b; margin:8px 0; }
+  select, button.utama { font:inherit; padding:12px; border-radius:24px; border:0; width:100%; }
+  button.utama { background:#c2410c; color:#fff; }
+  .skor { display:flex; justify-content:space-between; margin:14px 0; }
+  #papan { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  #papan button { aspect-ratio:1; font:bold 64px/1 system-ui; border:0; border-radius:14px; background:#0f766e; color:#fff; }
+  #papan button.x { color:#ffd43b; }
+  #papan button.menang { background:#c2410c; }
+  #pesan { min-height:28px; font-size:20px; margin:12px 0; }
+  details { background:#2e2470; border-radius:12px; padding:12px; margin-top:12px; text-align:left; }
+  label { display:block; margin:10px 0; }
+</style>
+</head>
+<body>
+<main>
+  <div style="text-align:left"><a href="index.html">← Serukita</a></div>
+  <h1>Tic-tac-toe</h1>
+  <select id="lawan">
+    <option value="teman">Lawan teman (1 HP)</option>
+    <option value="mudah">Komputer: mudah</option>
+    <option value="sulit">Komputer: tidak terkalahkan</option>
+  </select>
+  <div class="skor"><span id="sx"></span><span id="seri"></span><span id="so"></span></div>
+  <div id="papan"></div>
+  <div id="pesan" aria-live="polite"></div>
+  <button class="utama" id="lagi">Main lagi</button>
+  <details>
+    <summary>📖 Cara bermain</summary>
+    <p>Dua pemain bergantian mengisi kotak: satu memakai <b>✕</b>, satu memakai <b>◯</b>. ✕ jalan duluan.</p>
+    <p>Yang lebih dulu membuat <b>3 tanda sejajar</b> (mendatar, tegak, atau miring) menang. Kalau 9 kotak penuh tanpa 3 sejajar, hasilnya seri.</p>
+    <p>Tips: ambil kotak tengah, lalu sudut, dan halangi lawan yang sudah punya 2 sejajar.</p>
+  </details>
+  <details>
+    <summary>⚙️ Pengaturan</summary>
+    <label><input type="checkbox" id="suara" checked> Suara</label>
+    <label><input type="checkbox" id="getar" checked> Getar</label>
+  </details>
+</main>
+<script>
+  const $=id=>document.getElementById(id);
+  const GARIS=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  let isi, giliran, selesai, skor={X:0,O:0,seri:0}, tunggu, audio;
+  const kotak=[...Array(9)].map((_,i)=>{
+    const b=document.createElement('button');
+    b.onclick=()=>{if(!($('lawan').value!=='teman'&&giliran==='O'))jalan(i);};
+    $('papan').appendChild(b);return b;
+  });
+  const pemenang=p=>GARIS.find(g=>p[g[0]]&&p[g[0]]===p[g[1]]&&p[g[0]]===p[g[2]]);
+  const kosong=p=>p.map((v,i)=>v?-1:i).filter(i=>i>=0);
+  function nilai(p,siapa){
+    if(pemenang(p))return -1-kosong(p).length;
+    if(!kosong(p).length)return 0;
+    return Math.max(...kosong(p).map(i=>{p[i]=siapa;const n=-nilai(p,siapa==='X'?'O':'X');p[i]='';return n;}));
+  }
+  function pilihan(p,level){
+    const k=kosong(p).sort(()=>Math.random()-0.5);
+    if(level==='mudah')return k[0];
+    let terbaik=k[0], top=-99;
+    for(const i of k){p[i]='O';const n=-nilai(p,'X');p[i]='';if(n>top){top=n;terbaik=i;}}
+    return terbaik;
+  }
+  function bunyi(){
+    if($('getar').checked&&navigator.vibrate)navigator.vibrate(30);
+    if(!$('suara').checked)return;
+    audio=audio||new AudioContext();
+    const n=audio.createOscillator();
+    n.frequency.value=giliran==='X'?600:400;
+    n.connect(audio.destination);n.start();n.stop(audio.currentTime+0.07);
+  }
+  function gambar(){
+    kotak.forEach((b,i)=>{b.textContent=isi[i]==='X'?'✕':isi[i]==='O'?'◯':'';b.className=isi[i]==='X'?'x':'';});
+    const g=pemenang(isi);
+    if(g)g.forEach(i=>kotak[i].classList.add('menang'));
+    const komp=$('lawan').value!=='teman';
+    $('sx').textContent='✕ '+(komp?'Anda':'Pemain 1')+': '+skor.X;
+    $('so').textContent='◯ '+(komp?'Komputer':'Pemain 2')+': '+skor.O;
+    $('seri').textContent='Seri: '+skor.seri;
+    const tanda=giliran==='X'?'✕':'◯';
+    $('pesan').textContent=g?tanda+' menang!':selesai?'Seri!':'Giliran '+tanda;
+  }
+  function jalan(i){
+    if(selesai||isi[i])return;
+    isi[i]=giliran;bunyi();
+    if(pemenang(isi)){selesai=true;skor[giliran]++;}
+    else if(!kosong(isi).length){selesai=true;skor.seri++;}
+    else giliran=giliran==='X'?'O':'X';
+    gambar();
+    if(!selesai&&giliran==='O'&&$('lawan').value!=='teman')tunggu=setTimeout(()=>jalan(pilihan(isi,$('lawan').value)),400);
+  }
+  function baru(){clearTimeout(tunggu);isi=Array(9).fill('');giliran='X';selesai=false;gambar();}
+  $('lagi').onclick=baru;
+  $('lawan').onchange=()=>{skor={X:0,O:0,seri:0};baru();};
+  baru();
+</script>
+</body>
+</html>
