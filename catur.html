@@ -42,6 +42,10 @@
   .pilihan { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:36px; }
   .pilihan label { margin:0; }
   select { width:100%; padding:8px; border-radius:8px; font:inherit; }
+  #papan div::before, #papan div::after { pointer-events:none; }
+  .pilihan label:last-child { grid-column:1 / -1; }
+  #notasi { background:#2e2470; border-radius:10px; padding:10px; margin:8px 0; max-height:90px; overflow:auto; white-space:pre-wrap; }
+  .aksi.tanpabatal button:last-child { display:none; }
 </style>
 </head>
 <body>
@@ -57,6 +61,7 @@
         <button style="background:#3b6ea5" onclick="ganti('#dee3e6','#3b6ea5')">Biru</button>
         <button style="background:#6b4fa8" onclick="ganti('#e5dbff','#6b4fa8')">Ungu</button>
         <label><input type="checkbox" id="otomatis"> Promosi otomatis jadi menteri</label>
+        <label><input type="checkbox" id="bolehbatal"> Izinkan batalkan langkah</label>
         <label><input type="checkbox" id="suara"> Suara</label>
         <label><input type="checkbox" id="getar"> Getar</label>
         <label><input type="checkbox" id="koordinat"> Koordinat</label>
@@ -64,29 +69,31 @@
     </details>
   </div>
 
-  <div class="pilihan"><label>Lawan<select id="lawan"></select></label><label>Waktu<select id="waktu"></select></label></div>
-  <div class="baris"><div><span id="namahitam">Pemain hitam</span><small>Bidak dimakan: -</small></div><div class="jam" id="jamhitam">10:00</div></div>
+  <div class="pilihan"><label>Lawan<select id="lawan"></select></label><label>Waktu<select id="waktu"></select></label><label>Warna Anda<select id="warna"><option value="w">Putih</option><option value="b">Hitam</option><option value="a">Acak</option></select></label></div>
+  <div class="baris"><div><span id="namahitam">Pemain hitam</span><small id="makanb"></small></div><div class="jam" id="jamhitam">10:00</div></div>
   <div id="papan"></div>
   <div id="promosi" hidden></div>
-  <div class="baris"><div>Pemain putih<small>Bidak dimakan: -</small></div><div class="jam putihjalan" id="jamputih">10:00</div></div>
+  <div class="baris"><div><span id="namaputih">Pemain putih</span><small id="makanw"></small></div><div class="jam putihjalan" id="jamputih">10:00</div></div>
 
   <div class="riwayat">-</div>
+  <div id="notasi"></div>
   <div class="aksi">
     <button>Game baru</button><button>Batalkan langkah</button>
-    <button>Petunjuk</button><button>Putar papan</button>
+    
   </div>
   <p id="pesan" aria-live="polite"></p>
 </main>
 
 <script>
   const papan = document.getElementById('papan');
-  let atur = { terang:'#d9b877', gelap:'#7a5530', suara:true, getar:true, koordinat:true, otomatis:false };
+  let atur = { terang:'#d9b877', gelap:'#7a5530', suara:true, getar:true, koordinat:true, otomatis:false, bolehbatal:true };
   try { Object.assign(atur, JSON.parse(localStorage.getItem('serukita-catur'))); } catch (e) {}
 
   function terapkan() {
     document.body.style.setProperty('--terang', atur.terang);
     document.body.style.setProperty('--gelap', atur.gelap);
     papan.classList.toggle('polos', !atur.koordinat);
+    document.querySelector('.aksi').classList.toggle('tanpabatal', !atur.bolehbatal);
     try { localStorage.setItem('serukita-catur', JSON.stringify(atur)); } catch (e) {}
   }
   function ganti(terang, gelap) {
@@ -94,7 +101,7 @@
     atur.gelap = gelap;
     terapkan();
   }
-  ['suara','getar','koordinat','otomatis'].forEach(function (nama) {
+  ['suara','getar','koordinat','otomatis','bolehbatal'].forEach(function (nama) {
     const c = document.getElementById(nama);
     c.checked = atur[nama];
     c.onchange = function () { atur[nama] = c.checked; terapkan(); };
@@ -189,8 +196,10 @@
   function baru(){
     versi++;pilih=-1;tujuan=[];$('promosi').hidden=true;
     const t=WAKTU[$('waktu').value][1]*1000;
-    g={s:awal(),w:t,b:t,sejak:0,mode:$('waktu').value,lawan:+$('lawan').value,selesai:''};
-    simpan();gambar();
+    g={s:awal(),w:t,b:t,sejak:0,mode:$('waktu').value,lawan:+$('lawan').value,selesai:'',lalu:[],makan:{w:'',b:''},pilihan:$('warna').value,riwayat:[]};
+    g.warna=g.pilihan==='a'?(Math.random()<0.5?'w':'b'):g.pilihan;
+    g.balik=g.warna==='b';
+    simpan();gambar();giliranKomputer();
   }
   function simpan(){try{localStorage.setItem('serukita-game',JSON.stringify(g));}catch(e){}}
   function sisa(c){return Math.max(0,g[c]-(g.sejak&&!g.selesai&&g.s.giliran===c?Date.now()-g.sejak:0));}
@@ -216,12 +225,15 @@
   for(let i=0;i<64;i++){
     const k=document.createElement('div');
     k.className=((i>>3)+i%8)%2===0?'terang':'gelap';
-    if(i%8===0)k.dataset.angka=8-(i>>3);
-    if(i>55)k.dataset.huruf='abcdefgh'[i%8];
     k.onclick=()=>sentuh(i);
     papan.appendChild(k);kotak.push(k);
   }
   function gambar(){
+    susun();
+    const r=g.riwayat||[];
+    let teks='';
+    for(let i=0;i<r.length;i+=2)teks+=(i/2+1)+'. '+r[i]+' '+(r[i+1]||'')+'   ';
+    $('notasi').textContent=teks||'Riwayat langkah: belum ada';
     const s=g.s, raja=s.p.indexOf(s.giliran+'K'), cek=skak(s.p,s.giliran);
     kotak.forEach((k,i)=>{
       k.textContent='';
@@ -235,17 +247,61 @@
         k.appendChild(b);
       }
     });
-    $('namahitam').textContent=g.lawan<0?'Pemain hitam':'Komputer ('+LEVEL[g.lawan]+')';
+    for(const [c,id,nama] of [['w','namaputih','Pemain putih'],['b','namahitam','Pemain hitam']])
+      $(id).textContent=g.lawan>=0&&c!==(g.warna||'w')?'Komputer ('+LEVEL[g.lawan]+')':nama;
     pesan.textContent=g.selesai||'Giliran '+(s.giliran==='w'?'Putih':'Hitam');
     jam();
   }
+  function notasi(s,dari,ke,jadi,makan){
+    const b=s.p[dari], nama=t=>'abcdefgh'[t%8]+(8-(t>>3));
+    if(b[1]==='K'&&Math.abs(ke-dari)===2)return ke>dari?'O-O':'O-O-O';
+    if(b[1]==='P')return (makan?nama(dari)[0]+'x':'')+nama(ke)+(ke<8||ke>55?'='+(jadi||'Q'):'');
+    const kembar=s.p.map((x,i)=>i).filter(i=>i!==dari&&s.p[i]===b&&sah(s,i).includes(ke));
+    let beda='';
+    if(kembar.length){
+      if(!kembar.some(i=>i%8===dari%8))beda=nama(dari)[0];
+      else if(!kembar.some(i=>(i>>3)===(dari>>3)))beda=nama(dari)[1];
+      else beda=nama(dari);
+    }
+    return b[1]+beda+(makan?'x':'')+nama(ke);
+  }
   function pindah(dari,ke,jadi){
     const c=g.s.giliran, w=WAKTU[g.mode];
+    (g.lalu=g.lalu||[]).push({s:g.s,makan:Object.assign({},g.makan),pembukaan:g.pembukaan,riwayat:(g.riwayat||[]).slice()});
+    const korban=g.s.p[ke]||(g.s.p[dari][1]==='P'&&ke===g.s.ep?(c==='w'?'bP':'wP'):'');
+    g.makan=g.makan||{w:'',b:''};
+    if(korban)g.makan[c]+=simbol[korban[1]]+'\uFE0E';
     g[c]=w[3]?w[1]*1000:sisa(c)+w[2]*1000;
+    let tulis=notasi(g.s,dari,ke,jadi,!!korban);
     g.s=jalan(g.s,dari,ke,jadi);g.sejak=Date.now();
+    if(skak(g.s.p,g.s.giliran))tulis+=semua(g.s).length?'+':'#';
+    (g.riwayat=g.riwayat||[]).push(tulis);
     pilih=-1;tujuan=[];efek();
     if(!semua(g.s).length)g.selesai=skak(g.s.p,g.s.giliran)?'Skakmat! '+(c==='w'?'Putih':'Hitam')+' menang':'Remis (pat)';
     simpan();gambar();giliranKomputer();
+  }
+  function batal(){
+    if(!atur.bolehbatal)return;
+    if(!g.lalu||!g.lalu.some(x=>g.lawan<0||x.s.giliran===(g.warna||'w'))){pesan.textContent='Belum ada langkah';return;}
+    versi++;
+    const berjalan=g.s.giliran;g[berjalan]=sisa(berjalan);
+    let x=g.lalu.pop();
+    while(g.lawan>=0&&x.s.giliran!==(g.warna||'w')&&g.lalu.length)x=g.lalu.pop();
+    g.s=x.s;g.makan=x.makan;g.pembukaan=x.pembukaan;g.riwayat=x.riwayat||[];g.selesai='';g.sejak=Date.now();
+    pilih=-1;tujuan=[];$('promosi').hidden=true;
+    simpan();gambar();giliranKomputer();
+  }
+  function susun(){
+    const atas=$('jamhitam').parentNode, bawah=$('jamputih').parentNode;
+    papan.before(g.balik?bawah:atas);
+    $('promosi').after(g.balik?atas:bawah);
+    $('makanw').textContent='Bidak dimakan: '+((g.makan&&g.makan.w)||'-');
+    $('makanb').textContent='Bidak dimakan: '+((g.makan&&g.makan.b)||'-');
+    kotak.forEach((k,i)=>{
+      k.style.order=g.balik?63-i:i;
+      k.dataset.angka=i%8===(g.balik?7:0)?8-(i>>3):'';
+      k.dataset.huruf=(i>>3)===(g.balik?0:7)?'abcdefgh'[i%8]:'';
+    });
   }
   function tanya(dari,ke){
     const wadah=$('promosi');
@@ -258,8 +314,9 @@
     }
     wadah.hidden=false;
   }
+  function komputerJalan(){return g.lawan>=0&&g.s.giliran!==(g.warna||'w');}
   function sentuh(i){
-    if(g.selesai||!$('promosi').hidden||(g.lawan>=0&&g.s.giliran==='b'))return;
+    if(g.selesai||!$('promosi').hidden||komputerJalan())return;
     if(tujuan.includes(i)){
       if(g.s.p[pilih][1]==='P'&&(i<8||i>55)&&!atur.otomatis){tanya(pilih,i);return;}
       pindah(pilih,i);return;
@@ -324,11 +381,11 @@
     return terbaik;
   }
   function giliranKomputer(){
-    if(g.selesai||g.lawan<0||g.s.giliran!=='b')return;
+    if(g.selesai||!komputerJalan())return;
     const v=versi;
     setTimeout(()=>{
       if(v!==versi)return;
-      const m=pikir(g.s,g.lawan,Math.min(3000,sisa('b')/20+100));
+      const m=pikir(g.s,g.lawan,Math.min(3000,sisa(g.s.giliran)/20+100));
       pindah(m[0],m[1]);
     },400);
   }
@@ -337,15 +394,15 @@
   document.querySelectorAll('.aksi button').forEach(b=>{
     b.onclick=()=>{
       if(b.textContent==='Game baru')baru();
-      else pesan.textContent=b.textContent+': segera hadir';
+      else batal();
     };
   });
-  $('waktu').onchange=$('lawan').onchange=baru;
+  $('waktu').onchange=$('lawan').onchange=$('warna').onchange=baru;
   terapkan();
   let lama=null;
   try{lama=JSON.parse(localStorage.getItem('serukita-game'));}catch(e){}
-  if(lama&&WAKTU[lama.mode]){g=lama;$('waktu').value=g.mode;$('lawan').value=g.lawan;gambar();giliranKomputer();}
-  else{$('waktu').value='r10';baru();}
+  if(lama&&WAKTU[lama.mode]){g=lama;$('waktu').value=g.mode;$('lawan').value=g.lawan;$('warna').value=g.pilihan||'w';gambar();giliranKomputer();}
+  else{$('waktu').value='r10';$('lawan').value=-1;$('warna').value='w';baru();}
   setInterval(jam,250);
 </script>
 <script>
@@ -383,5 +440,6 @@
   gambar();
 })();
 </script>
+<script src="analisa.js"></script>
 </body>
 </html>
