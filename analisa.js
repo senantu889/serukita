@@ -3,7 +3,7 @@
   const wadah=document.createElement('div');
   wadah.style.cssText='background:#2e2470;border-radius:10px;padding:10px;margin:8px 0;text-align:center';
   wadah.innerHTML='<button id="mulaiA" style="border:2px solid #fff">🔍 Analisa permainan</button><div id="hasilA"></div><div id="navA" hidden><button>⏮</button> <button>◀</button> <button>▶</button> <button>Tutup</button></div><small>Mesin: <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js</a> (GPLv3)</small>';
-  document.querySelector('.aksi').after(wadah);
+  document.querySelector('.riwayat').before(wadah);
   const gaya=document.createElement('style');
   gaya.textContent='body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}'+
     '#papan{container-type:inline-size;aspect-ratio:1;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr))}'+
