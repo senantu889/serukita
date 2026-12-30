@@ -348,5 +348,357 @@
   else{$('waktu').value='r10';baru();}
   setInterval(jam,250);
 </script>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catur - Serukita</title>
+<style>
+  body { margin:0; padding:12px; background:#1b1446; color:#fff; font-family:system-ui,sans-serif; }
+  main { max-width:420px; margin:0 auto; }
+  a { color:#fff; text-decoration:none; }
+  .baris { display:flex; justify-content:space-between; align-items:center; margin:8px 0; }
+  .jam { background:#2e2470; border-radius:8px; padding:6px 12px; font-size:20px; }
+  .putihjalan { background:#c2410c; }
+  small { display:block; color:#c5bfff; }
+  summary { list-style:none; text-align:right; font-size:24px; }
+  summary::-webkit-details-marker { display:none; }
+  .menu { background:#2e2470; border-radius:12px; padding:12px; }
+  label { display:block; margin:12px 0; }
+  button { border:0; border-radius:10px; padding:10px; background:#2e2470; color:#fff; font:inherit; }
+  .menu button { border:2px solid #fff; border-radius:20px; margin:3px 0; }
+  .atas { position:relative; }
+  details { position:absolute; right:0; top:0; z-index:2; }
+  details[open] { width:260px; }
+  #papan { display:grid; grid-template-columns:repeat(8,1fr); }
+  #papan div { position:relative; aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:min(11vw,48px); line-height:1; }
+  .terang { background:var(--terang,#d9b877); }
+  .gelap { background:var(--gelap,#7a5530); }
+  .putih { color:#fff; text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 3px 4px #000; }
+  .hitam { color:#111; text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 3px 4px #000; }
+  #papan div::before, #papan div::after { position:absolute; font:bold 13px/1 system-ui; color:#fff; text-shadow:0 0 3px #000,0 0 3px #000; }
+  #papan div::before { content:attr(data-angka); top:1px; left:2px; }
+  #papan div::after { content:attr(data-huruf); bottom:1px; right:2px; }
+  #papan.polos div::before, #papan.polos div::after { display:none; }
+  .riwayat { background:#2e2470; border-radius:10px; padding:10px; margin:8px 0; }
+  .aksi { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  #papan div.pilih { box-shadow:inset 0 0 0 4px #ffd43b; }
+  #papan div.boleh { background-image:radial-gradient(circle,rgba(0,150,0,.75) 22%,transparent 24%); }
+  #papan div.boleh span { text-shadow:0 0 8px #0f0,0 0 8px #0f0; }
+  #promosi { background:#2e2470; border-radius:10px; padding:10px; margin-top:8px; }
+  #promosi button { border:2px solid #fff; margin:4px; }
+  #papan div.skak { background:#e03131; box-shadow:inset 0 0 0 4px #ffd43b; }
+  .pilihan { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:36px; }
+  .pilihan label { margin:0; }
+  select { width:100%; padding:8px; border-radius:8px; font:inherit; }
+</style>
+</head>
+<body>
+<main>
+  <div class="atas">
+    <div class="baris"><a href="index.html">← Catur</a></div>
+    <details>
+      <summary>⚙️</summary>
+      <div class="menu">
+        <div>Warna papan</div>
+        <button style="background:#7a5530" onclick="ganti('#d9b877','#7a5530')">Kayu</button>
+        <button style="background:#4a7a3a" onclick="ganti('#eeeed2','#4a7a3a')">Hijau</button>
+        <button style="background:#3b6ea5" onclick="ganti('#dee3e6','#3b6ea5')">Biru</button>
+        <button style="background:#6b4fa8" onclick="ganti('#e5dbff','#6b4fa8')">Ungu</button>
+        <label><input type="checkbox" id="otomatis"> Promosi otomatis jadi menteri</label>
+        <label><input type="checkbox" id="suara"> Suara</label>
+        <label><input type="checkbox" id="getar"> Getar</label>
+        <label><input type="checkbox" id="koordinat"> Koordinat</label>
+      </div>
+    </details>
+  </div>
+
+  <div class="pilihan"><label>Lawan<select id="lawan"></select></label><label>Waktu<select id="waktu"></select></label></div>
+  <div class="baris"><div><span id="namahitam">Pemain hitam</span><small>Bidak dimakan: -</small></div><div class="jam" id="jamhitam">10:00</div></div>
+  <div id="papan"></div>
+  <div id="promosi" hidden></div>
+  <div class="baris"><div>Pemain putih<small>Bidak dimakan: -</small></div><div class="jam putihjalan" id="jamputih">10:00</div></div>
+
+  <div class="riwayat">Riwayat langkah: belum ada</div>
+  <div class="aksi">
+    <button>Game baru</button><button>Batalkan langkah</button>
+    <button>Petunjuk</button><button>Putar papan</button>
+  </div>
+  <p id="pesan" aria-live="polite"></p>
+</main>
+
+<script>
+  const papan = document.getElementById('papan');
+  let atur = { terang:'#d9b877', gelap:'#7a5530', suara:true, getar:true, koordinat:true, otomatis:false };
+  try { Object.assign(atur, JSON.parse(localStorage.getItem('serukita-catur'))); } catch (e) {}
+
+  function terapkan() {
+    document.body.style.setProperty('--terang', atur.terang);
+    document.body.style.setProperty('--gelap', atur.gelap);
+    papan.classList.toggle('polos', !atur.koordinat);
+    try { localStorage.setItem('serukita-catur', JSON.stringify(atur)); } catch (e) {}
+  }
+  function ganti(terang, gelap) {
+    atur.terang = terang;
+    atur.gelap = gelap;
+    terapkan();
+  }
+  ['suara','getar','koordinat','otomatis'].forEach(function (nama) {
+    const c = document.getElementById(nama);
+    c.checked = atur[nama];
+    c.onchange = function () { atur[nama] = c.checked; terapkan(); };
+  });
+
+  let audio;
+  function efek() {
+    if (atur.suara) {
+      audio = audio || new AudioContext();
+      const nada = audio.createOscillator();
+      nada.frequency.value = 500;
+      nada.connect(audio.destination);
+      nada.start();
+      nada.stop(audio.currentTime + 0.08);
+    }
+    if (atur.getar && navigator.vibrate) navigator.vibrate(40);
+  }
+
+  const pesan=document.getElementById('pesan');
+  // ATURAN
+  const N=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
+  const L=[[1,0],[-1,0],[0,1],[0,-1]], D=[[1,1],[1,-1],[-1,1],[-1,-1]];
+  const arah={N:N,B:D,R:L,Q:L.concat(D),K:L.concat(D)};
+  const di=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
+  function awal(){
+    const u='RNBQKBNR', p=Array(64).fill('');
+    for(let c=0;c<8;c++){p[c]='b'+u[c];p[8+c]='bP';p[48+c]='wP';p[56+c]='w'+u[c];}
+    return {p:p,giliran:'w',rokade:{0:true,4:true,7:true,56:true,60:true,63:true},ep:-1};
+  }
+  function sasaran(p,dari){
+    const warna=p[dari][0], j=p[dari][1], r=dari>>3, c=dari%8, h=[];
+    if(j==='P'){
+      const m=warna==='w'?-1:1;
+      if(di(r+m,c)&&!p[dari+8*m]){h.push(dari+8*m); if(r===(warna==='w'?6:1)&&!p[dari+16*m])h.push(dari+16*m);}
+      for(const k of [-1,1]) if(di(r+m,c+k)){const t=(r+m)*8+c+k; if(p[t]&&p[t][0]!==warna)h.push(t);}
+      return h;
+    }
+    for(const [a,b] of arah[j]){
+      let y=r+a,x=c+b;
+      while(di(y,x)){
+        const t=y*8+x;
+        if(p[t][0]!==warna)h.push(t);
+        if(p[t]||j==='N'||j==='K')break;
+        y+=a;x+=b;
+      }
+    }
+    return h;
+  }
+  function diserang(p,kotak,oleh){
+    return p.some((b,i)=>{
+      if(b[0]!==oleh)return false;
+      if(b[1]==='P')return (kotak>>3)===(i>>3)+(oleh==='w'?-1:1)&&Math.abs(kotak%8-i%8)===1;
+      return sasaran(p,i).includes(kotak);
+    });
+  }
+  const lawan=w=>w==='w'?'b':'w';
+  function skak(p,w){return diserang(p,p.indexOf(w+'K'),lawan(w));}
+  function jalan(s,dari,ke,jadi){
+    const p=s.p.slice(), b=p[dari], rokade=Object.assign({},s.rokade);
+    let ep=-1;
+    if(b[1]==='P'&&ke===s.ep)p[ke+(b[0]==='w'?8:-8)]='';
+    if(b[1]==='P'&&Math.abs(ke-dari)===16)ep=(ke+dari)/2;
+    if(b[1]==='K'&&ke-dari===2){p[dari+1]=p[dari+3];p[dari+3]='';}
+    if(b[1]==='K'&&dari-ke===2){p[dari-1]=p[dari-4];p[dari-4]='';}
+    p[ke]=b;p[dari]='';
+    if(b[1]==='P'&&(ke<8||ke>55))p[ke]=b[0]+(jadi||'Q');
+    delete rokade[dari];delete rokade[ke];
+    return {p:p,giliran:lawan(s.giliran),rokade:rokade,ep:ep};
+  }
+  function sah(s,dari){
+    const p=s.p, b=p[dari], w=b[0], h=sasaran(p,dari);
+    if(b[1]==='P'&&s.ep>=0&&(s.ep>>3)===(dari>>3)+(w==='w'?-1:1)&&Math.abs(s.ep%8-dari%8)===1)h.push(s.ep);
+    if(b[1]==='K'&&s.rokade[dari]&&!skak(p,w)){
+      if(s.rokade[dari+3]&&p[dari+3]===w+'R'&&!p[dari+1]&&!p[dari+2]&&!diserang(p,dari+1,lawan(w)))h.push(dari+2);
+      if(s.rokade[dari-4]&&p[dari-4]===w+'R'&&!p[dari-1]&&!p[dari-2]&&!p[dari-3]&&!diserang(p,dari-1,lawan(w)))h.push(dari-2);
+    }
+    return h.filter(ke=>!skak(jalan(s,dari,ke).p,w));
+  }
+  // AKHIR ATURAN
+  const simbol={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
+  const $=id=>document.getElementById(id);
+  // [nama, detik, tambahan per langkah, harian]
+  const WAKTU={'b1':['Bullet 1 menit',60,0],'b2':['Bullet 2+1',120,1],'z3':['Blitz 3+2',180,2],'z5':['Blitz 5 menit',300,0],
+    'r10':['Rapid 10 menit',600,0],'r15':['Rapid 15+10',900,10],'r30':['Rapid 30 menit',1800,0],
+    'h1':['1 hari per langkah',86400,0,true],'h3':['3 hari per langkah',259200,0,true]};
+  const LEVEL=['Sangat mudah','Mudah','Sedang','Sulit','Paling sulit'];
+  for(const k in WAKTU)$('waktu').add(new Option(WAKTU[k][0],k));
+  $('lawan').add(new Option('Teman (1 HP)',-1));
+  LEVEL.forEach((n,i)=>$('lawan').add(new Option('Komputer: '+n,i)));
+
+  let g, pilih=-1, tujuan=[], versi=0;
+  function baru(){
+    versi++;pilih=-1;tujuan=[];$('promosi').hidden=true;
+    const t=WAKTU[$('waktu').value][1]*1000;
+    g={s:awal(),w:t,b:t,sejak:0,mode:$('waktu').value,lawan:+$('lawan').value,selesai:''};
+    simpan();gambar();
+  }
+  function simpan(){try{localStorage.setItem('serukita-game',JSON.stringify(g));}catch(e){}}
+  function sisa(c){return Math.max(0,g[c]-(g.sejak&&!g.selesai&&g.s.giliran===c?Date.now()-g.sejak:0));}
+  function format(ms){
+    let d=Math.ceil(ms/1000);
+    const hari=Math.floor(d/86400);d%=86400;
+    const j=Math.floor(d/3600), m=Math.floor(d%3600/60), x=String(d%60).padStart(2,'0');
+    if(hari)return hari+' hari '+j+' jam';
+    return j?j+':'+String(m).padStart(2,'0')+':'+x:m+':'+x;
+  }
+  function jam(){
+    if(!g.selesai&&sisa(g.s.giliran)<=0){
+      g[g.s.giliran]=0;g.selesai='Waktu habis! '+(g.s.giliran==='w'?'Putih':'Hitam')+' kalah';
+      versi++;simpan();gambar();return;
+    }
+    for(const [c,id] of [['w','jamputih'],['b','jamhitam']]){
+      $(id).textContent=format(sisa(c));
+      $(id).classList.toggle('putihjalan',g.s.giliran===c&&!g.selesai);
+    }
+  }
+
+  const kotak=[];
+  for(let i=0;i<64;i++){
+    const k=document.createElement('div');
+    k.className=((i>>3)+i%8)%2===0?'terang':'gelap';
+    if(i%8===0)k.dataset.angka=8-(i>>3);
+    if(i>55)k.dataset.huruf='abcdefgh'[i%8];
+    k.onclick=()=>sentuh(i);
+    papan.appendChild(k);kotak.push(k);
+  }
+  function gambar(){
+    const s=g.s, raja=s.p.indexOf(s.giliran+'K'), cek=skak(s.p,s.giliran);
+    kotak.forEach((k,i)=>{
+      k.textContent='';
+      k.classList.toggle('pilih',i===pilih);
+      k.classList.toggle('boleh',tujuan.includes(i));
+      k.classList.toggle('skak',i===raja&&cek);
+      if(s.p[i]){
+        const b=document.createElement('span');
+        b.className=s.p[i][0]==='w'?'putih':'hitam';
+        b.textContent=simbol[s.p[i][1]]+'\uFE0E';
+        k.appendChild(b);
+      }
+    });
+    $('namahitam').textContent=g.lawan<0?'Pemain hitam':'Komputer ('+LEVEL[g.lawan]+')';
+    pesan.textContent=g.selesai||'Giliran '+(s.giliran==='w'?'Putih':'Hitam');
+    jam();
+  }
+  function pindah(dari,ke,jadi){
+    const c=g.s.giliran, w=WAKTU[g.mode];
+    g[c]=w[3]?w[1]*1000:sisa(c)+w[2]*1000;
+    g.s=jalan(g.s,dari,ke,jadi);g.sejak=Date.now();
+    pilih=-1;tujuan=[];efek();
+    if(!semua(g.s).length)g.selesai=skak(g.s.p,g.s.giliran)?'Skakmat! '+(c==='w'?'Putih':'Hitam')+' menang':'Remis (pat)';
+    simpan();gambar();giliranKomputer();
+  }
+  function tanya(dari,ke){
+    const wadah=$('promosi');
+    wadah.textContent='Pion naik menjadi: ';
+    for(const [kode,nama] of [['Q','Menteri'],['R','Benteng'],['B','Gajah'],['N','Kuda']]){
+      const b=document.createElement('button');
+      b.textContent=simbol[kode]+'\uFE0E '+nama;
+      b.onclick=()=>{wadah.hidden=true;pindah(dari,ke,kode);};
+      wadah.appendChild(b);
+    }
+    wadah.hidden=false;
+  }
+  function sentuh(i){
+    if(g.selesai||!$('promosi').hidden||(g.lawan>=0&&g.s.giliran==='b'))return;
+    if(tujuan.includes(i)){
+      if(g.s.p[pilih][1]==='P'&&(i<8||i>55)&&!atur.otomatis){tanya(pilih,i);return;}
+      pindah(pilih,i);return;
+    }
+    if(g.s.p[i][0]===g.s.giliran){pilih=i;tujuan=sah(g.s,i);}
+    else{pilih=-1;tujuan=[];}
+    gambar();
+  }
+
+  // KOMPUTER
+  const NILAI={P:100,N:320,B:330,R:500,Q:900,K:0};
+  function semua(s){
+    const h=[];
+    s.p.forEach((b,i)=>{if(b[0]===s.giliran)for(const k of sah(s,i))h.push([i,k]);});
+    const n=m=>s.p[m[1]]?NILAI[s.p[m[1]][1]]*10-NILAI[s.p[m[0]][1]]/10:0;
+    return h.sort((a,b)=>n(b)-n(a));
+  }
+  function nilai(s){
+    let n=0;
+    s.p.forEach((b,i)=>{
+      if(!b)return;
+      let v=NILAI[b[1]];
+      if(b[1]!=='K'&&b[1]!=='R')v+=14-2*(Math.abs((i>>3)-3.5)+Math.abs(i%8-3.5))*2;
+      n+=b[0]===s.giliran?v:-v;
+    });
+    return n;
+  }
+  function cari(s,d,a,b,batas){
+    if(Date.now()>batas)throw 'habis';
+    if(d<=0){
+      let n=nilai(s);
+      if(d<=-2||n>=b)return n;
+      a=Math.max(a,n);
+    }
+    const m=semua(s);
+    if(!m.length)return skak(s.p,s.giliran)?-100000-d:0;
+    for(const [x,y] of m){
+      if(d<=0&&!s.p[y])continue;
+      const n=-cari(jalan(s,x,y),d-1,-b,-a,batas);
+      if(n>=b)return n;
+      a=Math.max(a,n);
+    }
+    return a;
+  }
+  function pikir(s,level,maksimal){
+    const m=semua(s).sort(()=>Math.random()-0.5);
+    if(level===0)return m[Math.floor(Math.random()*m.length)];
+    const dalam=[0,1,2,3,6][level], acak=[0,150,30,10,0][level];
+    const batas=Date.now()+maksimal;
+    let terbaik=m[0];
+    try{
+      for(let d=1;d<=dalam;d++){
+        let top=-Infinity, calon=null;
+        const urut=[terbaik,...m.filter(x=>x!==terbaik)];
+        for(const x of urut){
+          const n=-cari(jalan(s,x[0],x[1]),d-1,-Infinity,acak?Infinity:-top,batas)+Math.random()*acak;
+          if(n>top){top=n;calon=x;}
+        }
+        terbaik=calon;
+      }
+    }catch(e){if(e!=='habis')throw e;}
+    return terbaik;
+  }
+  function giliranKomputer(){
+    if(g.selesai||g.lawan<0||g.s.giliran!=='b')return;
+    const v=versi;
+    setTimeout(()=>{
+      if(v!==versi)return;
+      const m=pikir(g.s,g.lawan,Math.min(3000,sisa('b')/20+100));
+      pindah(m[0],m[1]);
+    },400);
+  }
+  // AKHIR KOMPUTER
+
+  document.querySelectorAll('.aksi button').forEach(b=>{
+    b.onclick=()=>{
+      if(b.textContent==='Game baru')baru();
+      else pesan.textContent=b.textContent+': segera hadir';
+    };
+  });
+  $('waktu').onchange=$('lawan').onchange=baru;
+  terapkan();
+  let lama=null;
+  try{lama=JSON.parse(localStorage.getItem('serukita-game'));}catch(e){}
+  if(lama&&WAKTU[lama.mode]){g=lama;$('waktu').value=g.mode;$('lawan').value=g.lawan;gambar();giliranKomputer();}
+  else{$('waktu').value='r10';baru();}
+  setInterval(jam,250);
+</script>
+</body>
+</html>
 </body>
 </html>
