@@ -4,9 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Serukita</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#1b1446">
 <style>
-  <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#1b1446">
-  body { margin:0; padding:20px 16px; background:#1b1446; color:#fff; font-family:system-ui,sans-serif; }
+  body { margin:0; padding:20px 16px; background:#1b1446; color:#fff; font-family:system-ui,sans-serif; touch-action:manipulation; }
   main { max-width:420px; margin:0 auto; }
   svg { display:block; width:100%; }
   .kategori { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
@@ -20,7 +22,7 @@
   .teks small { color:#ffd43b; }
   .teks h2 { margin:2px 0 8px; font-size:28px; }
   .teks b { background:#c2410c; border-radius:20px; padding:6px 18px; }
-  .kuda { right:16px; top:18px; font-size:88px; line-height:104px; text-shadow:0 0 2px #000,2px 3px 0 #2b1a0a; }
+  .kuda { right:16px; top:18px; font-size:88px; line-height:104px; color:#fff; text-shadow:0 0 2px #000,2px 3px 0 #2b1a0a; }
   .daftar { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; text-align:center; }
   .game { background:#2e2470; border-radius:14px; overflow:hidden; }
   .game div { height:80px; line-height:80px; font-size:36px; }
@@ -31,26 +33,7 @@
   .kuis { background:radial-gradient(circle,#f783ac 4px,transparent 5px) 0 0/24px 24px,#9d174d; }
 </style>
 </head>
-<script>
-  const tombol = document.querySelectorAll('.kategori span');
-  const isi = {
-    'Semua': ['.kartu', '.xo', '.ular', '.puzzle', '.kuis'],
-    'Papan': ['.kartu', '.xo'],
-    'Teka-teki': ['.ular', '.puzzle'],
-    'Kuis': ['.kuis']
-  };
-  tombol.forEach(function (t) {
-    t.onclick = function () {
-      tombol.forEach(function (x) { x.style.background = x === t ? '#c2410c' : '#2e2470'; });
-      isi['Semua'].forEach(function (nama) {
-        let kotak = document.querySelector(nama);
-        if (nama !== '.kartu') kotak = kotak.parentElement;
-        kotak.style.display = isi[t.textContent].includes(nama) ? '' : 'none';
-      });
-    };
-  });
-</script>
-  <body>
+<body>
 <main>
   <svg viewBox="0 0 200 62">
     <text x="0" y="36" textLength="200" lengthAdjust="spacingAndGlyphs" font-size="38" font-weight="bold" fill="#ffd43b">SERUKITA</text>
@@ -70,4 +53,27 @@
     <div class="game"><div class="xo">⭕❌</div><p>Tic-tac-toe</p></div>
     <div class="game"><div class="ular">🐍</div><p>Ular</p></div>
     <div class="game"><div class="puzzle">🧩</div><p>Puzzle</p></div>
-    <div class="game"><div class="kuis">❓</div><p>Kuis</p></div
+    <div class="game"><div class="kuis">❓</div><p>Kuis</p></div>
+  </div>
+</main>
+<script>
+  const tombol = document.querySelectorAll('.kategori span');
+  const isi = {
+    'Semua': ['.kartu', '.xo', '.ular', '.puzzle', '.kuis'],
+    'Papan': ['.kartu', '.xo'],
+    'Teka-teki': ['.ular', '.puzzle'],
+    'Kuis': ['.kuis']
+  };
+  tombol.forEach(function (t) {
+    t.onclick = function () {
+      tombol.forEach(function (x) { x.style.background = x === t ? '#c2410c' : '#2e2470'; });
+      isi['Semua'].forEach(function (nama) {
+        let kotak = document.querySelector(nama);
+        if (nama !== '.kartu') kotak = kotak.parentElement;
+        kotak.style.display = isi[t.textContent].includes(nama) ? '' : 'none';
+      });
+    };
+  });
+</script>
+</body>
+</html>
