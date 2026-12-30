@@ -1,10 +1,18 @@
-
 // Analisa permainan memakai Stockfish.js (GPLv3): https://github.com/nmrugg/stockfish.js
 (function(){
   const wadah=document.createElement('div');
   wadah.style.cssText='background:#2e2470;border-radius:10px;padding:10px;margin:8px 0;text-align:center';
   wadah.innerHTML='<button id="mulaiA" style="border:2px solid #fff">🔍 Analisa permainan</button><div id="hasilA"></div><div id="navA" hidden><button>⏮</button> <button>◀</button> <button>▶</button> <button>Tutup</button></div><small>Mesin: <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js</a> (GPLv3)</small>';
   document.querySelector('.aksi').after(wadah);
+  const gaya=document.createElement('style');
+  gaya.textContent='body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}'+
+    '#papan{container-type:inline-size;aspect-ratio:1;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr))}'+
+    '#papan div{aspect-ratio:auto;min-width:0;min-height:0;font-size:9cqw}'+
+    '.aksi button,#mulaiA{min-height:52px;font-size:17px}#mulaiA{width:100%}'+
+    '#navA{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin:10px 0}#navA[hidden]{display:none}'+
+    '#navA button{min-height:56px;font-size:22px;background:#5f4bc4}#navA button:last-child{font-size:16px}'+
+    '#hasilA{min-height:64px;margin-top:8px}';
+  document.head.appendChild(gaya);
   const hasil=$('hasilA'), nav=$('navA'), tulis=t=>hasil.textContent=t;
   let mesin, data=[], posisi=[], ke=0, sibuk=false;
   const nama=i=>'abcdefgh'[i%8]+(8-(i>>3));
@@ -51,6 +59,15 @@
       }
     });
     if(!d){tulis('Posisi awal. Tekan ▶');return;}
+    const awalP=posisi[ke-1];
+    const pindahan=s.p.map((b,i)=>i).filter(i=>s.p[i]&&s.p[i][0]===awalP.giliran&&s.p[i]!==awalP.p[i]);
+    const tujuan=pindahan.find(i=>s.p[i][1]==='K');
+    const t=tujuan===undefined?pindahan[0]:tujuan;
+    const [simbolL,warna]={'Terbaik':['★','#1c7ed6'],'Bagus':['✓','#2f9e44'],'Kurang tepat ?!':['?!','#f08c00'],'Kesalahan ?':['?','#e8590c'],'Blunder ??':['??','#e03131']}[d.label];
+    const tanda=document.createElement('b');
+    tanda.textContent=simbolL;
+    tanda.style.cssText='position:absolute;top:0;right:0;z-index:1;min-width:20px;height:20px;padding:0 2px;border-radius:10px;border:2px solid #fff;font:bold 12px/20px system-ui;text-align:center;color:#fff;background:'+warna;
+    kotak[t].appendChild(tanda);
     let teks=Math.ceil(ke/2)+(ke%2?'. ':'... ')+g.riwayat[ke-1]+' : '+d.label;
     if(d.saran){
       const a=petak(d.saran.slice(0,2)), b=petak(d.saran.slice(2,4));
