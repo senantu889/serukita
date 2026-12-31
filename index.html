@@ -31,6 +31,7 @@
   .ular { background:repeating-conic-gradient(#3f8f3f 0 25%,#347a34 0 50%) 0 0/32px 32px; }
   .puzzle { background:repeating-linear-gradient(45deg,#2563a8 0 18px,#1d4f87 18px 36px); }
   .kuis { background:radial-gradient(circle,#f783ac 4px,transparent 5px) 0 0/24px 24px,#9d174d; }
+  .tts { background:url(tts-192.png) center/contain no-repeat,#16205a; }
 </style>
 </head>
 <body>
@@ -51,6 +52,7 @@
 
   <div class="daftar">
     <div class="game" onclick="location.href='tictactoe.html'"><div class="xo">⭕❌</div><p>Tic-tac-toe</p></div>
+    <div class="game" onclick="location.href='tts.html'"><div class="tts"></div><p>TTS</p></div>
     <div class="game"><div class="ular">🐍</div><p>Ular</p></div>
     <div class="game"><div class="puzzle">🧩</div><p>Puzzle</p></div>
     <div class="game"><div class="kuis">❓</div><p>Kuis</p></div>
@@ -59,9 +61,9 @@
 <script>
   const tombol = document.querySelectorAll('.kategori span');
   const isi = {
-    'Semua': ['.kartu', '.xo', '.ular', '.puzzle', '.kuis'],
+    'Semua': ['.kartu', '.xo', '.tts', '.ular', '.puzzle', '.kuis'],
     'Papan': ['.kartu', '.xo'],
-    'Teka-teki': ['.ular', '.puzzle'],
+    'Teka-teki': ['.tts', '.ular', '.puzzle'],
     'Kuis': ['.kuis']
   };
   tombol.forEach(function (t) {
@@ -75,5 +77,6 @@
     };
   });
 </script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
