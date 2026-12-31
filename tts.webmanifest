@@ -1,0 +1,24 @@
+{
+ "id": "./tts.html",
+ "name": "TTS Serukita",
+ "short_name": "TTS",
+ "start_url": "./tts.html",
+ "scope": "./tts.html",
+ "display": "standalone",
+ "background_color": "#eef1fb",
+ "theme_color": "#16205a",
+ "icons": [
+  {
+   "src": "tts-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "tts-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
