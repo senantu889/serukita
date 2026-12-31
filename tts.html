@@ -7,7 +7,7 @@
 <link rel="manifest" href="tts.webmanifest">
 <link rel="icon" href="tts-192.png">
 <meta name="theme-color" content="#16205a">
-<meta name="claude:search" content="Game teka-teki silang (TTS) berbahasa Indonesia. Ketuk kotak, baca petunjuk, lalu isi jawaban dengan papan huruf di layar. Ada 300 level berurutan dengan jumlah soal yang bertambah.">
+<meta name="claude:search" content="Game teka-teki silang (TTS) berbahasa Indonesia. Ketuk kotak, baca petunjuk, lalu isi jawaban dengan papan huruf di layar. Ada 100 level berurutan dengan jumlah soal yang bertambah.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef1fb;--ink:#16205a;--cell:#fff;--word:#d5dcff;--on:#ffcf33;--ok:#bdf0cc;--no:#ffc6c6;--key:#fff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10142e;--ink:#eef0ff;--cell:#222a55;--word:#3b4894;--on:#8a6800;--ok:#1f6b3d;--no:#8c3030;--key:#2a3363}}
@@ -49,318 +49,737 @@ li{margin:4px 0;cursor:pointer}h2{font-size:1rem}
 <h2>Menurun</h2><ul id="D"></ul>
 </main>
 <script>
+const LV=["KOMODO,4,1,0;KEDELAI,4,1,1;BAWANG,9,0,0;GARAM,0,3,1;CATUR,1,2,0;KERINCI,7,0,0","ATHENA,5,3,0;GURITA,0,3,1;REBANA,4,6,1;JERAPAH,2,8,1;SENIN,3,0,0;TURKI,5,4,1","GERHANA,3,3,0;SETRIKA,2,4,1;PANCI,2,7,1;HUTAN,0,9,1;CABAI,6,0,0;RIAU,8,2,0","LIDAH,4,3,0;KUNCI,0,4,1;KERTAS,0,6,1;SABUN,2,0,0;MANGGA,1,1,1;PARU,6,0,0","LALAT,4,0,0;AMFIBI,4,1,1;KANADA,3,3,1;AMBON,6,3,0;SUKARNO,0,6,1;SUNGAI,1,5,0","ALIS,3,7,0;OKSIGEN,0,9,1;SAHARA,2,7,1;SURABAYA,5,0,0;KURMA,7,3,0;PENSIL,2,0,1","HONAI,5,2,0;SEMANGKA,1,4,1;TINJU,4,6,1;KUBUS,1,0,0;BULAN,0,1,1;HANOI,5,2,1","STASIUN,5,3,0;GEREJA,0,5,1;RIYADH,4,7,1;BAROMETER,1,0,0;NYAMUK,5,9,1;MUSI,3,3,1","JAHE,5,0,0;MELON,4,3,1;TERONG,7,0,0;JEPARA,0,1,1;VENUS,1,0,0;MESIR,4,3,0","BANTAL,3,3,0;BIOSKOP,3,3,1;SUSU,6,3,0;HIJAU,0,7,1;KOPERASI,8,2,0;CUMI,4,0,0","GINJAL,3,0,0;DURIAN,0,1,1;MALANG,2,4,1;BOGOR,7,2,0;GAMELAN,5,3,0;MOSKWA,0,8,1","BREBES,4,4,0;KELERENG,0,5,1;FABEL,2,7,1;JEPANG,7,0,0;SAWAH,4,9,1;METER,1,2,0","HIU,8,0,0;PETANI,3,1,1;DAGU,6,0,0;PASAR,3,1,0;GITAR,0,4,1;PONTIANAK,1,0,0","JARI,3,0,0;PEMADAM,0,1,1;ANGGUR,5,1,0;GARUDA,5,3,1;PASIFIK,0,1,0;MERAK,3,6,1","GELAS,4,4,0;TOMBAK,0,7,1;JAMBU,2,5,0;GERGAJI,4,4,1;SIKU,10,3,0;PAGAR,6,0,0","MANILA,3,3,0;MATAHARI,3,3,1;KARTINI,2,8,1;SPANYOL,0,5,1;MANADO,8,0,0;KIPAS,10,2,0","CINA,9,0,0;TAMAN,5,2,1;JAKSA,6,1,0;SINGA,2,5,1;KELINCI,3,2,0;TUMIT,0,8,1","JANTUNG,1,3,0;KUPU,0,7,1;LAUTAN,0,4,1;GUNUNG,1,9,1;JERMAN,4,0,0;SEGITIGA,3,1,1","TERNATE,1,0,0;TERMOMETER,1,0,1;PAHLAWAN,0,4,1;CONGKLAK,7,2,0;SAWO,4,3,0;SAMBAL,3,8,1","JALA,9,0,0;SEOUL,5,2,1;SATURNUS,5,2,0;SILAT,1,4,1;LAMBUNG,0,7,1;HAKIM,2,1,0","PENGGARIS,6,0,0;WORTEL,2,1,1;MONTIR,1,6,1;DIPONEGORO,0,3,1;PERSEGI,3,8,1;MADU,1,6,0;EROPA,8,2,0","INDIA,9,0,0;ROMA,6,4,1;KENDARI,3,0,1;KULKAS,3,0,0;SONGKET,7,3,0;GIGI,7,6,1;TOMAT,0,4,1","RENCONG,7,0,0;TANGGA,5,2,1;MASINIS,3,5,1;AMAZON,3,4,0;KERIS,5,0,1;SERAI,5,5,0;PETA,0,4,1","PERAK,2,0,0;BAYAM,1,3,1;KAMBING,4,2,0;RAWON,0,7,1;PELUKIS,2,0,1;WATT,1,6,0;SEMARANG,8,0,0","BANDUNG,2,0,0;PRAMUGARI,0,1,1;KUPANG,1,4,1;MAKASSAR,4,3,0;BIDAN,8,0,0;LAMPU,3,9,1;MANGGIS,6,0,0","JAIPONG,3,3,0;ORANGUTAN,1,4,1;SINONIM,0,7,1;SAPU,6,1,0;ARSITEK,8,4,0;HUJAN,9,0,0;UNGU,1,9,1","BERUANG,5,4,0;BUKU,5,4,1;WIHARA,1,6,1;ITALIA,3,8,1;KUJANG,0,10,1;HANDUK,8,0,0;DUKU,6,1,0","LADA,3,0,0;WINDU,0,2,1;DIAMETER,1,1,0;KLOROFIL,2,0,1;BESI,0,5,1;ELANG,1,7,1;LEBAH,9,0,0","BADMINTON,3,0,0;KABUT,1,0,1;TERMINAL,0,3,1;KEBAYA,1,2,0;GRAVITASI,6,1,0;MASJID,5,7,1;PENDET,10,4,0","UNTA,5,3,0;BIOLA,1,6,1;KULIT,4,3,1;EMBER,1,4,0;CACING,7,0,0;MAMALIA,4,1,1;BRASIL,0,8,1","ANGIN,6,1,0;PANDA,5,1,1;TELEPON,0,5,1;WAYANG,1,3,1;LOMBOK,2,5,0;MADURA,9,0,0;TAMBORA,0,7,1","POLISI,3,0,0;BEO,1,1,1;RUPIAH,0,3,1;KEPITING,0,5,1;KACA,0,5,0;ABU,0,8,1;THAILAND,5,2,0","KLENTENG,6,2,0;DELMAN,4,3,1;KUDUS,4,1,0;MEDAN,5,7,1;PANAHAN,8,2,0;BEBEK,0,1,1;MERKURIUS,1,0,0","KANGURU,7,1,0;MERAH,4,2,1;APOTEKER,0,6,1;TIFA,0,3,0;ACEH,5,0,0;GURU,7,4,1;KOMPOR,2,5,0","SEKOLAH,1,4,0;SEPAKBOLA,1,4,1;GAJAH,0,9,1;KENCUR,1,6,1;ANGSA,4,0,0;PENYU,2,1,1;DOMBA,9,0,0","ABAD,5,5,0;LINGKARAN,0,5,1;HARIMAU,4,7,1;INTAN,1,5,0;DERMAGA,3,0,0;SRIWIJAYA,2,2,1;GADANG,1,0,1","MARS,7,0,0;FLORES,4,2,1;SOTO,9,2,0;LUTUT,5,2,0;JERUK,2,5,1;EVEREST,3,3,0;LITER,0,7,1","GARUT,10,0,0;PINTU,6,3,1;SELIMUT,7,0,0;BOROBUDUR,0,5,1;BECAK,0,5,0;ONDEL,4,1,1;KENTANG,0,9,1","OTAK,5,5,0;KRAKATAU,0,6,1;PENYAIR,1,0,0;SUMBA,7,5,0;BATIK,1,8,1;ATAP,2,6,0;PRESIDEN,1,0,1","MONAS,6,0,0;DESEMBER,2,0,1;PROKLAMASI,1,3,1;ARIT,2,2,0;KATAK,4,3,0;LAYANGAN,8,2,0;CANGKUL,0,7,1","LONTONG,2,2,0;KONSTITUSI,1,3,1;KUDA,8,2,0;NELAYAN,2,7,1;KETUPAT,0,5,1;OMNIVORA,10,0,0;KECAK,0,5,0;VOLI,6,0,0","JAMBI,7,0,0;PISANG,4,1,1;PETIR,4,4,1;PETINJU,4,4,0;TOBA,6,4,0;APEL,6,7,1;SEMUT,0,6,1;PURA,3,10,1","LUSIN,5,0,0;BASKET,3,2,1;ATOM,8,1,0;EMAS,7,4,1;NEWTON,0,4,1;MAGNET,0,1,0;PALU,3,0,1;SALAK,10,4,0","DOKTER,6,5,0;REOG,4,6,1;PERAWAT,0,8,1;BANDARA,1,10,1;YUPITER,4,0,0;PEMUDA,1,1,1;KOPI,0,6,0;BELANDA,2,0,0","NIL,7,5,0;BELIMBING,0,5,1;MALAYSIA,2,3,0;SINGKONG,1,9,1;KERBAU,0,2,0;MUSEUM,4,0,0;ULAR,6,7,1;KUCING,8,0,0","AGUSTUS,6,0,0;PECAHAN,3,0,1;TEH,6,4,1;LENGKUAS,1,2,1;MIKROSKOP,1,6,1;BROMO,4,5,0;ASTRONOT,0,9,1;KOMPAS,1,4,0","TONGKONAN,4,2,0;KURSI,4,6,1;TELINGA,4,2,1;PERAHU,1,9,1;PIRING,0,4,1;NAKHODA,10,1,0;BANJIR,1,0,0;TENIS,8,0,0","TELESKOP,5,3,0;RAMBUTAN,0,3,1;JAGUNG,1,2,0;SENDOK,4,6,1;LAMPUNG,2,10,1;JALAK,9,2,0;UDANG,7,0,0;KANGKUNG,2,0,1","KERETA,5,3,0;HIMALAYA,2,8,1;GUNTING,3,4,0;KUNYIT,5,3,1;TSUNAMI,7,0,0;BADAK,9,5,0;HATTA,10,0,0;BAHU,0,5,1","RUSIA,2,1,0;PILOT,1,4,1;BATAM,5,2,0;AFRIKA,5,3,1;BANTENG,10,2,0;PARIS,0,1,1;KAIRO,7,0,0;PAYUNG,5,8,1","HERBIVORA,5,0,0;ANTONIM,0,4,1;DONGENG,1,1,1;PAPUA,4,8,1;MATA,0,3,0;HIDUNG,7,5,0;TUPAI,2,4,0;CENGKEH,4,10,1","APOTEK,6,2,0;GORONTALO,0,2,1;JENDELA,2,6,1;LONDON,5,4,1;PEMPEK,3,5,0;BAKSO,1,10,1;SULING,10,0,0;GULA,0,2,0","AKUNTAN,1,3,0;MANDAU,0,3,1;ASIA,1,8,1;NANGKA,1,6,1;PADANG,6,5,0;MEJA,4,0,0;MERPATI,4,0,1;TEMBAGA,9,0,0","LELE,1,1,0;BENDERA,0,2,1;BALI,6,1,0;TEMPE,0,4,1;EDISON,4,4,0;KARNIVORA,0,6,1;PENJAHIT,2,9,1;MERDEKA,8,0,0","KERUPUK,4,3,0;PANTAI,4,7,1;PARAGRAF,2,5,1;PANTUN,2,5,0;BUAYA,8,3,0;KARET,4,9,1;ALPUKAT,0,3,1;KELAPA,0,0,0","KEMARAU,4,2,0;PRIMA,1,4,1;CENDRAWASIH,0,6,1;GAYUNG,1,8,1;PIANO,9,5,0;SUMATRA,7,0,0;EMBUN,6,2,1;SAMARINDA,2,0,0","SEPEDA,6,3,0;NOTARIS,0,3,1;PAUS,6,5,1;SATE,3,6,1;JOGLO,1,2,0;WAJAN,5,8,1;PALA,3,0,0;SAMAN,3,6,0","SUBLIMASI,4,0,0;SASANDO,4,0,1;DOHA,1,6,1;PELANGI,2,3,1;BINTANG,3,8,1;OSLO,10,0,0;BANTEN,6,5,0;HIPOTENUSA,0,10,1","JUMAT,5,3,0;TIKUS,2,4,1;RENAISANS,2,6,1;MARET,2,0,0;ULOS,10,3,0;DEFLASI,8,2,0;OSMOSIS,0,0,1;ENZIM,3,6,0","JAM,7,6,0;SUMUR,5,8,1;GALAKSI,5,3,0;PEPAYA,2,4,1;MONOPOLI,2,0,0;NANAS,0,2,1;RENDANG,0,0,0;MAJAPAHIT,2,0,1","CANBERRA,2,3,0;PROLOG,1,8,1;PATTIMURA,1,4,1;ASTRONOMI,2,10,1;FLOEM,6,0,0;ZEBRA,0,6,1;CERMIN,8,2,0;METAFORA,2,0,1","KAMUS,6,5,0;SALJU,5,6,1;TROMBOSIT,0,9,1;BINER,1,5,0;RIBOSOM,3,3,0;ERITROSIT,2,3,1;FIRAUN,9,2,0;SOLO,7,0,0","AYAM,5,6,0;LINGGARJATI,0,6,1;NAIROBI,4,8,1;PAJAJARAN,7,2,0;PANCASILA,1,0,0;SIRSAK,3,3,1;ANKARA,1,1,1;LEMARI,10,1,0","DEMAK,7,6,0;ALGORITMA,0,8,1;ANDES,5,6,1;LEGISLATIF,5,0,0;INSULIN,1,4,0;SERVER,4,1,1;SINGASARI,0,4,1;MAGMA,3,2,0","ISOTOP,4,5,0;RENVILLE,0,5,1;KROMOSOM,2,7,1;HEMOGLOBIN,1,9,1;ATOL,5,2,0;MULTATULI,1,2,1;ENIGMA,9,0,0;XILEM,6,0,1","DIVIDEN,3,1,0;KONDENSASI,0,1,1;STRATOSFER,6,1,0;EKSEKUTIF,0,0,0;NEBULA,5,9,1;DEVISA,10,4,0;NEPTUNUS,8,3,0;TIBIA,2,4,1","ARKEOLOGI,3,2,0;GUDEG,0,5,1;ANGKLUNG,3,2,1;MODUS,2,8,1;NEURON,8,0,0;AKRONIM,4,0,1;KUTAI,6,2,0;DIFUSI,2,10,1","HIPERBOLA,5,2,0;TROPOSFER,2,4,1;PIKSEL,0,9,1;URANUS,4,6,1;EPISENTRUM,7,1,0;ELEKTRON,2,0,0;MEDIAN,1,0,1;FJORD,10,1,0","KATALIS,7,4,0;GURINDAM,1,5,1;ENTOMOLOGI,1,8,1;EPILOG,1,0,0;NEUTRON,0,0,1;ISTMUS,2,10,1;MITOKONDRIA,0,2,1;ASTEROID,10,2,0","NEFRON,5,5,0;ARKIPELAGO,0,6,1;OTTAWA,5,9,1;TOKYO,2,4,0;STOMATA,0,2,0;SEISMOGRAF,0,2,1;LIMA,4,0,0;BLANGKON,3,0,1","RENANG,1,2,0;INFLASI,0,4,1;TRAPESIUM,0,2,1;HOMONIM,8,0,0;FEMUR,6,6,1;LOGARITMA,10,2,0;LEUKOSIT,3,8,1;DELTA,6,10,1","KOLINTANG,4,0,0;YUDIKATIF,0,0,1;AMANDEMEN,1,4,1;TIMUN,0,7,1;BENIH,6,3,0;TANJUNG,9,2,0;ROTAN,0,5,0","WEDANG,3,4,0;BATERAI,0,5,1;MALAM,2,7,1;MERTUA,1,0,0;FAJAR,5,4,0;PETAI,0,1,1;RUGI,1,9,1","MAJALAH,7,0,0;UNDUH,3,6,1;TAHU,6,1,1;TEBING,4,2,0;PANEN,6,3,1;ARCA,7,5,1;RAKIT,0,2,1","TEPUNG,4,5,0;SANTAN,1,5,1;JENGKOL,2,9,1;BENTENG,6,0,0;PECEL,8,5,0;KAKAK,2,2,0;PRASASTI,0,3,1","PAJAK,4,1,0;DETIK,0,5,1;MELATI,1,2,1;ASAP,4,4,1;API,6,0,0;AREN,2,0,0;KEMANGI,1,4,0","BANK,4,5,0;GUBERNUR,2,5,1;ROBOT,6,5,0;KARANG,2,0,0;LEMPER,9,0,0;KETAN,0,7,1;PEMILU,5,0,1","RAFFLESIA,7,2,0;ISTANA,4,3,1;AKAR,7,10,1;NENEK,6,7,1;ADIK,4,1,0;PUPUK,0,4,1;TAGAR,9,0,0","SATELIT,5,2,0;DODOL,1,6,1;DARING,4,3,1;JEMBATAN,0,8,1;SAWI,7,0,0;MINGGU,9,0,0;CANDI,7,6,0","PUASA,4,1,0;KAMERA,3,3,1;LEMBAH,0,5,1;KORAN,7,1,0;PEMBELI,0,0,0;BATU,3,5,0;BATANG,1,7,1","KOMPUTER,1,3,0;BERINGIN,0,9,1;UNGGAH,1,7,1;KUBIS,1,3,1;WAISAK,5,0,0;BAYANG,4,1,1;MAWAR,7,0,0","CILOK,4,1,0;SWAFOTO,0,4,1;AMPLOP,2,4,0;CEMARA,4,1,1;SAHABAT,0,4,0;GAWAI,0,2,1;BAJAJ,9,0,0","MERCUSUAR,6,1,0;IMLEK,5,1,1;DEKADE,3,8,1;KEBUN,3,5,1;DEBU,8,0,0;ROKET,4,2,0;PASIR,0,2,1","CUCU,6,3,0;BUNCIS,3,3,1;BALON,3,3,0;PADI,7,0,0;CUKA,6,5,1;BARA,0,4,1;MINYAK,3,1,1","TELAGA,5,2,0;KALENDER,2,3,1;PAMAN,4,5,1;ZAKAT,4,7,1;ANGKOT,2,0,0;SIANG,0,0,1;SERABI,0,0,0","BENDUNGAN,3,1,0;PEDAGANG,2,2,1;LEBARAN,0,8,1;TEBU,0,5,1;NATAL,3,6,1;UTANG,5,0,0;ANGGREK,9,0,0","KLEPON,5,1,0;BIKA,3,1,1;MENTERI,4,3,1;HELIKOPTER,0,5,1;OPOR,9,0,0;LUMPUR,2,5,0;ONDE,1,2,0","CAMAT,1,4,0;BAJIGUR,0,5,1;RAWA,0,7,1;KARAK,6,3,0;KECAP,6,3,1;JURANG,4,0,0;KAKTUS,9,2,0","TABUNGAN,4,0,0;SELAT,0,0,1;RUJAK,3,3,1;SENJA,0,6,1;JATI,6,2,0;SEPUR,0,0,0;CENDOL,1,5,0","GEMA,5,3,0;TETANGGA,0,3,1;PARE,4,6,1;TRUK,0,3,0;KOLAK,3,0,0;RAGI,6,6,0;SELEDRI,0,9,1","BUKIT,5,3,0;BERAS,5,3,1;TERASI,0,6,1;OMBAK,8,0,0;NYEPI,1,4,0;BIBI,0,8,1;LUMPIA,3,1,0","AMBULANS,4,1,0;SIOMAY,0,1,1;LADANG,4,5,1;MODAL,2,0,0;KAKEK,7,4,0;SUREL,0,1,0;LABA,1,6,1","BUPATI,5,3,0;TETIKUS,0,4,1;TERATAI,2,6,1;BAMBU,7,5,0;SURAT,0,0,0;TELUK,2,6,0;SAMPAN,0,0,1","KAMBOJA,4,0,0;LABU,3,1,1;CAHAYA,3,6,1;RADIO,0,4,1;DESA,6,3,0;SANDI,8,5,0;PRANGKO,0,3,0","INTERNET,3,2,0;LURING,0,2,1;KELOMANG,2,5,1;BANDENG,1,7,1;KOLIBRI,0,0,0;LINTAH,0,9,1;JAGUAR,9,3,0","FOSIL,4,5,0;CICAK,3,8,1;RUBAH,6,5,0;RUSA,6,5,1;BANGAU,7,0,0;MALEO,0,6,1;BELALANG,9,2,0","BUNGLON,3,4,0;TONGKOL,1,6,1;KECOA,0,9,1;ANOA,6,4,0;CAPUNG,5,4,1;IGUANA,9,0,0;BELUT,1,2,0","PIPIT,6,0,0;BISON,5,1,1;BABIRUSA,3,3,1;KUMBANG,3,0,0;SOTONG,9,3,0;JANGKRIK,0,6,1;KOALA,1,4,0","HAMSTER,5,2,0;GORILA,0,3,1;MUSANG,5,4,1;ARWANA,4,8,1;PELIKAN,3,0,0;TAPIR,5,6,1;WALET,0,1,1","LANDAK,1,0,0;GAGAK,0,1,1;KASUARI,0,4,1;SERIGALA,5,2,0;RAYAP,4,7,1;KUDANIL,2,9,1;KALKUN,3,0,0"];
 const BANK=`KOMODO:Kadal raksasa asli Nusa Tenggara Timur
-RENDANG:Masakan daging berbumbu khas Minang
-BOROBUDUR:Candi Buddha besar di Magelang
-ANGKLUNG:Alat musik bambu yang digoyangkan
-BATIK:Kain bermotif yang dibuat dengan malam
-GARUDA:Burung lambang negara Indonesia
-TOBA:Danau dengan Pulau Samosir di tengahnya
-BANDUNG:Kota berjuluk Paris van Java
-SATE:Daging tusuk yang dibakar
-GAMELAN:Seperangkat alat musik Jawa dan Bali
-PANCASILA:Dasar negara kita
-DURIAN:Buah berduri beraroma tajam
-RUPIAH:Mata uang Indonesia
-MERDEKA:Bebas dari penjajahan
-WAYANG:Pertunjukan yang dimainkan dalang
-BECAK:Kendaraan roda tiga yang dikayuh
-TEMPE:Makanan dari kedelai yang diragikan
-BALI:Pulau Dewata
-PELANGI:Lengkung warna-warni setelah hujan
-NELAYAN:Pencari ikan di laut
-PETANI:Orang yang menggarap sawah
-DOKTER:Ia memeriksa orang sakit
-SEPEDA:Kendaraan roda dua yang dikayuh
-MATAHARI:Terbit di timur
-KELAPA:Buah yang airnya segar, pohonnya tinggi
-GAJAH:Hewan berbelalai
-PAYUNG:Dipakai agar tidak kehujanan
-BUKU:Jendela dunia
-PANTAI:Tepi laut
-GUNUNG:Semeru atau Rinjani
-SAMBAL:Pelengkap makan yang pedas
-ANGSA:Unggas berleher panjang
-KERIS:Senjata tradisional berlekuk
-MONAS:Tugu terkenal di Jakarta
-ORANGUTAN:Primata berbulu jingga dari Kalimantan
-PEMUDA:Sumpah tahun 1928 diikrarkan oleh para ...
-SEKOLAH:Tempat murid belajar
-BINTANG:Berkelip di langit malam
-HARIMAU:Kucing besar berloreng
-JERAPAH:Hewan berleher paling panjang
-KUCING:Peliharaan yang mengeong
-KERBAU:Hewan pembajak sawah
-SEMUT:Serangga kecil yang suka gula
-LEBAH:Penghasil madu
-ELANG:Burung pemangsa bermata tajam
-PENYU:Reptil laut bertempurung
-LUMBA:Kata depan nama mamalia laut ...-...
-MERPATI:Burung pengantar surat
-MANGGA:Indramayu terkenal dengan buah ini
-PISANG:Buah kuning kesukaan monyet
-SALAK:Buah berkulit seperti sisik
-PEPAYA:Buah jingga berbiji hitam kecil
-NANAS:Buah bermahkota daun
-RAMBUTAN:Buah merah berbulu
-MANGGIS:Buah berkulit ungu, isinya putih
-SEMANGKA:Buah besar berdaging merah
-JERUK:Buah sumber vitamin C
-BAKSO:Bola daging berkuah
-SOTO:Sup berkuah khas Nusantara
-GUDEG:Masakan nangka muda khas Yogyakarta
-PEMPEK:Makanan ikan khas Palembang
-RAWON:Sup hitam khas Jawa Timur
-KERUPUK:Camilan renyah pelengkap makan
-LONTONG:Nasi padat berbungkus daun pisang
-KETUPAT:Sajian Lebaran berbungkus janur
+SABUN:Pembersih yang berbusa
+PANCI:Alat merebus
+KEDELAI:Bahan baku kecap
+BAWANG:Membuat mata perih saat diiris
 GARAM:Bumbu asin dari air laut
-GULA:Pemanis minuman
-MADURA:Pulau asal karapan sapi
-SUMATRA:Pulau tempat Kota Medan
-PAPUA:Provinsi di ujung timur
-LOMBOK:Pulau tempat Gunung Rinjani
-MEDAN:Ibu kota Sumatra Utara
-SURABAYA:Kota Pahlawan
-SEMARANG:Ibu kota Jawa Tengah
-MAKASSAR:Kota tempat Pantai Losari
-BOGOR:Kota hujan
-BROMO:Gunung berlautan pasir di Jawa Timur
-MUSI:Sungai di Palembang
-KARTINI:Pelopor emansipasi wanita
-SUKARNO:Presiden pertama Indonesia
-HATTA:Wakil presiden pertama
-PROKLAMASI:Pernyataan kemerdekaan
-BENDERA:Merah Putih
-PAHLAWAN:Pejuang yang berjasa
-GURU:Pengajar di kelas
-PILOT:Pengemudi pesawat
-MASINIS:Pengemudi kereta api
-NAKHODA:Pemimpin kapal
-POLISI:Pengatur lalu lintas
-PETINJU:Atlet yang bertarung di ring
-KERETA:Berjalan di atas rel
-PERAHU:Kendaraan air yang didayung
-DELMAN:Kereta yang ditarik kuda
-JENDELA:Lubang angin berdaun kaca
-LEMARI:Tempat menyimpan pakaian
-BANTAL:Alas kepala saat tidur
-CERMIN:Tempat bercermin
-SAPU:Alat membersihkan lantai
-PAYUNGAN:Berlindung memakai payung
-PENSIL:Alat tulis yang diraut
-PENGGARIS:Alat membuat garis lurus
-KAMUS:Buku arti kata
-PETA:Gambar wilayah
-KOMPAS:Penunjuk arah
-JAM:Penunjuk waktu
-HUJAN:Air yang turun dari awan
-EMBUN:Titik air di daun pagi hari
-ANGIN:Udara yang bergerak
-SAWAH:Lahan menanam padi
-HUTAN:Kawasan penuh pepohonan
-LAUTAN:Samudra
-SUNGAI:Aliran air menuju muara
-BULAN:Satelit bumi
-BADMINTON:Bulu tangkis dalam bahasa Inggris
-SILAT:Seni bela diri Nusantara
-CONGKLAK:Permainan papan berlubang dengan biji
-KELERENG:Bola kaca kecil untuk dimainkan
-LAYANGAN:Diterbangkan dengan benang
-SASANDO:Alat musik petik dari Pulau Rote
-SULING:Alat musik tiup dari bambu
-KECAK:Tarian Bali dengan seruan cak
-SONGKET:Kain tenun berbenang emas
-KEBAYA:Busana tradisional wanita
-BLANGKON:Penutup kepala pria Jawa
+CATUR:Olahraga dengan raja dan ratu
+KERINCI:Gunung api tertinggi di Indonesia
+CABAI:Sumber rasa pedas
+ALIS:Rambut di atas mata
+KERTAS:Bahan buku
+MELON:Buah berkulit jaring
 OKSIGEN:Gas yang kita hirup untuk bernapas
-KLOROFIL:Zat hijau daun
-JANTUNG:Organ pemompa darah
-PARU:Organ pernapasan di dada, disebut ...-...
-GINJAL:Organ penyaring darah
-LAMBUNG:Organ tempat makanan dicerna dengan asam
-OTAK:Pusat kendali tubuh
-MAMALIA:Kelompok hewan menyusui
-AMFIBI:Hewan yang hidup di air dan darat
-HERBIVORA:Hewan pemakan tumbuhan
-KARNIVORA:Hewan pemakan daging
-OMNIVORA:Hewan pemakan segala
-GRAVITASI:Gaya tarik bumi
-MAGNET:Benda yang menarik besi
-MERKURIUS:Planet terdekat dari Matahari
-VENUS:Planet yang dijuluki bintang kejora
-MARS:Planet merah
-YUPITER:Planet terbesar di tata surya
-SATURNUS:Planet yang terkenal dengan cincinnya
-GERHANA:Tertutupnya Matahari atau Bulan
-ATOM:Partikel penyusun unsur
-NEWTON:Satuan gaya
-WATT:Satuan daya listrik
-METER:Satuan panjang
-LITER:Satuan volume
-SEGITIGA:Bangun dengan tiga sisi
-PERSEGI:Bangun dengan empat sisi sama panjang
-LINGKARAN:Bangun bundar tanpa sudut
+TURKI:Negara di dua benua beribu kota Ankara
 KUBUS:Bangun ruang bersisi enam persegi
-DIAMETER:Dua kali jari-jari
-PECAHAN:Bilangan seperti setengah dan sepertiga
-PRIMA:Bilangan yang faktornya hanya satu dan dirinya
-LUSIN:Dua belas buah
-ABAD:Seratus tahun
-WINDU:Delapan tahun
-ASIA:Benua terluas
-AFRIKA:Benua tempat Gurun Sahara
-EROPA:Benua tempat negara Prancis
-PASIFIK:Samudra terluas
-NIL:Sungai terkenal di Mesir
-EVEREST:Puncak tertinggi di dunia
-TOKYO:Ibu kota Jepang
-PARIS:Kota Menara Eiffel
-KAIRO:Ibu kota Mesir
-MAJAPAHIT:Kerajaan tempat Gajah Mada mengabdi
-SRIWIJAYA:Kerajaan maritim yang berpusat di Palembang
-DIPONEGORO:Pangeran pemimpin Perang Jawa
-KONSTITUSI:Hukum dasar suatu negara
+BOGOR:Kota hujan
+RIAU:Provinsi beribu kota Pekanbaru
+JERAPAH:Hewan berleher paling panjang
+JEPARA:Kota ukiran
+ATHENA:Ibu kota Yunani
+VENUS:Planet yang dijuluki bintang kejora
+HANOI:Ibu kota Vietnam
+SPANYOL:Negara asal tari flamenco
+SAWAH:Lahan menanam padi
+MONTIR:Ahli memperbaiki mesin
+PENSIL:Alat tulis yang diraut
+SENIN:Hari setelah Minggu
+SETRIKA:Pelicin pakaian
+NYAMUK:Penyebar demam berdarah
+PARU:Organ pernapasan di dada, disebut ...-...
 PRESIDEN:Kepala negara republik
+DAGU:Bagian wajah di bawah bibir
+LALAT:Serangga yang hinggap di sampah
+TOMBAK:Senjata bergagang panjang bermata runcing
+BULAN:Satelit bumi
+BAROMETER:Alat pengukur tekanan udara
+HUTAN:Kawasan penuh pepohonan
+REBANA:Gendang pipih berbingkai
+GURITA:Hewan laut berlengan delapan
+GARUDA:Burung lambang negara Indonesia
+LIDAH:Indra pengecap
+KUNCI:Pembuka gembok
+PASIFIK:Samudra terluas
+KANADA:Negara berbendera daun mapel
+GITAR:Alat musik petik enam senar
+BREBES:Penghasil telur asin
+SUKARNO:Presiden pertama Indonesia
+AMBON:Kota manise
+GERHANA:Tertutupnya Matahari atau Bulan
+TINJU:Olahraga di ring dengan sarung tangan
+MESIR:Negeri piramida
+KURMA:Buah khas bulan puasa
+TERONG:Sayur ungu panjang
+MANGGA:Indramayu terkenal dengan buah ini
+AMFIBI:Hewan yang hidup di air dan darat
+SUNGAI:Aliran air menuju muara
+PAGAR:Pembatas halaman
+SAHARA:Gurun luas di Afrika
+PENGGARIS:Alat membuat garis lurus
+SEMANGKA:Buah besar berdaging merah
+CUMI:Hewan laut bertinta
+SURABAYA:Kota Pahlawan
+HONAI:Rumah adat Papua
+SAWO:Buah cokelat yang manis
 KOPERASI:Badan usaha berasas kekeluargaan
-SINONIM:Persamaan kata
-ANTONIM:Lawan kata
-PANTUN:Puisi lama bersajak a-b-a-b
-DONGENG:Cerita rekaan untuk anak
+STASIUN:Tempat kereta berhenti
+GEREJA:Tempat ibadah umat Kristen
+MANADO:Kota bubur tinutuan
+SEGITIGA:Bangun dengan tiga sisi
+MUSI:Sungai di Palembang
+JAHE:Rimpang penghangat tubuh
+DURIAN:Buah berduri beraroma tajam
+JEPANG:Negeri Sakura
+RIYADH:Ibu kota Arab Saudi
+HIU:Ikan bersirip yang ditakuti
+BIOSKOP:Tempat menonton film
+HIJAU:Warna daun
+BANTAL:Alas kepala saat tidur
+GAMELAN:Seperangkat alat musik Jawa dan Bali
+MATAHARI:Terbit di timur
+MOSKWA:Ibu kota Rusia
+CINA:Negeri Tirai Bambu
+SUSU:Minuman dari sapi perah
 FABEL:Cerita dengan tokoh hewan
-PARAGRAF:Kumpulan kalimat dengan satu gagasan pokok
-EDISON:Penemu yang mengembangkan lampu pijar
-TELEPON:Alat bicara jarak jauh
-MIKROSKOP:Alat melihat benda sangat kecil
-TELESKOP:Alat melihat benda langit
+JARI:Ada lima di tiap tangan
+PEMADAM:Petugas ... kebakaran
+JALA:Alat penangkap ikan
+GINJAL:Organ penyaring darah
+PASAR:Tempat tawar menawar
+MALANG:Kota apel di Jawa Timur
+KIPAS:Pembuat angin
+JAKSA:Penuntut umum
+JERMAN:Negara beribu kota Berlin
+GUNUNG:Semeru atau Rinjani
 TERMOMETER:Alat pengukur suhu
-BAROMETER:Alat pengukur tekanan udara`.split('\n').map(s=>s.split(':'));
-const HARD=`MITOKONDRIA:Organel penghasil energi sel
-RIBOSOM:Tempat sintesis protein
-NEFRON:Unit penyaring pada ginjal
-NEURON:Sel saraf
-INSULIN:Hormon penurun kadar gula darah
-ENZIM:Biokatalisator dalam tubuh
-OSMOSIS:Perpindahan air melalui membran semipermeabel
-DIFUSI:Perpindahan zat dari konsentrasi tinggi ke rendah
-KROMOSOM:Pembawa gen di inti sel
-STOMATA:Mulut daun
-XILEM:Pengangkut air pada tumbuhan
-FLOEM:Pengangkut hasil fotosintesis
-HEMOGLOBIN:Protein pengikat oksigen di darah
-TROMBOSIT:Keping darah
-LEUKOSIT:Sel darah putih
-ERITROSIT:Sel darah merah
-FEMUR:Tulang paha
-TIBIA:Tulang kering
-ISOTOP:Atom seunsur dengan jumlah neutron berbeda
-ELEKTRON:Partikel bermuatan negatif
-NEUTRON:Partikel inti tanpa muatan
-KATALIS:Zat pemercepat reaksi
-SUBLIMASI:Padat langsung menjadi gas
-KONDENSASI:Uap menjadi cair
-NEPTUNUS:Planet terjauh dari Matahari
-URANUS:Planet yang porosnya sangat miring
-ASTEROID:Batuan kecil pengorbit Matahari
-GALAKSI:Kumpulan miliaran bintang
-NEBULA:Awan gas dan debu antarbintang
-STRATOSFER:Lapisan atmosfer tempat ozon
-TROPOSFER:Lapisan atmosfer tempat cuaca terjadi
-SEISMOGRAF:Alat pencatat gempa
-EPISENTRUM:Titik di permukaan tepat di atas pusat gempa
-MAGMA:Batuan cair di dalam bumi
-ARKIPELAGO:Sebutan lain untuk kepulauan
-ISTMUS:Daratan sempit penghubung dua daratan
-DELTA:Endapan di muara sungai
-ATOL:Pulau karang berbentuk cincin
-FJORD:Teluk sempit dan curam bekas gletser
-CANBERRA:Ibu kota Australia
-OTTAWA:Ibu kota Kanada
-ANKARA:Ibu kota Turki
-NAIROBI:Ibu kota Kenya
-LIMA:Ibu kota Peru
+MERAK:Burung berekor indah
+PAHLAWAN:Pejuang yang berjasa
+GERGAJI:Alat pemotong kayu
+METER:Satuan panjang
+PRAMUGARI:Pelayan penumpang pesawat
+DIPONEGORO:Pangeran pemimpin Perang Jawa
+KRAKATAU:Gunung di Selat Sunda yang meletus 1883
+KELERENG:Bola kaca kecil untuk dimainkan
+KLOROFIL:Zat hijau daun
+JAMBU:Buah berbiji banyak atau berbentuk lonceng
+SILAT:Seni bela diri Nusantara
+PETANI:Orang yang menggarap sawah
+GELAS:Wadah minum
+TUMIT:Bagian belakang telapak kaki
+TOMAT:Bahan merah untuk saus
+PONTIANAK:Kota yang dilalui khatulistiwa
+BIDAN:Penolong persalinan
+LAMBUNG:Organ tempat makanan dicerna dengan asam
+GIGI:Alat pengunyah
+CONGKLAK:Permainan papan berlubang dengan biji
+ANGGUR:Buah bergerombol untuk kismis
+KARTINI:Pelopor emansipasi wanita
+ARSITEK:Perancang bangunan
+SATURNUS:Planet yang terkenal dengan cincinnya
+LEBAH:Penghasil madu
+SINGA:Si raja hutan
+SIKU:Sendi di tengah lengan
+SAMBAL:Pelengkap makan yang pedas
+KUPU:Ulat akan menjadi ...-...
+MANILA:Ibu kota Filipina
+MADU:Cairan manis dari sarang lebah
+KELINCI:Hewan bertelinga panjang pemakan wortel
+SONGKET:Kain tenun berbenang emas
+SEOUL:Ibu kota Korea Selatan
+RENCONG:Senjata khas Aceh
+PERSEGI:Bangun dengan empat sisi sama panjang
+BAYAM:Sayur kesukaan Popeye
+TAMAN:Tempat bunga dan bangku
+DUKU:Buah kecil bulat khas Palembang
+PERAK:Medali juara kedua
+LADA:Nama lain merica
+JANTUNG:Organ pemompa darah
+LAUTAN:Samudra
+TERNATE:Kesultanan di Maluku Utara
+CACING:Penggembur tanah alami
+KUJANG:Senjata khas Sunda
+ROMA:Kota Koloseum
+KULKAS:Penyimpan makanan dingin
+EROPA:Benua tempat negara Prancis
+WORTEL:Sayur jingga baik untuk mata
+INDIA:Negara tempat Taj Mahal
+TANGGA:Alat untuk naik ke atap
+HAKIM:Pemutus perkara
+RAWON:Sup hitam khas Jawa Timur
+ORANGUTAN:Primata berbulu jingga dari Kalimantan
+ITALIA:Negara asal piza
+LAMPU:Penerang ruangan
+KENDARI:Ibu kota Sulawesi Tenggara
+SAPU:Alat membersihkan lantai
+SENDOK:Teman garpu
+SERAI:Bumbu beraroma lemon berbentuk batang
+SEMARANG:Ibu kota Jawa Tengah
+KUPANG:Ibu kota Nusa Tenggara Timur
+MANGGIS:Buah berkulit ungu, isinya putih
+WATT:Satuan daya listrik
+PETA:Gambar wilayah
+KAMBING:Hewan kurban berjanggut
+BANDUNG:Kota berjuluk Paris van Java
+BERUANG:Hewan besar yang tidur di musim dingin
+AMAZON:Sungai besar di Brasil
+KERIS:Senjata tradisional berlekuk
+TAMBORA:Gunung di Sumbawa yang meletus 1815
+MASINIS:Pengemudi kereta api
+KEPITING:Hewan bercapit yang berjalan miring
+RUPIAH:Mata uang Indonesia
+PELUKIS:Seniman kanvas
+DIAMETER:Dua kali jari-jari
+LOMBOK:Pulau tempat Gunung Rinjani
+KULIT:Indra peraba
+JAIPONG:Tari khas Jawa Barat
+APOTEKER:Peracik obat
+MAKASSAR:Kota tempat Pantai Losari
+WIHARA:Tempat ibadah umat Buddha
+ELANG:Burung pemangsa bermata tajam
+MADURA:Pulau asal karapan sapi
+HANDUK:Pengering badan
+PURA:Tempat ibadah umat Hindu
+PENYAIR:Pencipta puisi
+BESI:Logam yang mudah berkarat
+ACEH:Provinsi Serambi Mekah
+TERMINAL:Tempat bus berkumpul
+GADANG:Rumah ... adat Minang
+HUJAN:Air yang turun dari awan
+BUKU:Jendela dunia
+GRAVITASI:Gaya tarik bumi
+SINONIM:Persamaan kata
+WINDU:Delapan tahun
+UNGU:Warna manggis
+BADMINTON:Bulu tangkis dalam bahasa Inggris
+KENTANG:Bahan keripik dan perkedel
+KEBAYA:Busana tradisional wanita
+JERUK:Buah sumber vitamin C
+PISANG:Buah kuning kesukaan monyet
+ABU:Sisa pembakaran
+ARIT:Alat pemotong rumput
+MASJID:Tempat ibadah umat Islam
+POLISI:Pengatur lalu lintas
+THAILAND:Negeri Gajah Putih
+ANGIN:Udara yang bergerak
+KANGURU:Hewan berkantong dari Australia
+KABUT:Awan rendah yang menghalangi pandang
+MERKURIUS:Planet terdekat dari Matahari
+BIOLA:Alat musik gesek empat senar
+PANDA:Beruang pemakan bambu
+HIMALAYA:Pegunungan atap dunia
+UNTA:Kapal padang pasir
+PENDET:Tari penyambutan dari Bali
+BRASIL:Negara terbesar di Amerika Selatan
+BEBEK:Unggas yang suka berenang
+LUTUT:Sendi di tengah kaki
+TELEPON:Alat bicara jarak jauh
+ASTRONOT:Penjelajah luar angkasa
+PENYU:Reptil laut bertempurung
+TIFA:Alat musik pukul dari Papua
+EMBER:Wadah air bertangkai
+MAMALIA:Kelompok hewan menyusui
+WAYANG:Pertunjukan yang dimainkan dalang
+PANAHAN:Olahraga busur
+HARIMAU:Kucing besar berloreng
+BEO:Burung yang pandai meniru suara
+BANDARA:Tempat pesawat mendarat
+DELMAN:Kereta yang ditarik kuda
+INTAN:Mineral alami terkeras
+KOMPOR:Sumber api di dapur
+SOTO:Sup berkuah khas Nusantara
+KUDUS:Kota kretek
+PROKLAMASI:Pernyataan kemerdekaan
+DOMBA:Hewan penghasil wol
+MERAH:Warna darah
+KACA:Bahan bening dari pasir
+MEDAN:Ibu kota Sumatra Utara
+LINGKARAN:Bangun bundar tanpa sudut
+KLENTENG:Tempat ibadah umat Konghucu
+KENCUR:Bahan jamu beras ...
+DERMAGA:Tempat kapal bersandar
+SUMBA:Pulau kuda sandalwood
+PINTU:Jalan masuk rumah
+ANGSA:Unggas berleher panjang
+SRIWIJAYA:Kerajaan maritim yang berpusat di Palembang
+SELIMUT:Penghangat saat tidur
+BASKET:Olahraga memasukkan bola ke keranjang
+GAJAH:Hewan berbelalai
+GURU:Pengajar di kelas
+SEPAKBOLA:Olahraga sebelas lawan sebelas
+SEKOLAH:Tempat murid belajar
+DESEMBER:Bulan terakhir
+SALAK:Buah berkulit seperti sisik
+KARNIVORA:Hewan pemakan daging
+EMAS:Logam mulia kuning
+SEMUT:Serangga kecil yang suka gula
+EVEREST:Puncak tertinggi di dunia
+GARUT:Kota dodol
+ATAP:Penutup atas rumah
+GUNTING:Alat pemotong kertas
+ABAD:Seratus tahun
+FLORES:Pulau tempat Danau Kelimutu
+JALAK:Burung khas Bali
+NEWTON:Satuan gaya
+RUSIA:Negara terluas di dunia
+BOROBUDUR:Candi Buddha besar di Magelang
+LITER:Satuan volume
+NIL:Sungai terkenal di Mesir
+OTAK:Pusat kendali tubuh
+MARS:Planet merah
+REOG:Kesenian Ponorogo
+OMNIVORA:Hewan pemakan segala
+JAMBI:Provinsi tempat Candi Muaro
+BECAK:Kendaraan roda tiga yang dikayuh
+PARAGRAF:Kumpulan kalimat dengan satu gagasan pokok
+ONDEL:Boneka raksasa Betawi, ...-...
+NELAYAN:Pencari ikan di laut
+KONSTITUSI:Hukum dasar suatu negara
+VOLI:Olahraga dengan smes di atas net
+TEMPE:Makanan dari kedelai yang diragikan
+PERAWAT:Pendamping dokter
+BATIK:Kain bermotif yang dibuat dengan malam
+LAYANGAN:Diterbangkan dengan benang
+PETIR:Kilatan disertai gemuruh
+PETINJU:Atlet yang bertarung di ring
+MONAS:Tugu terkenal di Jakarta
+KOMPAS:Penunjuk arah
+TOBA:Danau dengan Pulau Samosir di tengahnya
+CANGKUL:Alat petani mengolah tanah
+KATAK:Dulunya kecebong
+KUDA:Penarik andong
+SULING:Alat musik tiup dari bambu
+ATOM:Partikel penyusun unsur
+PIRING:Wadah nasi saat makan
+KETUPAT:Sajian Lebaran berbungkus janur
+LONTONG:Nasi padat berbungkus daun pisang
+KECAK:Tarian Bali dengan seruan cak
+MALAYSIA:Negara beribu kota Kuala Lumpur
+APEL:Buah khas Malang
+DOKTER:Ia memeriksa orang sakit
+LENGKUAS:Disebut juga laos
+UDANG:Bahan utama terasi
+PEMUDA:Sumpah tahun 1928 diikrarkan oleh para ...
+BATAM:Kota dekat Singapura
+PALU:Alat pemukul paku
+LUSIN:Dua belas buah
+KUCING:Peliharaan yang mengeong
+TELINGA:Indra pendengar
+BANJIR:Air meluap
+KOPI:Minuman berkafein dari biji sangrai
+SINGKONG:Bahan tape dan getuk
+MAGNET:Benda yang menarik besi
+BELANDA:Negeri kincir angin
+PECAHAN:Bilangan seperti setengah dan sepertiga
+TEH:Minuman seduhan daun
+AGUSTUS:Bulan kemerdekaan
+BROMO:Gunung berlautan pasir di Jawa Timur
+DONGENG:Cerita rekaan untuk anak
+YUPITER:Planet terbesar di tata surya
+BAHU:Pangkal lengan
+TENIS:Olahraga raket di Wimbledon
+AFRIKA:Benua tempat Gurun Sahara
+MAJAPAHIT:Kerajaan tempat Gajah Mada mengabdi
+NAKHODA:Pemimpin kapal
+KERBAU:Hewan pembajak sawah
+ULAR:Reptil tanpa kaki
+MUSEUM:Tempat menyimpan benda bersejarah
+TELESKOP:Alat melihat benda langit
+BELIMBING:Buah berbentuk bintang
+KANGKUNG:Sayur yang sering ditumis terasi
+TSUNAMI:Gelombang besar akibat gempa laut
+LONDON:Kota Big Ben
+JOGLO:Rumah adat Jawa
+TUPAI:Hewan lincah pemanjat pohon kelapa
+HIDUNG:Indra pencium
+MIKROSKOP:Alat melihat benda sangat kecil
+KUNYIT:Rimpang pemberi warna kuning
+RAMBUTAN:Buah merah berbulu
+TONGKONAN:Rumah adat Toraja
+MERPATI:Burung pengantar surat
+PERAHU:Kendaraan air yang didayung
+KURSI:Tempat duduk
+BUAYA:Reptil pemangsa di sungai
+PARIS:Kota Menara Eiffel
+AKUNTAN:Ahli pembukuan
+KERUPUK:Camilan renyah pelengkap makan
+KERETA:Berjalan di atas rel
+ANGKLUNG:Alat musik bambu yang digoyangkan
+PRIMA:Bilangan yang faktornya hanya satu dan dirinya
+BADAK:Hewan bercula di Ujung Kulon
+PAYUNG:Dipakai agar tidak kehujanan
+SIRSAK:Buah hijau berduri lunak
+BANTENG:Lambang sila keempat
+TEMBAGA:Logam penghantar pada kabel
+HATTA:Wakil presiden pertama
+CENGKEH:Rempah harum khas Maluku
+TOKYO:Ibu kota Jepang
+KAIRO:Ibu kota Mesir
+BAKSO:Bola daging berkuah
+LAMPUNG:Provinsi dengan taman gajah Way Kambas
+RENANG:Olahraga di kolam
+JAGUNG:Bahan popcorn
+MATA:Indra penglihat
+GULA:Pemanis minuman
+GORONTALO:Provinsi berjuluk Serambi Madinah
+EDISON:Penemu yang mengembangkan lampu pijar
+NANGKA:Bahan gudeg
+PILOT:Pengemudi pesawat
+PADANG:Ibu kota Sumatra Barat
+HERBIVORA:Hewan pemakan tumbuhan
+PAPUA:Provinsi di ujung timur
+JENDELA:Lubang angin berdaun kaca
+PIANO:Alat musik bertuts
+SASANDO:Alat musik petik dari Pulau Rote
+MEJA:Teman kursi
+KEMARAU:Musim tanpa hujan
+APOTEK:Tempat menebus resep
+ANTONIM:Lawan kata
+SAMAN:Tari Aceh sambil duduk berbaris
+MANDAU:Senjata khas Dayak
+SATE:Daging tusuk yang dibakar
+SEPEDA:Kendaraan roda dua yang dikayuh
+BENDERA:Merah Putih
+MERDEKA:Bebas dari penjajahan
+BLANGKON:Penutup kepala pria Jawa
+PEMPEK:Makanan ikan khas Palembang
+KELAPA:Buah yang airnya segar, pohonnya tinggi
+CENDRAWASIH:Burung surga dari Papua
+SUMATRA:Pulau tempat Kota Medan
+JUMAT:Hari sebelum Sabtu
+PEPAYA:Buah jingga berbiji hitam kecil
+TIKUS:Buruan kucing di rumah
+ALPUKAT:Buah hijau berdaging lembut
+ASIA:Benua terluas
+RENDANG:Masakan daging berbumbu khas Minang
+LELE:Ikan berkumis
+NOTARIS:Pembuat akta resmi
+PAUS:Mamalia terbesar di laut
+SUMUR:Sumber air galian
+BALI:Pulau Dewata
+EMBUN:Titik air di daun pagi hari
+PENJAHIT:Pembuat baju
+KAMUS:Buku arti kata
+KOLINTANG:Alat musik kayu dari Minahasa
+KARET:Getah bahan ban
+SAMARINDA:Ibu kota Kalimantan Timur
+PANTUN:Puisi lama bersajak a-b-a-b
+WAJAN:Alat menggoreng
+DOHA:Ibu kota Qatar
+PANTAI:Tepi laut
+CERMIN:Tempat bercermin
+JAM:Penunjuk waktu
+GAYUNG:Alat mandi untuk mengambil air
+BANTEN:Provinsi tempat Badui
+ZEBRA:Kuda belang hitam putih
+AYAM:Unggas yang berkokok
+PANCASILA:Dasar negara kita
+BINTANG:Berkelip di langit malam
+PELANGI:Lengkung warna-warni setelah hujan
+LEMARI:Tempat menyimpan pakaian
+ULOS:Kain tenun Batak
+PALA:Rempah dari Banda
+NANAS:Buah bermahkota daun
+MARET:Bulan ketiga
+SALJU:Butiran es yang turun
+GUDEG:Masakan nangka muda khas Yogyakarta
+SOLO:Kota batik Laweyan
+RENAISANS:Zaman kelahiran kembali seni di Eropa
 OSLO:Ibu kota Norwegia
-ANDES:Pegunungan panjang di Amerika Selatan
-KUTAI:Kerajaan Hindu tertua di Indonesia
+SUBLIMASI:Padat langsung menjadi gas
+HIPOTENUSA:Sisi miring segitiga siku-siku
+CANBERRA:Ibu kota Australia
+OSMOSIS:Perpindahan air melalui membran semipermeabel
+DEFLASI:Penurunan harga secara umum
+PROLOG:Bagian pembuka cerita
+ENZIM:Biokatalisator dalam tubuh
+LINGGARJATI:Perundingan Indonesia Belanda tahun 1946
+PATTIMURA:Pahlawan dari Maluku
+NAIROBI:Ibu kota Kenya
+INSULIN:Hormon penurun kadar gula darah
+MONOPOLI:Pasar dengan satu penjual
+METAFORA:Majas perbandingan tanpa kata seperti
+ANKARA:Ibu kota Turki
+ISTMUS:Daratan sempit penghubung dua daratan
+ASTRONOMI:Ilmu tentang benda langit
+MODUS:Nilai yang paling sering muncul
+OTTAWA:Ibu kota Kanada
+RIBOSOM:Tempat sintesis protein
+ASTEROID:Batuan kecil pengorbit Matahari
+GURINDAM:Puisi lama dua baris berisi nasihat
+FIRAUN:Gelar raja Mesir kuno
+TROMBOSIT:Keping darah
+KONDENSASI:Uap menjadi cair
+ALGORITMA:Urutan langkah penyelesaian masalah
+FLOEM:Pengangkut hasil fotosintesis
+KROMOSOM:Pembawa gen di inti sel
+GALAKSI:Kumpulan miliaran bintang
+RENVILLE:Perjanjian di atas kapal perang Amerika
+DIVIDEN:Pembagian laba kepada pemegang saham
+BINER:Sistem bilangan nol dan satu
+STRATOSFER:Lapisan atmosfer tempat ozon
+SERVER:Komputer penyedia layanan jaringan
+ERITROSIT:Sel darah merah
 SINGASARI:Kerajaan yang didirikan Ken Arok
+ENIGMA:Mesin sandi Jerman pada Perang Dunia II
+ATOL:Pulau karang berbentuk cincin
 PAJAJARAN:Kerajaan Sunda beribu kota Pakuan
 DEMAK:Kesultanan Islam pertama di Jawa
-LINGGARJATI:Perundingan Indonesia Belanda tahun 1946
-RENVILLE:Perjanjian di atas kapal perang Amerika
-MULTATULI:Nama pena penulis Max Havelaar
-PATTIMURA:Pahlawan dari Maluku
-RENAISANS:Zaman kelahiran kembali seni di Eropa
-FIRAUN:Gelar raja Mesir kuno
-INFLASI:Kenaikan harga secara umum dan terus-menerus
-DEFLASI:Penurunan harga secara umum
 DEVISA:Alat pembayaran luar negeri
-MONOPOLI:Pasar dengan satu penjual
-DIVIDEN:Pembagian laba kepada pemegang saham
-YUDIKATIF:Kekuasaan kehakiman
-LEGISLATIF:Kekuasaan pembuat undang-undang
-EKSEKUTIF:Kekuasaan pelaksana undang-undang
-AMANDEMEN:Perubahan resmi atas undang-undang dasar
-HIPOTENUSA:Sisi miring segitiga siku-siku
-TRAPESIUM:Segi empat dengan sepasang sisi sejajar
-MEDIAN:Nilai tengah data terurut
-MODUS:Nilai yang paling sering muncul
-LOGARITMA:Kebalikan dari perpangkatan
-METAFORA:Majas perbandingan tanpa kata seperti
-HIPERBOLA:Majas yang melebih-lebihkan
 HOMONIM:Kata sama ejaan dan bunyi, beda arti
-AKRONIM:Singkatan yang dibaca sebagai kata
-GURINDAM:Puisi lama dua baris berisi nasihat
-EPILOG:Bagian penutup cerita
-PROLOG:Bagian pembuka cerita
-ALGORITMA:Urutan langkah penyelesaian masalah
-BINER:Sistem bilangan nol dan satu
+MULTATULI:Nama pena penulis Max Havelaar
+EPISENTRUM:Titik di permukaan tepat di atas pusat gempa
+NEFRON:Unit penyaring pada ginjal
+ENTOMOLOGI:Ilmu tentang serangga
+YUDIKATIF:Kekuasaan kehakiman
 PIKSEL:Titik terkecil gambar digital
-SERVER:Komputer penyedia layanan jaringan
-ENIGMA:Mesin sandi Jerman pada Perang Dunia II
+LEGISLATIF:Kekuasaan pembuat undang-undang
+MITOKONDRIA:Organel penghasil energi sel
+AKRONIM:Singkatan yang dibaca sebagai kata
+NEPTUNUS:Planet terjauh dari Matahari
+ANDES:Pegunungan panjang di Amerika Selatan
+NEUTRON:Partikel inti tanpa muatan
+EKSEKUTIF:Kekuasaan pelaksana undang-undang
+LEUKOSIT:Sel darah putih
+TRAPESIUM:Segi empat dengan sepasang sisi sejajar
+EPILOG:Bagian penutup cerita
+ISOTOP:Atom seunsur dengan jumlah neutron berbeda
+HEMOGLOBIN:Protein pengikat oksigen di darah
+MAGMA:Batuan cair di dalam bumi
+KUTAI:Kerajaan Hindu tertua di Indonesia
+LOGARITMA:Kebalikan dari perpangkatan
+XILEM:Pengangkut air pada tumbuhan
+URANUS:Planet yang porosnya sangat miring
+TROPOSFER:Lapisan atmosfer tempat cuaca terjadi
+NEBULA:Awan gas dan debu antarbintang
+ARKIPELAGO:Sebutan lain untuk kepulauan
+AMANDEMEN:Perubahan resmi atas undang-undang dasar
+LIMA:Ibu kota Peru
+HIPERBOLA:Majas yang melebih-lebihkan
+DIFUSI:Perpindahan zat dari konsentrasi tinggi ke rendah
+INFLASI:Kenaikan harga secara umum dan terus-menerus
 ARKEOLOGI:Ilmu tentang peninggalan purbakala
-ASTRONOMI:Ilmu tentang benda langit
-ENTOMOLOGI:Ilmu tentang serangga`.split('\n').map(s=>s.split(':'));
+SEISMOGRAF:Alat pencatat gempa
+TIBIA:Tulang kering
+NEURON:Sel saraf
+STOMATA:Mulut daun
+FEMUR:Tulang paha
+DELTA:Endapan di muara sungai
+KATALIS:Zat pemercepat reaksi
+ELEKTRON:Partikel bermuatan negatif
+MEDIAN:Nilai tengah data terurut
+FJORD:Teluk sempit dan curam bekas gletser
+TIMUN:Sayur segar teman sambal
+LABU:Bahan kolak berwarna jingga
+PARE:Sayur yang pahit
+BUNCIS:Sayur polong panjang dan pendek
+SAWI:Sayur teman mi ayam
+KUBIS:Nama lain kol
+SELEDRI:Daun penyedap sup
+KEMANGI:Daun lalapan beraroma wangi
+PETAI:Biji hijau beraroma kuat
+JENGKOL:Lalapan yang baunya tajam
+TAHU:Olahan kedelai berwarna putih
+SIOMAY:Kukusan ikan bersaus kacang
+CILOK:Jajanan aci dicolok
+SERABI:Kue bulat bersantan khas Bandung
+KLEPON:Bola hijau berisi gula merah
+ONDE:Kue bertabur wijen, ...-...
+LEMPER:Ketan berisi ayam
+LUMPIA:Makanan gulung khas Semarang
+BIKA:Kue ... Ambon
+DODOL:Penganan kenyal dari ketan
+KOLAK:Hidangan manis bersantan saat buka puasa
+CENDOL:Butiran hijau dalam es
+BAJIGUR:Minuman hangat bersantan dari Sunda
+WEDANG:Sebutan Jawa untuk minuman hangat
+OPOR:Ayam berkuah santan saat Lebaran
+PECEL:Sayuran bersiram bumbu kacang
+RUJAK:Irisan buah bersambal gula merah
+KARAK:Kerupuk dari nasi
+TERASI:Bumbu dari udang fermentasi
+KECAP:Saus hitam manis
+CUKA:Cairan asam dapur
+MINYAK:Dipakai untuk menggoreng
+TEPUNG:Bahan utama adonan kue
+RAGI:Pengembang adonan
+SANTAN:Perasan kelapa parut
+KETAN:Beras yang lengket
+BERAS:Gabah yang sudah digiling
+PADI:Tanaman penghasil nasi
+TEBU:Bahan baku gula pasir
+AREN:Pohon penghasil kolang-kaling
+ROTAN:Bahan anyaman kursi
+BAMBU:Tanaman beruas yang berongga
+JATI:Kayu mahal untuk mebel
+CEMARA:Pohon berdaun jarum
+BERINGIN:Lambang sila ketiga
+KAKTUS:Tanaman gurun berduri
+ANGGREK:Bunga yang sering menempel di pohon
+MAWAR:Bunga berduri
+MELATI:Bunga putih puspa bangsa
+KAMBOJA:Bunga yang sering ada di Bali
+TERATAI:Bunga yang mengapung di kolam
+RAFFLESIA:Bunga raksasa dari Bengkulu
+AKAR:Bagian tumbuhan penyerap air
+BATANG:Penopang daun dan bunga
+BENIH:Biji untuk ditanam
+PUPUK:Penyubur tanah
+PANEN:Waktu memetik hasil
+KEBUN:Lahan tanaman buah
+LADANG:Tanah garapan tanpa pengairan
+BUKIT:Lebih rendah dari gunung
+LEMBAH:Dataran rendah di antara gunung
+JURANG:Lereng yang curam dan dalam
+TEBING:Dinding batu yang tegak
+RAWA:Lahan basah berlumpur
+TELAGA:Danau kecil
+SELAT:Laut sempit di antara pulau
+TELUK:Laut yang menjorok ke darat
+TANJUNG:Daratan yang menjorok ke laut
+KARANG:Rumah ikan di dasar laut
+OMBAK:Gerakan air di pantai
+PASIR:Butiran halus di pantai
+LUMPUR:Tanah basah yang lembek
+BATU:Benda keras di sungai
+DEBU:Partikel halus beterbangan
+ASAP:Muncul dari pembakaran
+BARA:Arang yang masih menyala
+API:Panas dan menyala
+CAHAYA:Membuat benda terlihat
+BAYANG:Muncul saat cahaya terhalang
+GEMA:Pantulan bunyi
+FAJAR:Cahaya awal pagi
+SENJA:Waktu matahari terbenam
+SIANG:Waktu matahari tinggi
+MALAM:Waktu untuk tidur
+MINGGU:Tujuh hari
+DEKADE:Sepuluh tahun
+DETIK:Satuan waktu terkecil di jam
+KALENDER:Daftar tanggal
+IMLEK:Tahun baru Tionghoa
+NYEPI:Hari raya hening di Bali
+WAISAK:Hari raya umat Buddha
+NATAL:Hari raya 25 Desember
+LEBARAN:Sebutan populer Idulfitri
+PUASA:Menahan lapar dan haus
+ZAKAT:Kewajiban berbagi harta
+ADIK:Saudara yang lebih muda
+KAKAK:Saudara yang lebih tua
+NENEK:Ibu dari ayah atau ibu
+KAKEK:Suami nenek
+PAMAN:Saudara laki-laki orang tua
+BIBI:Saudara perempuan orang tua
+CUCU:Anak dari anak
+MERTUA:Orang tua istri atau suami
+TETANGGA:Orang yang rumahnya dekat
+SAHABAT:Teman karib
+DESA:Dipimpin kepala desa
+CAMAT:Pemimpin kecamatan
+BUPATI:Pemimpin kabupaten
+GUBERNUR:Pemimpin provinsi
+MENTERI:Pembantu presiden
+PEMILU:Pesta demokrasi
+PAJAK:Iuran wajib kepada negara
+TABUNGAN:Uang yang disimpan
+BANK:Lembaga penyimpan uang
+UTANG:Kewajiban yang harus dibayar
+MODAL:Bekal awal usaha
+LABA:Keuntungan usaha
+RUGI:Lawan untung
+PEDAGANG:Orang yang berjualan
+PEMBELI:Orang yang membayar barang
+SURAT:Pesan yang dikirim lewat pos
+PRANGKO:Ditempel di amplop
+AMPLOP:Pembungkus surat
+KORAN:Berita cetak harian
+MAJALAH:Terbitan berkala bergambar
+RADIO:Media siaran suara
+INTERNET:Jaringan yang menghubungkan dunia
+KOMPUTER:Mesin pengolah data
+TETIKUS:Padanan kata mouse
+UNGGAH:Padanan kata upload
+UNDUH:Padanan kata download
+DARING:Padanan kata online
+LURING:Padanan kata offline
+SWAFOTO:Padanan kata selfie
+GAWAI:Padanan kata gadget
+TAGAR:Padanan kata hashtag
+SUREL:Surat elektronik
+SANDI:Kata rahasia untuk masuk
+BATERAI:Penyimpan daya ponsel
+KAMERA:Alat memotret
+ROBOT:Mesin yang bisa bekerja otomatis
+SATELIT:Pengorbit planet
+ROKET:Wahana menuju antariksa
+HELIKOPTER:Pesawat berbaling di atas
+BALON:Terbang berisi udara panas atau gas
+SEPUR:Sebutan Jawa untuk kereta
+TRUK:Kendaraan pengangkut barang
+AMBULANS:Kendaraan pembawa orang sakit
+BAJAJ:Kendaraan roda tiga bermotor
+ANGKOT:Kendaraan umum dalam kota
+SAMPAN:Perahu kecil
+RAKIT:Susunan bambu yang mengapung
+JEMBATAN:Penghubung dua tepi sungai
+BENDUNGAN:Penahan air sungai
+MERCUSUAR:Menara pemandu kapal
+ISTANA:Tempat tinggal raja
+BENTENG:Bangunan pertahanan
+CANDI:Bangunan batu peninggalan Hindu Buddha
+PRASASTI:Batu bertulis peninggalan sejarah
+FOSIL:Sisa makhluk purba yang membatu
+ARCA:Patung peninggalan kuno
+KELOMANG:Hewan pantai yang meminjam cangkang
+SIPUT:Hewan lambat pembawa rumah
+BELALANG:Serangga pelompat
+JANGKRIK:Serangga yang mengerik di malam hari
+KUMBANG:Serangga bersayap keras
+CAPUNG:Serangga mirip helikopter
+RAYAP:Pemakan kayu
+KECOA:Serangga dapur yang menjijikkan
+LINTAH:Hewan pengisap darah
+BUNGLON:Reptil yang berubah warna
+CICAK:Reptil kecil di dinding
+TOKEK:Reptil yang bunyinya seperti namanya
+IGUANA:Kadal hijau dari Amerika
+MUSANG:Penghasil kopi luwak
+LANDAK:Hewan berduri
+RUSA:Hewan bertanduk cabang di Istana Bogor
+ANOA:Hewan khas Sulawesi mirip kerbau kecil
+BEKANTAN:Monyet berhidung panjang
+TAPIR:Hewan hitam putih berbelalai pendek
+BABIRUSA:Hewan Sulawesi bertaring melengkung
+KASUARI:Burung besar tak bisa terbang dari Papua
+MALEO:Burung Sulawesi yang mengubur telurnya
+PELIKAN:Burung berkantong di paruh
+KOLIBRI:Burung sangat kecil pengisap nektar
+GAGAK:Burung berbulu hitam legam
+PIPIT:Burung kecil pemakan padi
+BANGAU:Burung berkaki panjang di sawah
+WALET:Penghasil sarang yang mahal
+KALKUN:Unggas berukuran besar dari Amerika
+PINGUIN:Burung Antartika yang pandai berenang
+KOALA:Hewan Australia pemakan daun eukaliptus
+GORILA:Kera terbesar
+JAGUAR:Kucing besar dari Amerika
+SERIGALA:Hewan yang melolong
+RUBAH:Hewan licik dalam dongeng
+BISON:Sapi liar Amerika Utara
+KUDANIL:Hewan besar Afrika penyuka air
+HAMSTER:Peliharaan kecil pemutar roda
+ARWANA:Ikan hias bersisik mengilap
+TONGKOL:Ikan laut kerabat tuna
+BANDENG:Ikan berduri banyak khas Semarang
+GURAME:Ikan tawar favorit restoran Sunda
+TERI:Ikan asin berukuran mini
+BELUT:Ikan licin mirip ular
+SOTONG:Kerabat cumi bertulang pipih`.split('\n').map(s=>s.split(':'));
 const $=s=>document.querySelector(s),MAX=11;
 let words,cells,cur,pos,done,lvl=1,open=1,seed,target,timer,pts=300,won=0;
 const rnd=()=>(seed=(seed*48271)%2147483647)/2147483647;
-try{open=Math.min(300,+localStorage.getItem('tts-level')||1)}catch{}
+try{open=Math.min(100,+localStorage.getItem('tts2-level')||1)}catch{}
 won=open-1;
-try{const p=localStorage.getItem('tts-pts');if(p!==null)pts=+p;won=+localStorage.getItem('tts-won')||won}catch{}
-if(won>=open)open=Math.min(300,won+1);
-const save=()=>{document.querySelector('#pts').textContent=pts;try{localStorage.setItem('tts-pts',pts);localStorage.setItem('tts-won',won)}catch{}};
+try{const p=localStorage.getItem('tts-pts');if(p!==null)pts=+p;won=+localStorage.getItem('tts2-won')||won}catch{}
+if(won>=open)open=Math.min(100,won+1);
+const save=()=>{document.querySelector('#pts').textContent=pts;try{localStorage.setItem('tts-pts',pts);localStorage.setItem('tts2-won',won)}catch{}};
 const key=(r,c)=>r+','+c;
-function build(){
- const list=[...(lvl>200?HARD:BANK)],g=new Map,out=[];
- for(let i=list.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
- let box=[0,0,0,0];
- const put=(a,clue,r,c,d)=>{[...a].forEach((l,i)=>{const R=r+(d?i:0),C=c+(d?0:i);g.set(key(R,C),l);box=[Math.min(box[0],R),Math.max(box[1],R),Math.min(box[2],C),Math.max(box[3],C)]});out.push({a,clue,r,c,d})};
- const fit=(a,r,c,d)=>{
-  const dr=d?1:0,dc=d?0:1,n=a.length,er=r+dr*(n-1),ec=c+dc*(n-1);
-  if(Math.max(box[1],er)-Math.min(box[0],r)>=MAX||Math.max(box[3],ec)-Math.min(box[2],c)>=MAX)return 0;
-  if(g.has(key(r-dr,c-dc))||g.has(key(er+dr,ec+dc)))return 0;
-  let x=0;
-  for(let i=0;i<n;i++){const R=r+dr*i,C=c+dc*i,v=g.get(key(R,C));
-   if(v){if(v!==a[i]||out.some(w=>w.d===d&&(d?w.c===C&&R>=w.r&&R<w.r+w.a.length:w.r===R&&C>=w.c&&C<w.c+w.a.length)))return 0;x++}
-   else if(g.has(key(R+dc,C+dr))||g.has(key(R-dc,C-dr)))return 0}
-  return x<n?x:0};
- const first=list.find(w=>w[0].length<=9);
- put(first[0],first[1],0,0,0);
- for(const[a,clue]of list){
-  if(out.length>=target)break;
-  if(out.some(w=>w.a===a))continue;
-  let best;
-  for(const[k,l]of g){const[R,C]=k.split(',').map(Number);
-   [...a].forEach((ch,i)=>{if(ch===l)for(const d of[0,1]){const r=R-(d?i:0),c=C-(d?0:i),x=fit(a,r,c,d);if(x&&(!best||x>best.x))best={r,c,d,x}}})}
-  if(best)put(a,clue,best.r,best.c,best.d)}
- return{out,box};
-}
 function start(){
- let res;seed=lvl*9973;target=5+Math.min(5,Math.floor((lvl-1)/40));
- clearTimeout(timer);
- $('#lv').innerHTML=Array.from({length:300},(_,i)=>`<option value="${i+1}"${i>=open?' disabled':''}>Level ${i+1}${i>=open?' 🔒':''}</option>`).join('');$('#lv').value=lvl;
- for(let i=0;i<60;i++){const t=build();if(!res||t.out.length>res.out.length)res=t}
- const{out,box}=res,cols=box[3]-box[2]+1,rows=box[1]-box[0]+1;
- out.forEach(w=>{w.r-=box[0];w.c-=box[2]});
+  clearTimeout(timer);
+ $('#lv').innerHTML=Array.from({length:100},(_,i)=>`<option value="${i+1}"${i>=open?' disabled':''}>Level ${i+1}${i>=open?' 🔒':''}</option>`).join('');$('#lv').value=lvl;
+ const clue=new Map(BANK),out=LV[lvl-1].split(';').map(x=>{const[a,r,c,d]=x.split(',');return{a,clue:clue.get(a),r:+r,c:+c,d:+d}}),cols=Math.max(...out.map(w=>w.c+(w.d?1:w.a.length))),rows=Math.max(...out.map(w=>w.r+(w.d?w.a.length:1)));
  out.sort((a,b)=>a.r-b.r||a.c-b.c);
  cells={};let n=0;const num={};
  for(const w of out){w.n=num[key(w.r,w.c)]??=++n;
@@ -387,7 +806,7 @@ function type(l){
  if(l){c.v=l;c.s='';if(pos<cur.a.length-1)pos++}
  else{if(!c.v&&pos>0)c=cells[cur.k[--pos]];c.v=c.s=''}
  draw();win()}
-function win(){if(Object.values(cells).every(c=>c.v===c.l)){done=true;let bonus='';if(lvl>won){won=lvl;pts+=50;bonus=' +50 poin';save()}open=Math.max(open,Math.min(300,lvl+1));try{localStorage.setItem('tts-level',open)}catch{}if(lvl<300)timer=setTimeout(()=>{lvl++;start()},1800);$('#msg').textContent=lvl<300?`Level ${lvl} selesai! 🎉`:'Selamat, 300 level tamat! 🏆';$('#msg').textContent+=bonus}}
+function win(){if(Object.values(cells).every(c=>c.v===c.l)){done=true;let bonus='';if(lvl>won){won=lvl;pts+=50;bonus=' +50 poin';save()}open=Math.max(open,Math.min(100,lvl+1));try{localStorage.setItem('tts2-level',open)}catch{}if(lvl<100)timer=setTimeout(()=>{lvl++;start()},1800);$('#msg').textContent=lvl<100?`Level ${lvl} selesai! 🎉`:'Selamat, 100 level tamat! 🏆';$('#msg').textContent+=bonus}}
 ['QWERTYUIOP','ASDFGHJKL','ZXCVBNM⌫'].forEach(s=>{const d=document.createElement('div');d.className='row';[...s].forEach(l=>{const b=document.createElement('button');b.textContent=l;if(l==='⌫'){b.className='w';b.setAttribute('aria-label','Hapus')}b.onclick=()=>type(l==='⌫'?'':l);d.append(b)});$('#kb').append(d)});
 onkeydown=e=>{if(/^[a-z]$/i.test(e.key)&&!e.ctrlKey&&!e.metaKey)type(e.key.toUpperCase());else if(e.key==='Backspace')type('')};
 const step=s=>select(words[(words.indexOf(cur)+s+words.length)%words.length]);
