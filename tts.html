@@ -406,5 +406,6 @@ lvl=open;start();
 const logo=$('header svg').cloneNode(true);logo.setAttribute('width',180);logo.setAttribute('height',180);$('#logo').append(logo);
 $('#play').onclick=()=>$('#splash').hidden=true;
 </script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
