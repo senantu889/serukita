@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TTS Serukita</title>
+<link rel="manifest" href="tts.webmanifest">
+<link rel="icon" href="tts-192.png">
+<meta name="theme-color" content="#16205a">
 <meta name="claude:search" content="Game teka-teki silang (TTS) berbahasa Indonesia. Ketuk kotak, baca petunjuk, lalu isi jawaban dengan papan huruf di layar. Ada 300 level berurutan dengan jumlah soal yang bertambah.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef1fb;--ink:#16205a;--cell:#fff;--word:#d5dcff;--on:#ffcf33;--ok:#bdf0cc;--no:#ffc6c6;--key:#fff}
@@ -32,6 +35,7 @@ li{margin:4px 0;cursor:pointer}h2{font-size:1rem}
 </style>
 </head>
 <body>
+<div id="splash" style="position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px"><div id="logo"></div><div style="font-size:3.5rem;font-weight:800;line-height:1">TTS</div><div style="font-size:1.3rem;font-weight:700">Teka-Teki Serukita</div><button id="play" style="margin-top:24px;padding:14px 56px;font-size:1.2rem;background:#ffcf33;color:#16205a;border:2px solid #16205a">Mulai</button></div>
 <main>
 <header style="display:flex;align-items:center;gap:12px"><svg width="64" height="64" viewBox="0 0 320 320" aria-hidden="true"><rect width="320" height="320" rx="56" fill="#fff"/><g transform="translate(66 34)" stroke="#16205a" stroke-width="5"><path fill="#fff" d="M0 0h60v60H0zM64 0h60v60H64z"/><path fill="#ffcf33" d="M128 0h60v60h-60z"/><path fill="#d5dcff" d="M128 64h60v60h-60zM128 128h60v60h-60zM128 192h60v60h-60z"/><g fill="#16205a" stroke="none" font-size="40" font-weight="800" text-anchor="middle"><text x="30" y="44">T</text><text x="94" y="44">T</text><text x="158" y="44">S</text><text x="158" y="108">E</text><text x="158" y="172">R</text><text x="158" y="236">U</text></g></g></svg><div><h1 style="margin:0;font-size:2rem;line-height:1">TTS</h1><div style="font-weight:700">Teka-Teki Serukita</div></div></header>
 <p>Poin: <b id="pts"></b></p>
@@ -399,7 +403,8 @@ save();
 $('#new').onclick=start;
 $('#lv').onchange=e=>{lvl=+e.target.value;start()};
 lvl=open;start();
+const logo=$('header svg').cloneNode(true);logo.setAttribute('width',180);logo.setAttribute('height',180);$('#logo').append(logo);
+$('#play').onclick=()=>$('#splash').hidden=true;
 </script>
 </body>
 </html>
-
