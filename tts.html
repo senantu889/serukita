@@ -1,1 +1,405 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TTS Serukita</title>
+<meta name="claude:search" content="Game teka-teki silang (TTS) berbahasa Indonesia. Ketuk kotak, baca petunjuk, lalu isi jawaban dengan papan huruf di layar. Ada 300 level berurutan dengan jumlah soal yang bertambah.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef1fb;--ink:#16205a;--cell:#fff;--word:#d5dcff;--on:#ffcf33;--ok:#bdf0cc;--no:#ffc6c6;--key:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10142e;--ink:#eef0ff;--cell:#222a55;--word:#3b4894;--on:#8a6800;--ok:#1f6b3d;--no:#8c3030;--key:#2a3363}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10142e;--ink:#eef0ff;--cell:#222a55;--word:#3b4894;--on:#8a6800;--ok:#1f6b3d;--no:#8c3030;--key:#2a3363}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:12px}
+h1{font-size:1.4rem;margin:0 0 10px}
+#grid{display:grid;gap:2px;justify-content:center}
+.c{position:relative;aspect-ratio:1;border:1px solid var(--ink);border-radius:4px;background:var(--cell);color:var(--ink);font:700 1.05rem system-ui;padding:0}
+.c small{position:absolute;top:0;left:2px;font-size:.55rem}
+.word{background:var(--word)}.on{background:var(--on)}.ok{background:var(--ok)}.no{background:var(--no)}
+#clue{margin:10px 0;min-height:3.2em;padding:8px 12px;border:2px solid var(--ink);border-radius:10px;display:flex;gap:8px;align-items:center}
+#clue span{flex:1}
+button{color:var(--ink);background:var(--key);border:0;border-radius:6px;font:600 1rem system-ui;cursor:pointer}
+.row{display:flex;gap:4px;justify-content:center;margin-bottom:5px}
+.row button{flex:1;max-width:42px;height:44px}
+.row .w{max-width:60px}
+.act{display:flex;gap:6px;margin:6px 0}
+.act button,#clue button{padding:9px;border:1px solid var(--ink)}
+.act button{flex:1}
+select{flex:1;font:600 1rem system-ui;padding:8px;border-radius:6px;background:var(--key);color:var(--ink)}[hidden]{display:none!important}
+#msg{text-align:center;font-weight:700;min-height:1.4em}
+li{margin:4px 0;cursor:pointer}h2{font-size:1rem}
+</style>
+</head>
+<body>
+<main>
+<header style="display:flex;align-items:center;gap:12px"><svg width="64" height="64" viewBox="0 0 320 320" aria-hidden="true"><rect width="320" height="320" rx="56" fill="#fff"/><g transform="translate(66 34)" stroke="#16205a" stroke-width="5"><path fill="#fff" d="M0 0h60v60H0zM64 0h60v60H64z"/><path fill="#ffcf33" d="M128 0h60v60h-60z"/><path fill="#d5dcff" d="M128 64h60v60h-60zM128 128h60v60h-60zM128 192h60v60h-60z"/><g fill="#16205a" stroke="none" font-size="40" font-weight="800" text-anchor="middle"><text x="30" y="44">T</text><text x="94" y="44">T</text><text x="158" y="44">S</text><text x="158" y="108">E</text><text x="158" y="172">R</text><text x="158" y="236">U</text></g></g></svg><div><h1 style="margin:0;font-size:2rem;line-height:1">TTS</h1><div style="font-weight:700">Teka-Teki Serukita</div></div></header>
+<p>Poin: <b id="pts"></b></p>
+<div class="act"><select id="lv" aria-label="Pilih level"></select></div>
+<div id="grid"></div>
+<div id="clue"><button id="prev" aria-label="Soal sebelumnya">‹</button><span></span><button id="next" aria-label="Soal berikutnya">›</button></div>
+<div id="kb"></div>
+<div class="act"><button id="check">Periksa</button><button id="hint">Petunjuk (75)</button><button id="new">Ulangi level</button></div>
+<div id="msg" role="status"></div>
+<h2>Mendatar</h2><ul id="A"></ul>
+<h2>Menurun</h2><ul id="D"></ul>
+</main>
+<script>
+const BANK=`KOMODO:Kadal raksasa asli Nusa Tenggara Timur
+RENDANG:Masakan daging berbumbu khas Minang
+BOROBUDUR:Candi Buddha besar di Magelang
+ANGKLUNG:Alat musik bambu yang digoyangkan
+BATIK:Kain bermotif yang dibuat dengan malam
+GARUDA:Burung lambang negara Indonesia
+TOBA:Danau dengan Pulau Samosir di tengahnya
+BANDUNG:Kota berjuluk Paris van Java
+SATE:Daging tusuk yang dibakar
+GAMELAN:Seperangkat alat musik Jawa dan Bali
+PANCASILA:Dasar negara kita
+DURIAN:Buah berduri beraroma tajam
+RUPIAH:Mata uang Indonesia
+MERDEKA:Bebas dari penjajahan
+WAYANG:Pertunjukan yang dimainkan dalang
+BECAK:Kendaraan roda tiga yang dikayuh
+TEMPE:Makanan dari kedelai yang diragikan
+BALI:Pulau Dewata
+PELANGI:Lengkung warna-warni setelah hujan
+NELAYAN:Pencari ikan di laut
+PETANI:Orang yang menggarap sawah
+DOKTER:Ia memeriksa orang sakit
+SEPEDA:Kendaraan roda dua yang dikayuh
+MATAHARI:Terbit di timur
+KELAPA:Buah yang airnya segar, pohonnya tinggi
+GAJAH:Hewan berbelalai
+PAYUNG:Dipakai agar tidak kehujanan
+BUKU:Jendela dunia
+PANTAI:Tepi laut
+GUNUNG:Semeru atau Rinjani
+SAMBAL:Pelengkap makan yang pedas
+ANGSA:Unggas berleher panjang
+KERIS:Senjata tradisional berlekuk
+MONAS:Tugu terkenal di Jakarta
+ORANGUTAN:Primata berbulu jingga dari Kalimantan
+PEMUDA:Sumpah tahun 1928 diikrarkan oleh para ...
+SEKOLAH:Tempat murid belajar
+BINTANG:Berkelip di langit malam
+HARIMAU:Kucing besar berloreng
+JERAPAH:Hewan berleher paling panjang
+KUCING:Peliharaan yang mengeong
+KERBAU:Hewan pembajak sawah
+SEMUT:Serangga kecil yang suka gula
+LEBAH:Penghasil madu
+ELANG:Burung pemangsa bermata tajam
+PENYU:Reptil laut bertempurung
+LUMBA:Kata depan nama mamalia laut ...-...
+MERPATI:Burung pengantar surat
+MANGGA:Indramayu terkenal dengan buah ini
+PISANG:Buah kuning kesukaan monyet
+SALAK:Buah berkulit seperti sisik
+PEPAYA:Buah jingga berbiji hitam kecil
+NANAS:Buah bermahkota daun
+RAMBUTAN:Buah merah berbulu
+MANGGIS:Buah berkulit ungu, isinya putih
+SEMANGKA:Buah besar berdaging merah
+JERUK:Buah sumber vitamin C
+BAKSO:Bola daging berkuah
+SOTO:Sup berkuah khas Nusantara
+GUDEG:Masakan nangka muda khas Yogyakarta
+PEMPEK:Makanan ikan khas Palembang
+RAWON:Sup hitam khas Jawa Timur
+KERUPUK:Camilan renyah pelengkap makan
+LONTONG:Nasi padat berbungkus daun pisang
+KETUPAT:Sajian Lebaran berbungkus janur
+GARAM:Bumbu asin dari air laut
+GULA:Pemanis minuman
+MADURA:Pulau asal karapan sapi
+SUMATRA:Pulau tempat Kota Medan
+PAPUA:Provinsi di ujung timur
+LOMBOK:Pulau tempat Gunung Rinjani
+MEDAN:Ibu kota Sumatra Utara
+SURABAYA:Kota Pahlawan
+SEMARANG:Ibu kota Jawa Tengah
+MAKASSAR:Kota tempat Pantai Losari
+BOGOR:Kota hujan
+BROMO:Gunung berlautan pasir di Jawa Timur
+MUSI:Sungai di Palembang
+KARTINI:Pelopor emansipasi wanita
+SUKARNO:Presiden pertama Indonesia
+HATTA:Wakil presiden pertama
+PROKLAMASI:Pernyataan kemerdekaan
+BENDERA:Merah Putih
+PAHLAWAN:Pejuang yang berjasa
+GURU:Pengajar di kelas
+PILOT:Pengemudi pesawat
+MASINIS:Pengemudi kereta api
+NAKHODA:Pemimpin kapal
+POLISI:Pengatur lalu lintas
+PETINJU:Atlet yang bertarung di ring
+KERETA:Berjalan di atas rel
+PERAHU:Kendaraan air yang didayung
+DELMAN:Kereta yang ditarik kuda
+JENDELA:Lubang angin berdaun kaca
+LEMARI:Tempat menyimpan pakaian
+BANTAL:Alas kepala saat tidur
+CERMIN:Tempat bercermin
+SAPU:Alat membersihkan lantai
+PAYUNGAN:Berlindung memakai payung
+PENSIL:Alat tulis yang diraut
+PENGGARIS:Alat membuat garis lurus
+KAMUS:Buku arti kata
+PETA:Gambar wilayah
+KOMPAS:Penunjuk arah
+JAM:Penunjuk waktu
+HUJAN:Air yang turun dari awan
+EMBUN:Titik air di daun pagi hari
+ANGIN:Udara yang bergerak
+SAWAH:Lahan menanam padi
+HUTAN:Kawasan penuh pepohonan
+LAUTAN:Samudra
+SUNGAI:Aliran air menuju muara
+BULAN:Satelit bumi
+BADMINTON:Bulu tangkis dalam bahasa Inggris
+SILAT:Seni bela diri Nusantara
+CONGKLAK:Permainan papan berlubang dengan biji
+KELERENG:Bola kaca kecil untuk dimainkan
+LAYANGAN:Diterbangkan dengan benang
+SASANDO:Alat musik petik dari Pulau Rote
+SULING:Alat musik tiup dari bambu
+KECAK:Tarian Bali dengan seruan cak
+SONGKET:Kain tenun berbenang emas
+KEBAYA:Busana tradisional wanita
+BLANGKON:Penutup kepala pria Jawa
+OKSIGEN:Gas yang kita hirup untuk bernapas
+KLOROFIL:Zat hijau daun
+JANTUNG:Organ pemompa darah
+PARU:Organ pernapasan di dada, disebut ...-...
+GINJAL:Organ penyaring darah
+LAMBUNG:Organ tempat makanan dicerna dengan asam
+OTAK:Pusat kendali tubuh
+MAMALIA:Kelompok hewan menyusui
+AMFIBI:Hewan yang hidup di air dan darat
+HERBIVORA:Hewan pemakan tumbuhan
+KARNIVORA:Hewan pemakan daging
+OMNIVORA:Hewan pemakan segala
+GRAVITASI:Gaya tarik bumi
+MAGNET:Benda yang menarik besi
+MERKURIUS:Planet terdekat dari Matahari
+VENUS:Planet yang dijuluki bintang kejora
+MARS:Planet merah
+YUPITER:Planet terbesar di tata surya
+SATURNUS:Planet yang terkenal dengan cincinnya
+GERHANA:Tertutupnya Matahari atau Bulan
+ATOM:Partikel penyusun unsur
+NEWTON:Satuan gaya
+WATT:Satuan daya listrik
+METER:Satuan panjang
+LITER:Satuan volume
+SEGITIGA:Bangun dengan tiga sisi
+PERSEGI:Bangun dengan empat sisi sama panjang
+LINGKARAN:Bangun bundar tanpa sudut
+KUBUS:Bangun ruang bersisi enam persegi
+DIAMETER:Dua kali jari-jari
+PECAHAN:Bilangan seperti setengah dan sepertiga
+PRIMA:Bilangan yang faktornya hanya satu dan dirinya
+LUSIN:Dua belas buah
+ABAD:Seratus tahun
+WINDU:Delapan tahun
+ASIA:Benua terluas
+AFRIKA:Benua tempat Gurun Sahara
+EROPA:Benua tempat negara Prancis
+PASIFIK:Samudra terluas
+NIL:Sungai terkenal di Mesir
+EVEREST:Puncak tertinggi di dunia
+TOKYO:Ibu kota Jepang
+PARIS:Kota Menara Eiffel
+KAIRO:Ibu kota Mesir
+MAJAPAHIT:Kerajaan tempat Gajah Mada mengabdi
+SRIWIJAYA:Kerajaan maritim yang berpusat di Palembang
+DIPONEGORO:Pangeran pemimpin Perang Jawa
+KONSTITUSI:Hukum dasar suatu negara
+PRESIDEN:Kepala negara republik
+KOPERASI:Badan usaha berasas kekeluargaan
+SINONIM:Persamaan kata
+ANTONIM:Lawan kata
+PANTUN:Puisi lama bersajak a-b-a-b
+DONGENG:Cerita rekaan untuk anak
+FABEL:Cerita dengan tokoh hewan
+PARAGRAF:Kumpulan kalimat dengan satu gagasan pokok
+EDISON:Penemu yang mengembangkan lampu pijar
+TELEPON:Alat bicara jarak jauh
+MIKROSKOP:Alat melihat benda sangat kecil
+TELESKOP:Alat melihat benda langit
+TERMOMETER:Alat pengukur suhu
+BAROMETER:Alat pengukur tekanan udara`.split('\n').map(s=>s.split(':'));
+const HARD=`MITOKONDRIA:Organel penghasil energi sel
+RIBOSOM:Tempat sintesis protein
+NEFRON:Unit penyaring pada ginjal
+NEURON:Sel saraf
+INSULIN:Hormon penurun kadar gula darah
+ENZIM:Biokatalisator dalam tubuh
+OSMOSIS:Perpindahan air melalui membran semipermeabel
+DIFUSI:Perpindahan zat dari konsentrasi tinggi ke rendah
+KROMOSOM:Pembawa gen di inti sel
+STOMATA:Mulut daun
+XILEM:Pengangkut air pada tumbuhan
+FLOEM:Pengangkut hasil fotosintesis
+HEMOGLOBIN:Protein pengikat oksigen di darah
+TROMBOSIT:Keping darah
+LEUKOSIT:Sel darah putih
+ERITROSIT:Sel darah merah
+FEMUR:Tulang paha
+TIBIA:Tulang kering
+ISOTOP:Atom seunsur dengan jumlah neutron berbeda
+ELEKTRON:Partikel bermuatan negatif
+NEUTRON:Partikel inti tanpa muatan
+KATALIS:Zat pemercepat reaksi
+SUBLIMASI:Padat langsung menjadi gas
+KONDENSASI:Uap menjadi cair
+NEPTUNUS:Planet terjauh dari Matahari
+URANUS:Planet yang porosnya sangat miring
+ASTEROID:Batuan kecil pengorbit Matahari
+GALAKSI:Kumpulan miliaran bintang
+NEBULA:Awan gas dan debu antarbintang
+STRATOSFER:Lapisan atmosfer tempat ozon
+TROPOSFER:Lapisan atmosfer tempat cuaca terjadi
+SEISMOGRAF:Alat pencatat gempa
+EPISENTRUM:Titik di permukaan tepat di atas pusat gempa
+MAGMA:Batuan cair di dalam bumi
+ARKIPELAGO:Sebutan lain untuk kepulauan
+ISTMUS:Daratan sempit penghubung dua daratan
+DELTA:Endapan di muara sungai
+ATOL:Pulau karang berbentuk cincin
+FJORD:Teluk sempit dan curam bekas gletser
+CANBERRA:Ibu kota Australia
+OTTAWA:Ibu kota Kanada
+ANKARA:Ibu kota Turki
+NAIROBI:Ibu kota Kenya
+LIMA:Ibu kota Peru
+OSLO:Ibu kota Norwegia
+ANDES:Pegunungan panjang di Amerika Selatan
+KUTAI:Kerajaan Hindu tertua di Indonesia
+SINGASARI:Kerajaan yang didirikan Ken Arok
+PAJAJARAN:Kerajaan Sunda beribu kota Pakuan
+DEMAK:Kesultanan Islam pertama di Jawa
+LINGGARJATI:Perundingan Indonesia Belanda tahun 1946
+RENVILLE:Perjanjian di atas kapal perang Amerika
+MULTATULI:Nama pena penulis Max Havelaar
+PATTIMURA:Pahlawan dari Maluku
+RENAISANS:Zaman kelahiran kembali seni di Eropa
+FIRAUN:Gelar raja Mesir kuno
+INFLASI:Kenaikan harga secara umum dan terus-menerus
+DEFLASI:Penurunan harga secara umum
+DEVISA:Alat pembayaran luar negeri
+MONOPOLI:Pasar dengan satu penjual
+DIVIDEN:Pembagian laba kepada pemegang saham
+YUDIKATIF:Kekuasaan kehakiman
+LEGISLATIF:Kekuasaan pembuat undang-undang
+EKSEKUTIF:Kekuasaan pelaksana undang-undang
+AMANDEMEN:Perubahan resmi atas undang-undang dasar
+HIPOTENUSA:Sisi miring segitiga siku-siku
+TRAPESIUM:Segi empat dengan sepasang sisi sejajar
+MEDIAN:Nilai tengah data terurut
+MODUS:Nilai yang paling sering muncul
+LOGARITMA:Kebalikan dari perpangkatan
+METAFORA:Majas perbandingan tanpa kata seperti
+HIPERBOLA:Majas yang melebih-lebihkan
+HOMONIM:Kata sama ejaan dan bunyi, beda arti
+AKRONIM:Singkatan yang dibaca sebagai kata
+GURINDAM:Puisi lama dua baris berisi nasihat
+EPILOG:Bagian penutup cerita
+PROLOG:Bagian pembuka cerita
+ALGORITMA:Urutan langkah penyelesaian masalah
+BINER:Sistem bilangan nol dan satu
+PIKSEL:Titik terkecil gambar digital
+SERVER:Komputer penyedia layanan jaringan
+ENIGMA:Mesin sandi Jerman pada Perang Dunia II
+ARKEOLOGI:Ilmu tentang peninggalan purbakala
+ASTRONOMI:Ilmu tentang benda langit
+ENTOMOLOGI:Ilmu tentang serangga`.split('\n').map(s=>s.split(':'));
+const $=s=>document.querySelector(s),MAX=11;
+let words,cells,cur,pos,done,lvl=1,open=1,seed,target,timer,pts=300,won=0;
+const rnd=()=>(seed=(seed*48271)%2147483647)/2147483647;
+try{open=Math.min(300,+localStorage.getItem('tts-level')||1)}catch{}
+won=open-1;
+try{const p=localStorage.getItem('tts-pts');if(p!==null)pts=+p;won=+localStorage.getItem('tts-won')||won}catch{}
+if(won>=open)open=Math.min(300,won+1);
+const save=()=>{document.querySelector('#pts').textContent=pts;try{localStorage.setItem('tts-pts',pts);localStorage.setItem('tts-won',won)}catch{}};
+const key=(r,c)=>r+','+c;
+function build(){
+ const list=[...(lvl>200?HARD:BANK)],g=new Map,out=[];
+ for(let i=list.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+ let box=[0,0,0,0];
+ const put=(a,clue,r,c,d)=>{[...a].forEach((l,i)=>{const R=r+(d?i:0),C=c+(d?0:i);g.set(key(R,C),l);box=[Math.min(box[0],R),Math.max(box[1],R),Math.min(box[2],C),Math.max(box[3],C)]});out.push({a,clue,r,c,d})};
+ const fit=(a,r,c,d)=>{
+  const dr=d?1:0,dc=d?0:1,n=a.length,er=r+dr*(n-1),ec=c+dc*(n-1);
+  if(Math.max(box[1],er)-Math.min(box[0],r)>=MAX||Math.max(box[3],ec)-Math.min(box[2],c)>=MAX)return 0;
+  if(g.has(key(r-dr,c-dc))||g.has(key(er+dr,ec+dc)))return 0;
+  let x=0;
+  for(let i=0;i<n;i++){const R=r+dr*i,C=c+dc*i,v=g.get(key(R,C));
+   if(v){if(v!==a[i]||out.some(w=>w.d===d&&(d?w.c===C&&R>=w.r&&R<w.r+w.a.length:w.r===R&&C>=w.c&&C<w.c+w.a.length)))return 0;x++}
+   else if(g.has(key(R+dc,C+dr))||g.has(key(R-dc,C-dr)))return 0}
+  return x<n?x:0};
+ const first=list.find(w=>w[0].length<=9);
+ put(first[0],first[1],0,0,0);
+ for(const[a,clue]of list){
+  if(out.length>=target)break;
+  if(out.some(w=>w.a===a))continue;
+  let best;
+  for(const[k,l]of g){const[R,C]=k.split(',').map(Number);
+   [...a].forEach((ch,i)=>{if(ch===l)for(const d of[0,1]){const r=R-(d?i:0),c=C-(d?0:i),x=fit(a,r,c,d);if(x&&(!best||x>best.x))best={r,c,d,x}}})}
+  if(best)put(a,clue,best.r,best.c,best.d)}
+ return{out,box};
+}
+function start(){
+ let res;seed=lvl*9973;target=5+Math.min(5,Math.floor((lvl-1)/40));
+ clearTimeout(timer);
+ $('#lv').innerHTML=Array.from({length:300},(_,i)=>`<option value="${i+1}"${i>=open?' disabled':''}>Level ${i+1}${i>=open?' 🔒':''}</option>`).join('');$('#lv').value=lvl;
+ for(let i=0;i<60;i++){const t=build();if(!res||t.out.length>res.out.length)res=t}
+ const{out,box}=res,cols=box[3]-box[2]+1,rows=box[1]-box[0]+1;
+ out.forEach(w=>{w.r-=box[0];w.c-=box[2]});
+ out.sort((a,b)=>a.r-b.r||a.c-b.c);
+ cells={};let n=0;const num={};
+ for(const w of out){w.n=num[key(w.r,w.c)]??=++n;
+  w.k=[...w.a].map((l,i)=>{const k=key(w.r+(w.d?i:0),w.c+(w.d?0:i));cells[k]??={l,v:'',s:''};return k})}
+ words=[...out.filter(w=>!w.d),...out.filter(w=>w.d)];
+ const gr=$('#grid');gr.innerHTML='';gr.style.gridTemplateColumns=`repeat(${cols},minmax(0,40px))`;
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const k=key(r,c),cell=cells[k],e=document.createElement(cell?'button':'div');
+  if(cell){cell.e=e;cell.num=num[k]||'';e.onclick=()=>tap(k)}gr.append(e)}
+ $('#A').innerHTML=$('#D').innerHTML='';
+ words.forEach(w=>{const li=document.createElement('li');li.textContent=`${w.n}. ${w.clue} (${w.a.length})`;li.onclick=()=>{select(w);scrollTo(0,0)};$(w.d?'#D':'#A').append(li)});
+ done=false;$('#msg').textContent='';select(words[0]);
+}
+function select(w,i){cur=w;pos=i??Math.max(0,w.k.findIndex(k=>!cells[k].v));draw()}
+function tap(k){
+ const m=words.filter(w=>w.k.includes(k));
+ const w=cur.k[pos]===k?m.find(x=>x!==cur)||cur:m.includes(cur)?cur:m[0];
+ select(w,w.k.indexOf(k))}
+function draw(){
+ for(const[k,c]of Object.entries(cells)){c.e.className='c '+(k===cur.k[pos]?'on':c.s||(cur.k.includes(k)?'word':''));c.e.innerHTML=(c.num?`<small>${c.num}</small>`:'')+c.v}
+ $('#clue span').textContent=`${cur.n} ${cur.d?'menurun':'mendatar'}: ${cur.clue} (${cur.a.length})`}
+function type(l){
+ if(done)return;
+ let c=cells[cur.k[pos]];
+ if(l){c.v=l;c.s='';if(pos<cur.a.length-1)pos++}
+ else{if(!c.v&&pos>0)c=cells[cur.k[--pos]];c.v=c.s=''}
+ draw();win()}
+function win(){if(Object.values(cells).every(c=>c.v===c.l)){done=true;let bonus='';if(lvl>won){won=lvl;pts+=50;bonus=' +50 poin';save()}open=Math.max(open,Math.min(300,lvl+1));try{localStorage.setItem('tts-level',open)}catch{}if(lvl<300)timer=setTimeout(()=>{lvl++;start()},1800);$('#msg').textContent=lvl<300?`Level ${lvl} selesai! 🎉`:'Selamat, 300 level tamat! 🏆';$('#msg').textContent+=bonus}}
+['QWERTYUIOP','ASDFGHJKL','ZXCVBNM⌫'].forEach(s=>{const d=document.createElement('div');d.className='row';[...s].forEach(l=>{const b=document.createElement('button');b.textContent=l;if(l==='⌫'){b.className='w';b.setAttribute('aria-label','Hapus')}b.onclick=()=>type(l==='⌫'?'':l);d.append(b)});$('#kb').append(d)});
+onkeydown=e=>{if(/^[a-z]$/i.test(e.key)&&!e.ctrlKey&&!e.metaKey)type(e.key.toUpperCase());else if(e.key==='Backspace')type('')};
+const step=s=>select(words[(words.indexOf(cur)+s+words.length)%words.length]);
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#check').onclick=()=>{for(const c of Object.values(cells))c.s=c.v?(c.v===c.l?'ok':'no'):'';pos=Math.min(pos,cur.a.length-1);draw()};
+$('#hint').onclick=()=>{
+ if(done)return;
+ let k=cur.k[pos];if(cells[k].v===cells[k].l)k=cur.k.find(x=>cells[x].v!==cells[x].l);
+ if(!k){$('#msg').textContent='Soal ini sudah benar, pilih soal lain.';return}
+ if(pts<75){$('#msg').textContent='Poin belum cukup (perlu 75).';return}
+ pts-=75;save();pos=cur.k.indexOf(k);$('#msg').textContent='';type(cells[k].l)};
+save();
+$('#new').onclick=start;
+$('#lv').onchange=e=>{lvl=+e.target.value;start()};
+lvl=open;start();
+</script>
+</body>
+</html>
 
