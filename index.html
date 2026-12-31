@@ -1,115 +1,83 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sudoku Serukita</title>
-<meta name="claude:search" content="Game Sudoku 9x9 berbahasa Indonesia dengan 100 level, catatan, pemeriksaan jawaban, dan petunjuk berbayar poin. Tampilannya biru tua, putih, dan kuning.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serukita</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#1b1446">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef1fb;--ink:#16205a;--cell:#fff;--word:#d5dcff;--on:#ffcf33;--ok:#bdf0cc;--no:#ffc6c6;--fill:#2b4bd0}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10142e;--ink:#eef0ff;--cell:#222a55;--word:#3b4894;--on:#8a6800;--ok:#1f6b3d;--no:#8c3030;--fill:#9fb4ff}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#10142e;--ink:#eef0ff;--cell:#222a55;--word:#3b4894;--on:#8a6800;--ok:#1f6b3d;--no:#8c3030;--fill:#9fb4ff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif;touch-action:manipulation}
-main{max-width:440px;margin:auto;padding:12px}
-h1{margin:0;font-size:1.8rem;line-height:1}
-button,select{font:600 1rem system-ui;color:var(--ink);background:var(--cell);border:1px solid var(--ink);border-radius:6px;padding:9px 4px;cursor:pointer}
-.row{display:flex;gap:6px;margin:8px 0;align-items:center}.row>*{flex:1}
-:root{--line:#16205a;--thin:#b9c1ea}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--line:#c3ceff;--thin:#46549c}}
-:root[data-theme=dark]{--line:#c3ceff;--thin:#46549c}
-#board{display:grid;grid-template-columns:14px 1fr;gap:3px;font-size:.75rem;font-weight:800;text-align:center}
-#cols{grid-column:2;display:grid;grid-template-columns:repeat(9,1fr);padding:0 3px}#rows{display:grid;grid-template-rows:repeat(9,1fr);align-items:center;padding:3px 0}
-#grid button{position:relative}#grid.xy button::before{content:attr(data-c);position:absolute;top:0;left:2px;font:600 .5rem system-ui;color:var(--ink);opacity:.6}
-#pos{margin:6px 0 0;text-align:center;font-size:.9rem}
-#grid{display:grid;grid-template-columns:repeat(9,1fr);border:3px solid var(--line);border-radius:6px;overflow:hidden}
-#grid button{aspect-ratio:1;border-radius:0;border:solid var(--thin);border-width:0 1px 1px 0;padding:0;font-size:1.3rem;color:var(--fill);min-width:0}
-#grid .fix{color:var(--ink);font-weight:800}
-#grid button:nth-child(3n):not(:nth-child(9n)){border-right:3px solid var(--line)}
-#grid button:nth-child(n+19):nth-child(-n+27),#grid button:nth-child(n+46):nth-child(-n+54){border-bottom:3px solid var(--line)}
-#grid .rel{background:var(--word)}#grid .on{background:var(--on)}#grid .ok{background:var(--ok)}#grid .no{background:var(--no)}
-small{display:block;font-size:.55rem;line-height:1.1;word-spacing:1px}
-#pad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-#pad button{font-size:1.3rem}
-[aria-pressed=true]{background:#ffcf33;color:#16205a}
-#msg{text-align:center;font-weight:700;min-height:1.4em}
-#splash{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
-#play{padding:14px 56px;font-size:1.2rem;background:#ffcf33;color:#16205a}
-[hidden]{display:none!important}
+  body { margin:0; padding:20px 16px; background:#1b1446; color:#fff; font-family:system-ui,sans-serif; touch-action:manipulation; }
+  main { max-width:420px; margin:0 auto; }
+  svg { display:block; width:100%; }
+  .kategori { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
+  .kategori span { background:#2e2470; border-radius:20px; padding:6px 12px; font-size:14px; }
+  .kategori span:first-child { background:#c2410c; }
+  .kartu { position:relative; height:140px; border-radius:14px; overflow:hidden; background:#5f4bc4; }
+  .kartu div { position:absolute; }
+  .papan { top:0; bottom:0; right:0; width:75%; background:repeating-conic-gradient(#d9b877 0 25%,#7a5530 0 50%) 0 0/56px 56px; }
+  .pudar { top:0; bottom:0; left:0; width:65%; background:linear-gradient(90deg,#5f4bc4 60%,transparent); }
+  .teks { left:16px; top:18px; }
+  .teks small { color:#ffd43b; }
+  .teks h2 { margin:2px 0 8px; font-size:28px; }
+  .teks b { background:#c2410c; border-radius:20px; padding:6px 18px; }
+  .kuda { right:16px; top:18px; font-size:88px; line-height:104px; color:#fff; text-shadow:0 0 2px #000,2px 3px 0 #2b1a0a; }
+  .daftar { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; text-align:center; }
+  .game { background:#2e2470; border-radius:14px; overflow:hidden; }
+  .game div { height:80px; line-height:80px; font-size:36px; }
+  .game p { margin:0; padding:8px; }
+  .xo { background:linear-gradient(#fff 2px,transparent 2px) 0 0/100% 27px,linear-gradient(90deg,#fff 2px,transparent 2px) 0 0/33.3% 100%,#0f766e; }
+  .ular { background:repeating-conic-gradient(#3f8f3f 0 25%,#347a34 0 50%) 0 0/32px 32px; }
+  .puzzle { background:repeating-linear-gradient(45deg,#2563a8 0 18px,#1d4f87 18px 36px); }
+  .kuis { background:radial-gradient(circle,#f783ac 4px,transparent 5px) 0 0/24px 24px,#9d174d; }
+  .tts { background:url(tts-192.png) center/contain no-repeat,#16205a; }
+  .sdk { background:url(sudoku-192.png) center/contain no-repeat,#16205a; }
 </style>
 </head>
 <body>
-<div id="splash"><div id="logo"></div><div style="font-size:2.6rem;font-weight:800">SUDOKU</div><div style="font-weight:700">Serukita</div><button id="play">Mulai</button></div>
 <main>
-<header class="row"><div id="mini" style="flex:0"></div><div><h1>SUDOKU</h1><b>Serukita</b></div><div style="flex:0;white-space:nowrap">Poin: <b id="pts"></b></div></header>
-<div class="row" id="diff"><button>Mudah</button><button>Sedang</button><button>Sulit</button><button>Kosong</button></div>
-<div class="row"><select id="lv" aria-label="Pilih level"></select><button id="again">Ulangi level</button></div>
-<div id="board"><div id="cols"></div><div id="rows"></div><div id="grid"></div></div>
-<p id="pos"></p>
-<p id="msg" role="status"></p>
-<div id="pad"></div>
-<div class="row"><button id="xy" aria-pressed="false">Koordinat</button><button id="note" aria-pressed="false">Catatan</button><button id="check">Periksa</button><button id="hint">Petunjuk (75)</button></div>
+  <svg viewBox="0 0 200 62">
+    <text x="0" y="36" textLength="200" lengthAdjust="spacingAndGlyphs" font-size="38" font-weight="bold" fill="#ffd43b">SERUKITA</text>
+    <text x="0" y="56" textLength="200" lengthAdjust="spacingAndGlyphs" font-size="13" fill="#ffffff">MAIN SERU, BARENG KITA</text>
+  </svg>
+
+  <div class="kategori"><span>Semua</span><span>Papan</span><span>Teka-teki</span><span>Kuis</span></div>
+
+  <div class="kartu">
+    <div class="papan"></div>
+    <div class="pudar"></div>
+    <div class="teks"><small>Game unggulan</small><h2>Catur</h2><b onclick="location.href='catur.html'">▶ Main</b></div>
+    <div class="kuda">♞&#xFE0E;</div>
+  </div>
+
+  <div class="daftar">
+    <div class="game" onclick="location.href='tictactoe.html'"><div class="xo">⭕❌</div><p>Tic-tac-toe</p></div>
+    <div class="game" onclick="location.href='tts.html'"><div class="tts"></div><p>TTS</p></div>
+    <div class="game" onclick="location.href='sudoku.html'"><div class="sdk"></div><p>Sudoku</p></div>
+    <div class="game"><div class="ular">🐍</div><p>Ular</p></div>
+    <div class="game"><div class="puzzle">🧩</div><p>Puzzle</p></div>
+    <div class="game"><div class="kuis">❓</div><p>Kuis</p></div>
+  </div>
 </main>
 <script>
-const $=s=>document.querySelector(s);
-const logo=n=>`<svg width="${n}" height="${n}" viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" rx="16" fill="#16205a"/>${[5,3,0,0,7,0,9,0,1].map((v,i)=>{const x=9+i%3*25,y=9+(i/3|0)*25;return`<rect x="${x}" y="${y}" width="22" height="22" rx="4" fill="${i===4?'#ffcf33':v?'#fff':'#d5dcff'}"/>${v?`<text x="${x+11}" y="${y+17}" text-anchor="middle" font-size="17" font-weight="800" fill="#16205a">${v}</text>`:''}`}).join('')}</svg>`;
-$('#logo').innerHTML=logo(170);$('#mini').innerHTML=logo(56);
-let S={d:0,open:[1,1,1],won:[0,0,0],pts:300};
-try{S={...S,...JSON.parse(localStorage.getItem('sudoku2')||'{}')}}catch{}
-const save=()=>{$('#pts').textContent=S.pts;try{localStorage.setItem('sudoku2',JSON.stringify(S))}catch{}};
-let seed,lvl=S.open[S.d]||1,sol,val,fix,notes,mark,sel=0,noting=false,done,timer;
-const rnd=()=>(seed=seed*48271%2147483647)/2147483647;
-const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const peers=[...Array(81).keys()].map(i=>[...Array(81).keys()].filter(j=>j!==i&&(j%9===i%9||(j/9|0)===(i/9|0)||((j/27|0)===(i/27|0)&&(j%9/3|0)===(i%9/3|0)))));
-function count(g){
- let best=-1,opts;
- for(let i=0;i<81;i++){if(g[i])continue;const used=new Set(peers[i].map(j=>g[j])),o=[1,2,3,4,5,6,7,8,9].filter(n=>!used.has(n));if(!opts||o.length<opts.length){best=i;opts=o;if(o.length<2)break}}
- if(best<0)return 1;
- let c=0;for(const n of opts){g[best]=n;c+=count(g);g[best]=0;if(c>1)break}
- return c}
-function load(){
- clearTimeout(timer);seed=lvl*7919+13+S.d*104729;[...$('#diff').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S.d));
- const free=S.d===3;$('#lv').hidden=$('#check').hidden=$('#hint').hidden=free;$('#again').textContent=free?'Kosongkan':'Ulangi level';
- if(free){val=Array(81).fill(0);fix=val.map(()=>false);notes=val.map(()=>new Set);mark={};done=false;sel=0;$('#msg').textContent='Mode kosong: isi sesukamu.';return draw()}for(let i=0;i<5;i++)rnd();
- const lines=()=>mix([0,1,2]).flatMap(b=>mix([0,1,2]).map(r=>b*3+r)),R=lines(),C=lines(),D=mix([1,2,3,4,5,6,7,8,9]);
- sol=R.flatMap(r=>C.map(c=>D[(r*3+(r/3|0)+c)%9]));
- val=[...sol];let left=81;const keep=Math.round([46,38,31][S.d]-(lvl-1)*[6,6,7][S.d]/99);
- for(const i of mix([...Array(81).keys()])){if(left<=keep)break;const v=val[i];val[i]=0;if(count([...val])!==1)val[i]=v;else left--}
- fix=val.map(v=>!!v);notes=val.map(()=>new Set);mark={};done=false;sel=val.indexOf(0);
- $('#lv').innerHTML=Array.from({length:100},(_,i)=>`<option value="${i+1}"${i>=S.open[S.d]?' disabled':''}>Level ${i+1}${i>=S.open[S.d]?' 🔒':''}</option>`).join('');$('#lv').value=lvl;
- $('#msg').textContent='';draw()}
-const cells=[...Array(81).keys()].map(i=>{const b=document.createElement('button');b.dataset.c='ABCDEFGHI'[i%9]+(1+(i/9|0));b.onclick=()=>{sel=i;draw()};$('#grid').append(b);return b});
-function draw(){
- $('#pos').textContent='Kotak terpilih: '+cells[sel].dataset.c;
- cells.forEach((b,i)=>{
-  b.className=(fix[i]?'fix ':'')+(i===sel?'on':(S.d===3&&val[i]&&peers[i].some(j=>val[j]===val[i])?'no':mark[i])||(peers[sel].includes(i)||(val[i]&&val[i]===val[sel])?'rel':''));
-  if(val[i])b.textContent=val[i];else b.innerHTML=notes[i].size?`<small>${[...notes[i]].sort().join(' ')}</small>`:''})}
-function put(n){
- if(done||fix[sel])return;
- delete mark[sel];
- if(noting&&n){val[sel]=0;notes[sel].has(n)?notes[sel].delete(n):notes[sel].add(n)}
- else{val[sel]=n;notes[sel].clear();if(n)peers[sel].forEach(j=>notes[j].delete(n))}
- draw();
- if(S.d===3){const bad=val.some((v,i)=>v&&peers[i].some(j=>val[j]===v));$('#msg').textContent=bad?'Ada angka kembar (merah).':val.every(v=>v)?'Sudoku lengkap dan sah! 🎉':'';return}
- if(val.every((v,i)=>v===sol[i])){done=true;let bonus='';if(lvl>S.won[S.d]){S.won[S.d]=lvl;S.pts+=50;bonus=' +50 poin'}S.open[S.d]=Math.max(S.open[S.d],Math.min(100,lvl+1));save();
-  $('#msg').textContent=(lvl<100?`Level ${lvl} selesai! 🎉`:'Selamat, 100 level tamat! 🏆')+bonus;
-  if(lvl<100)timer=setTimeout(()=>{lvl++;load()},1800)}
- else if(val.every(v=>v))$('#msg').textContent='Masih ada angka yang salah.'}
-[1,2,3,4,5,6,7,8,9,0].forEach(n=>{const b=document.createElement('button');b.textContent=n||'⌫';if(!n)b.setAttribute('aria-label','Hapus');b.onclick=()=>put(n);$('#pad').append(b)});
-for(let i=0;i<9;i++){$('#cols').insertAdjacentHTML('beforeend',`<span>${'ABCDEFGHI'[i]}</span>`);$('#rows').insertAdjacentHTML('beforeend',`<span>${i+1}</span>`)}
-$('#xy').onclick=e=>e.target.setAttribute('aria-pressed',$('#grid').classList.toggle('xy'));
-$('#note').onclick=e=>{noting=!noting;e.target.setAttribute('aria-pressed',noting)};
-$('#check').onclick=()=>{mark={};val.forEach((v,i)=>{if(v&&!fix[i])mark[i]=v===sol[i]?'ok':'no'});sel=fix.indexOf(true);draw()};
-$('#hint').onclick=()=>{
- if(done)return;
- if(fix[sel]||val[sel]===sol[sel]){$('#msg').textContent='Pilih kotak yang kosong atau salah.';return}
- if(S.pts<75){$('#msg').textContent='Poin belum cukup (perlu 75).';return}
- S.pts-=75;save();const was=noting;noting=false;$('#msg').textContent='';put(sol[sel]);noting=was};
-$('#lv').onchange=e=>{lvl=+e.target.value;load()};
-$('#again').onclick=load;
-[...$('#diff').children].forEach((b,i)=>b.onclick=()=>{S.d=i;lvl=S.open[i]||1;save();load()});
-$('#play').onclick=()=>$('#splash').hidden=true;
-save();load();
+  const tombol = document.querySelectorAll('.kategori span');
+  const isi = {
+    'Semua': ['.kartu', '.xo', '.tts', '.sdk', '.ular', '.puzzle', '.kuis'],
+    'Papan': ['.kartu', '.xo'],
+    'Teka-teki': ['.tts', '.sdk', '.ular', '.puzzle'],
+    'Kuis': ['.kuis']
+  };
+  tombol.forEach(function (t) {
+    t.onclick = function () {
+      tombol.forEach(function (x) { x.style.background = x === t ? '#c2410c' : '#2e2470'; });
+      isi['Semua'].forEach(function (nama) {
+        let kotak = document.querySelector(nama);
+        if (nama !== '.kartu') kotak = kotak.parentElement;
+        kotak.style.display = isi[t.textContent].includes(nama) ? '' : 'none';
+      });
+    };
+  });
 </script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
