@@ -43,7 +43,7 @@ li{margin:4px 0;cursor:pointer}h2{font-size:1rem}
 <div id="grid"></div>
 <div id="clue"><button id="prev" aria-label="Soal sebelumnya">‹</button><span></span><button id="next" aria-label="Soal berikutnya">›</button></div>
 <div id="kb"></div>
-<div class="act"><button id="check">Periksa</button><button id="hint">Petunjuk (75)</button><button id="new">Ulangi level</button></div>
+<div class="act"><button id="snd" aria-label="Suara">🔊</button><button id="check">Periksa</button><button id="hint">Petunjuk (75)</button><button id="new">Ulangi level</button></div>
 <div id="msg" role="status"></div>
 <h2>Mendatar</h2><ul id="A"></ul>
 <h2>Menurun</h2><ul id="D"></ul>
@@ -1172,7 +1172,17 @@ function type(l){
  if(l){c.v=l;c.s='';if(pos<cur.a.length-1)pos++}
  else{if(!c.v&&pos>0)c=cells[cur.k[--pos]];c.v=c.s=''}
  draw();win()}
-function win(){if(Object.values(cells).every(c=>c.v===c.l)){done=true;let bonus='';if(lvl>won){won=lvl;pts+=50;bonus=' +50 poin';save()}open=Math.max(open,Math.min(146,lvl+1));try{localStorage.setItem('tts2-level',open)}catch{}if(lvl<146)timer=setTimeout(()=>{lvl++;start()},1800);$('#msg').textContent=lvl<146?`Level ${lvl} selesai! 🎉`:'Selamat, 146 level tamat! 🏆';$('#msg').textContent+=bonus}}
+let ac,mute=false;try{mute=localStorage.getItem('tts-mute')==='1'}catch{}
+function ding(notes){if(mute)return;try{ac??=new AudioContext();ac.resume();notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.25)})}catch{}}
+function hihu(){if(mute)return;try{ac??=new AudioContext();ac.resume();const T=ac.currentTime+.02;
+ [[125,1],[230,1.17],[345,1.35]].forEach(([f0,k],n)=>{const t=T+n*.012,src=ac.createOscillator(),amp=ac.createGain();src.setPeriodicWave(ac.createPeriodicWave(new Float32Array(16),Float32Array.from({length:16},(_,h)=>h?1/Math.pow(h,1.6):0)));
+  src.frequency.setValueAtTime(f0,t);src.frequency.linearRampToValueAtTime(f0*1.2,t+.23);src.frequency.setValueAtTime(f0*1.5,t+.33);src.frequency.linearRampToValueAtTime(f0*1.15,t+.85);
+  amp.gain.setValueAtTime(0,t);[[.35,.05],[.35,.21],[0,.27],[0,.33],[.4,.4],[.35,.64],[0,.88]].forEach(([g,d])=>amp.gain.linearRampToValueAtTime(g,t+d));const lp=ac.createBiquadFilter(),vol=ac.createGain();lp.type='lowpass';lp.frequency.value=3200;vol.gain.value=.45;amp.connect(lp).connect(vol).connect(ac.destination);
+  [[300,330,1.4],[2300,800,.7],[3000,2300,.35]].forEach(([i,u,g])=>{const b=ac.createBiquadFilter(),v=ac.createGain();b.type='bandpass';b.Q.value=6;b.frequency.setValueAtTime(i*k,t);b.frequency.setValueAtTime(i*k,t+.28);b.frequency.linearRampToValueAtTime(u*k,t+.35);v.gain.value=g;src.connect(b).connect(v).connect(amp)});
+  src.start(t);src.stop(t+.9)})}catch{}}
+function win(){let baru=false;for(const w of words)if(!w.ok&&w.k.every(k=>cells[k].v===cells[k].l))w.ok=baru=true;
+ if(baru){if(Object.values(cells).every(c=>c.v===c.l))ding([523,659,784,1047]);else hihu()}
+ if(Object.values(cells).every(c=>c.v===c.l)){done=true;let bonus='';if(lvl>won){won=lvl;pts+=50;bonus=' +50 poin';save()}open=Math.max(open,Math.min(146,lvl+1));try{localStorage.setItem('tts2-level',open)}catch{}if(lvl<146)timer=setTimeout(()=>{lvl++;start()},1800);$('#msg').textContent=lvl<146?`Level ${lvl} selesai! 🎉`:'Selamat, 146 level tamat! 🏆';$('#msg').textContent+=bonus}}
 ['QWERTYUIOP','ASDFGHJKL','ZXCVBNM⌫'].forEach(s=>{const d=document.createElement('div');d.className='row';[...s].forEach(l=>{const b=document.createElement('button');b.textContent=l;if(l==='⌫'){b.className='w';b.setAttribute('aria-label','Hapus')}b.onclick=()=>type(l==='⌫'?'':l);d.append(b)});$('#kb').append(d)});
 onkeydown=e=>{if(/^[a-z]$/i.test(e.key)&&!e.ctrlKey&&!e.metaKey)type(e.key.toUpperCase());else if(e.key==='Backspace')type('')};
 const step=s=>select(words[(words.indexOf(cur)+s+words.length)%words.length]);
@@ -1185,6 +1195,8 @@ $('#hint').onclick=()=>{
  if(pts<75){$('#msg').textContent='Poin belum cukup (perlu 75).';return}
  pts-=75;save();pos=cur.k.indexOf(k);$('#msg').textContent='';type(cells[k].l)};
 save();
+const snd=$('#snd'),ikon=()=>snd.textContent=mute?'🔇':'🔊';ikon();
+snd.onclick=()=>{mute=!mute;ikon();try{localStorage.setItem('tts-mute',mute?'1':'0')}catch{}ding([880])};
 $('#new').onclick=start;
 $('#lv').onchange=e=>{lvl=+e.target.value;start()};
 lvl=open;start();
