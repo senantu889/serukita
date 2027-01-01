@@ -33,6 +33,7 @@
   .kuis { background:radial-gradient(circle,#f783ac 4px,transparent 5px) 0 0/24px 24px,#9d174d; }
   .tts { background:url(tts-192.png) center/contain no-repeat,#16205a; }
   .sdk { background:url(sudoku-192.png) center/contain no-repeat,#16205a; }
+  .agr { background:url(anagram-192.png) center/contain no-repeat,#16205a; }
 </style>
 </head>
 <body>
@@ -55,6 +56,7 @@
     <div class="game" onclick="location.href='tictactoe.html'"><div class="xo">⭕❌</div><p>Tic-tac-toe</p></div>
     <div class="game" onclick="location.href='tts.html'"><div class="tts"></div><p>TTS</p></div>
     <div class="game" onclick="location.href='sudoku.html'"><div class="sdk"></div><p>Sudoku</p></div>
+    <div class="game" onclick="location.href='anagram.html'"><div class="agr"></div><p>Anagram</p></div>
     <div class="game"><div class="ular">🐍</div><p>Ular</p></div>
     <div class="game"><div class="puzzle">🧩</div><p>Puzzle</p></div>
     <div class="game"><div class="kuis">❓</div><p>Kuis</p></div>
@@ -63,9 +65,9 @@
 <script>
   const tombol = document.querySelectorAll('.kategori span');
   const isi = {
-    'Semua': ['.kartu', '.xo', '.tts', '.sdk', '.ular', '.puzzle', '.kuis'],
+    'Semua': ['.kartu', '.xo', '.tts', '.sdk', '.agr', '.ular', '.puzzle', '.kuis'],
     'Papan': ['.kartu', '.xo'],
-    'Teka-teki': ['.tts', '.sdk', '.ular', '.puzzle'],
+    'Teka-teki': ['.tts', '.sdk', '.agr', '.ular', '.puzzle'],
     'Kuis': ['.kuis']
   };
   tombol.forEach(function (t) {
