@@ -43,206 +43,599 @@ button,select{font:700 1rem system-ui;color:#fff;background:#222a55;border:2px s
 <div class="row"><button id="show">Buka jawaban</button><button id="next" class="big">Soal berikutnya ▶</button></div>
 <p><a href="index.html" style="color:#aab4e8;font-weight:700;text-decoration:none">‹ Serukita</a></p>
 </main><script>
-const BANK=`AURORA:Cahaya warna-warni di langit kutub
-ZENIT:Titik langit tepat di atas kepala
-NADIR:Titik langit tepat di bawah kaki
-PARSEC:Satuan jarak sekitar 3,26 tahun cahaya
-KORONA:Lapisan terluar atmosfer Matahari
-PULSAR:Bintang neutron yang memancarkan denyut
-EUROPA:Satelit Yupiter berlapis es
-VOYAGER:Wahana antariksa pembawa piringan emas
-APOLLO:Program pendaratan manusia di Bulan
-GAGARIN:Manusia pertama di luar angkasa
-HUBBLE:Teleskop antariksa yang diluncurkan 1990
-KEPLER:Perumus tiga hukum gerak planet
-COPERNICUS:Pencetus model Matahari sebagai pusat
-GRAFIT:Bentuk karbon pengisi pensil
-KUARSA:Mineral silika pada jam
-AMBER:Getah purba yang membatu
-TITANIUM:Logam ringan kuat untuk implan
-LITIUM:Logam ringan pada baterai ponsel
-KOBALT:Logam pemberi warna biru pada kaca
-IODIN:Unsur penting bagi kelenjar gondok
-XENON:Gas mulia pada lampu mobil
-RADON:Gas mulia radioaktif
-PLATINA:Logam mulia putih keperakan
-MAGNESIUM:Logam pusat molekul klorofil
-GRAFENA:Lembaran karbon setebal satu atom
-ENTROPI:Ukuran ketidakteraturan sistem
-LASER:Cahaya yang sangat terarah
-SONAR:Pengukur jarak dengan bunyi di air
-RADAR:Pendeteksi benda dengan gelombang radio
-GIROSKOP:Alat penjaga orientasi
-PERISKOP:Alat intip kapal selam
-PENDULUM:Bandul
-SIRKUIT:Rangkaian tertutup
-NEUTRINO:Partikel hampir tanpa massa
-KUANTUM:Paket energi terkecil
-FISIKA:Ilmu tentang materi dan energi
-SINTESIS:Penggabungan menjadi zat baru
-PROBIOTIK:Bakteri baik pada yoghurt
-ANTIGEN:Pemicu pembentukan antibodi
-PENISILIN:Antibiotik temuan Fleming
-FLEMING:Penemu penisilin
-MENDEL:Bapak genetika
-LINNAEUS:Bapak tata nama makhluk hidup
-KLOROFORM:Zat bius zaman dulu
-SEROTONIN:Zat otak terkait suasana hati
-MELATONIN:Hormon pengatur tidur
-OKSITOSIN:Hormon ikatan kasih sayang
-AKSOLOTL:Salamander Meksiko yang bisa menumbuhkan kaki
-NARWHAL:Paus bertanduk panjang
-PLATIPUS:Mamalia bertelur berparuh bebek
-DUGONG:Mamalia laut pemakan lamun
-MERKAT:Hewan gurun yang berdiri berjaga
-OKAPI:Kerabat jerapah bergaris di kaki
-LEMUR:Primata khas Madagaskar
-TARSIUS:Primata mungil bermata besar
-ORCA:Paus pembunuh
-KUKANG:Primata lambat berbisa
-SALMON:Ikan yang pulang ke hulu untuk bertelur
-PIRANHA:Ikan bergigi tajam dari Amazon
-FLAMINGO:Burung merah muda berkaki jenjang
-ALBATROS:Burung laut bersayap sangat panjang
-TUKAN:Burung berparuh besar warna-warni
-KIWI:Burung tak terbang lambang Selandia Baru
-EMU:Burung besar Australia
-MAMUT:Gajah purba berbulu
-DODO:Burung punah dari Mauritius
-AMONIT:Fosil bercangkang spiral
-KORAL:Hewan pembentuk terumbu
-LAMUN:Rumput laut berbunga
-SEQUOIA:Pohon raksasa California
-BAOBAB:Pohon berbatang raksasa di Afrika
-EDELWEIS:Bunga abadi pegunungan
-KANTONG:Nama depan tumbuhan pemakan serangga ... semar
-TULIP:Bunga terkenal dari Belanda
-LAVENDER:Bunga ungu beraroma menenangkan
-VANILI:Rempah dari buah anggrek
-SAFRON:Rempah termahal dari putik bunga
-KAKAO:Bahan baku cokelat
-QUINOA:Biji pangan dari Andes
-MATCHA:Bubuk teh hijau Jepang
-KIMCHI:Fermentasi sayur khas Korea
-SUSHI:Nasi cuka khas Jepang
-PAELLA:Nasi berbumbu khas Spanyol
-KEBAB:Daging panggang khas Timur Tengah
-PIZZA:Roti pipih bertopping dari Italia
-PETRA:Kota batu merah di Yordania
-ANGKOR:Kompleks candi di Kamboja
-PARTHENON:Kuil di bukit Akropolis
-ALHAMBRA:Istana Moor di Spanyol
-KREMLIN:Kompleks istana di Moskwa
-LOUVRE:Museum tempat Mona Lisa
-MAUSOLEUM:Bangunan makam megah
-OBELISK:Tugu batu runcing Mesir
-SPHINX:Patung berbadan singa berkepala manusia
-AKROPOLIS:Bukit benteng di Athena
-KYOTO:Bekas ibu kota Jepang berkuil banyak
-VENESIA:Kota kanal di Italia
-ZURICH:Kota keuangan Swiss
-JENEWA:Kota kantor PBB di Swiss
-BRUSSEL:Ibu kota Belgia
-MADRID:Ibu kota Spanyol
-STOCKHOLM:Ibu kota Swedia
-BEIRUT:Ibu kota Lebanon
-AMMAN:Ibu kota Yordania
-MUSKAT:Ibu kota Oman
-BAGHDAD:Ibu kota Irak
-TUNIS:Ibu kota Tunisia
-RABAT:Ibu kota Maroko
-QUITO:Ibu kota Ekuador
-CARACAS:Ibu kota Venezuela
-ULANBATOR:Ibu kota Mongolia
-ASTANA:Ibu kota Kazakhstan
-TASHKENT:Ibu kota Uzbekistan
-ISLANDIA:Negeri es dan api
-BHUTAN:Negeri kebahagiaan di Himalaya
-PERU:Negara tempat Machu Picchu
-KENYA:Negara Afrika terkenal dengan safari
-MAROKO:Negara beribu kota Rabat
-NIAGARA:Air terjun di perbatasan Amerika dan Kanada
-BAIKAL:Danau terdalam di dunia
-GOBI:Gurun luas di Mongolia
-ATACAMA:Gurun sangat kering di Cile
-ALPEN:Pegunungan di Eropa Tengah
-FUJI:Gunung suci Jepang
-ETNA:Gunung api aktif di Sisilia
-VESUVIUS:Gunung yang mengubur Pompeii
-BERING:Selat pemisah Asia dan Amerika
-GIBRALTAR:Selat antara Spanyol dan Maroko
-PANAMA:Terusan penghubung Atlantik dan Pasifik
-SUEZ:Terusan di Mesir
-ATLANTIK:Samudra pemisah Amerika dan Eropa
-ARKTIK:Wilayah kutub utara
-SUMERIA:Peradaban pencipta tulisan paku
-FENISIA:Bangsa pelaut penyebar abjad
-MAYA:Peradaban ahli kalender di Mesoamerika
-PERSIA:Kekaisaran Koresh Agung
-BIZANTIUM:Romawi Timur
-OTTOMAN:Kekaisaran Turki Usmani
-HAMURABI:Raja pembuat kitab hukum kuno
-CLEOPATRA:Ratu terakhir Mesir kuno
-NAPOLEON:Kaisar Prancis yang kalah di Waterloo
-WATERLOO:Tempat kekalahan terakhir Napoleon
-GANDHI:Tokoh perlawanan tanpa kekerasan
-MANDELA:Presiden kulit hitam pertama Afrika Selatan
-LINCOLN:Presiden Amerika penghapus perbudakan
-MARCOPOLO:Pengelana Venesia ke Tiongkok
-GUTENBERG:Perintis mesin cetak di Eropa
-TESLA:Perintis listrik arus bolak-balik
-BRAILLE:Huruf timbul untuk tunanetra
-MORSE:Sandi titik dan garis
-MOZART:Komponis ajaib dari Salzburg
-VIVALDI:Pencipta Empat Musim
-CHOPIN:Komponis piano asal Polandia
-VANGOGH:Pelukis Malam Berbintang
-PICASSO:Pelopor kubisme
-DAVINCI:Pelukis Mona Lisa
-HOMER:Penyair Iliad dan Odisei
-EUCLID:Bapak geometri
-FIBONACCI:Deret tiap angka jumlah dua sebelumnya
-ALJABAR:Cabang matematika berhuruf
-GEOMETRI:Ilmu bangun dan ruang
-STATISTIK:Ilmu mengolah data
-FRAKTAL:Pola berulang tak terhingga
-GOOGOL:Angka satu diikuti seratus nol
-TERABYTE:Seribu gigabyte
-ENKRIPSI:Pengacakan data agar rahasia
-PERAMBAN:Padanan kata browser
-DRONE:Pesawat tanpa awak
-HOLOGRAM:Gambar tiga dimensi dari cahaya
-ORIGAMI:Seni melipat kertas
-BONSAI:Seni mengerdilkan pohon
-HAIKU:Puisi pendek Jepang
+const BANK=`MOLUSKA:Filum hewan bertubuh lunak
+LAKMUS:Kertas penguji asam
+MENGUAP:Cair menjadi gas
 OPERA:Drama yang dinyanyikan
-BALET:Tari berjinjit
-FLAMENCO:Tari Spanyol bertepuk dan berhentak
-TANGO:Tari berpasangan dari Argentina
-SAMBA:Tari karnaval Brasil
-UKULELE:Gitar kecil dari Hawaii
+BEIRUT:Ibu kota Lebanon
+FOKUS:Titik kumpul cahaya
+KOTO:Kecapi panjang Jepang
+FLORA:Dunia tumbuhan
+GEOMETRI:Ilmu bangun dan ruang
+DODO:Burung punah dari Mauritius
+MANILA:Ibu kota Filipina
+PROKLAMASI:Pernyataan kemerdekaan
+KAKAK:Saudara yang lebih tua
+LUSIN:Dua belas buah
+BLUES:Akar musik rock dari Amerika
+KLEPON:Bola hijau berisi gula merah
+ASTANA:Ibu kota Kazakhstan
+HELIUM:Gas mulia pengisi balon
+ERHU:Alat gesek dua senar Tiongkok
+OPOSISI:Pihak di luar pemerintah
+VENESIA:Kota kanal di Italia
+BACH:Komponis besar zaman Barok
+QAWWALI:Nyanyian sufi Asia Selatan
+GIPS:Pembalut patah tulang
+BANK:Lembaga penyimpan uang
+KUITANSI:Bukti pembayaran
+SAWO:Buah cokelat yang manis
 SITAR:Alat musik petik India
-MARAKAS:Alat musik kocok
-XILOFON:Alat musik bilah kayu
-AKORDEON:Alat musik bertuts yang dipompa
-SAKSOFON:Alat tiup ciptaan Adolphe Sax
-MARATON:Lari sekitar 42 kilometer
-ANGGAR:Olahraga pedang
-KARATE:Bela diri tangan kosong Jepang
-JUDO:Bela diri bantingan
-KRIKET:Olahraga pemukul populer di India
-POLO:Olahraga bola dari atas kuda
-OLIMPIADE:Pesta olahraga empat tahunan
-PIKTOGRAM:Gambar pengganti kata
-PALINDROM:Kata yang sama dibaca terbalik
-ETIMOLOGI:Ilmu asal-usul kata
-AKSARA:Sistem tulisan
-PEGON:Huruf Arab untuk bahasa Jawa
-LONTAR:Daun untuk naskah kuno
-MANUSKRIP:Naskah tulisan tangan
+LUMPUR:Tanah basah yang lembek
+MONET:Pelukis taman teratai
+TEMPERA:Cat berpengikat telur
+PLASMA:Cairan darah
+BAOBAB:Pohon berbatang raksasa di Afrika
+LOGISTIK:Pengadaan dan pengiriman barang
+KEBAB:Daging panggang khas Timur Tengah
+SAFRON:Rempah termahal dari putik bunga
+ATACAMA:Gurun sangat kering di Cile
+LADANG:Tanah garapan tanpa pengairan
+VENA:Pembuluh balik
+MITOSIS:Pembelahan sel menghasilkan dua sel identik
+ALPUKAT:Buah hijau berdaging lembut
+KONSER:Pertunjukan musik
+JURANG:Lereng yang curam dan dalam
+SIRKUIT:Rangkaian tertutup
+PASIR:Butiran halus di pantai
+SUSHI:Nasi cuka khas Jepang
+BIBI:Saudara perempuan orang tua
+TINJU:Olahraga di ring dengan sarung tangan
+PIRANHA:Ikan bergigi tajam dari Amazon
+GUNUNG:Semeru atau Rinjani
+JANGKRIK:Serangga yang mengerik di malam hari
+SPANYOL:Negara asal tari flamenco
+BOSSANOVA:Musik santai dari Brasil
+CARACAS:Ibu kota Venezuela
+LUMPIA:Makanan gulung khas Semarang
+KIWI:Burung tak terbang lambang Selandia Baru
+CONGKLAK:Permainan papan berlubang dengan biji
+DALI:Pelukis surealis berkumis melengkung
+NOKEN:Tas anyam Papua
+CHOPIN:Komponis piano asal Polandia
 FILATELI:Hobi mengumpulkan prangko
+KOMODO:Kadal raksasa asli Nusa Tenggara Timur
+NUMERASI:Kemampuan memakai angka
+TURKI:Negara di dua benua beribu kota Ankara
+HIMNE:Lagu pujian
+HERTZ:Satuan frekuensi
+FENOTIPE:Sifat yang tampak
+MONOLOG:Bicara sendiri di panggung
+NIAGARA:Air terjun di perbatasan Amerika dan Kanada
+MENTAWAI:Kepulauan di barat Sumatra
+RODIN:Pematung Sang Pemikir
+MAGMA:Batuan cair di dalam bumi
+ALEGRO:Tempo cepat
+PAELLA:Nasi berbumbu khas Spanyol
+GILGAMESH:Epos tertua dari Mesopotamia
+RABAT:Ibu kota Maroko
+BAROK:Gaya seni penuh hiasan abad ke-17
+POLUSI:Pencemaran
+EMBARGO:Larangan perdagangan terhadap negara
+BIROKRASI:Tata kelola pemerintahan berjenjang
+TIBIA:Tulang kering
+SUEZ:Terusan di Mesir
+TUNIS:Ibu kota Tunisia
+KARATE:Bela diri tangan kosong Jepang
+EMPATI:Ikut merasakan perasaan orang
+TANGGANADA:Urutan nada
+DESA:Dipimpin kepala desa
+LUMUT:Tumbuhan tanpa akar sejati
+METAFORA:Majas perbandingan tanpa kata seperti
+SHAMISEN:Alat petik tiga senar Jepang
+TUBA:Alat tiup logam bersuara paling rendah
+LEMUR:Primata khas Madagaskar
+LASER:Cahaya yang sangat terarah
+DADAISME:Aliran anti seni
+KELOPAK:Pembungkus kuncup bunga
+PENISILIN:Antibiotik temuan Fleming
+BANJO:Alat petik berbadan bundar
+BASS:Nada rendah
+PRESIDEN:Kepala negara republik
+SAKSOFON:Alat tiup ciptaan Adolphe Sax
+HEMOGLOBIN:Protein pengikat oksigen di darah
+AMFITEATER:Gelanggang pertunjukan Romawi
+KREMLIN:Kompleks istana di Moskwa
+DIALOG:Percakapan antartokoh
+HUMUS:Tanah dari daun lapuk
+KLIMT:Pelukis Austria bernuansa emas
+MAUSOLEUM:Bangunan makam megah
+FRAKTAL:Pola berulang tak terhingga
+AKROPOLIS:Bukit benteng di Athena
+KOMET:Bintang berekor
+SERENADE:Lagu malam untuk pujaan
+KERONCONG:Musik dengan cak dan cuk
+MOLEKUL:Gabungan dua atom atau lebih
+PANGEA:Benua raksasa purba
+GOETHE:Penulis Faust
+SOFOKLES:Penulis Oedipus Rex
+REALISME:Aliran yang menggambarkan apa adanya
+MONAS:Tugu terkenal di Jakarta
+AORTA:Nadi terbesar
+ANGGARAN:Rencana keuangan
+MERAH:Warna darah
+VANGOGH:Pelukis Malam Berbintang
+KORNEA:Selaput bening di depan mata
+IKEBANA:Seni merangkai bunga Jepang
+VIVALDI:Pencipta Empat Musim
+PRAMOEDYA:Penulis Bumi Manusia
+SCHUBERT:Komponis Ave Maria
+ULANBATOR:Ibu kota Mongolia
+OPTIMIS:Berpandangan baik ke depan
+RADON:Gas mulia radioaktif
+ENTROPI:Ukuran ketidakteraturan sistem
+KIMCHI:Fermentasi sayur khas Korea
+PERAK:Medali juara kedua
+RAPHAEL:Pelukis Mazhab Athena
+STATISTIK:Ilmu mengolah data
+PROFESI:Pekerjaan berkeahlian
+MARAKAS:Alat musik kocok
+SINTESIS:Penggabungan menjadi zat baru
+OLIMPIADE:Pesta olahraga empat tahunan
+SINGEL:Satu lagu yang dirilis tersendiri
+RASIO:Perbandingan
+WALTZ:Dansa berbirama tiga
+SAMPAN:Perahu kecil
+MAROKO:Negara beribu kota Rabat
+ETIMOLOGI:Ilmu asal-usul kata
+KIMONO:Busana tradisional Jepang
+AMMAN:Ibu kota Yordania
+TANGO:Tari berpasangan dari Argentina
+ZURICH:Kota keuangan Swiss
+BARITON:Suara pria antara tenor dan bas
+KAISAR:Penguasa kekaisaran
+XENON:Gas mulia pada lampu mobil
+MARS:Lagu berirama tegap untuk berbaris
+FRESKO:Lukisan pada plester basah
+PALET:Papan campur cat
+SANDI:Kata rahasia untuk masuk
+KOMBINASI:Pilihan tanpa memperhatikan urutan
+VESUVIUS:Gunung yang mengubur Pompeii
+NAPOLEON:Kaisar Prancis yang kalah di Waterloo
+ALBATROS:Burung laut bersayap sangat panjang
+PUPUK:Penyubur tanah
+EDUKASI:Pendidikan
+TUAS:Pengungkit
+MEDAN:Ibu kota Sumatra Utara
+PETRA:Kota batu merah di Yordania
+SUARA:Yang dihitung setelah pencoblosan
+ISLANDIA:Negeri es dan api
+PAJAK:Iuran wajib kepada negara
+SEQUOIA:Pohon raksasa California
+ANGGAR:Olahraga pedang
+DAVINCI:Pelukis Mona Lisa
+HIDROGEN:Unsur paling ringan
+HAKA:Tarian perang Maori
+AGENDA:Daftar kegiatan
+RADAR:Pendeteksi benda dengan gelombang radio
+PERSIA:Kekaisaran Koresh Agung
+SYAIR:Kata-kata dalam lagu
+MARAH:Penulis Siti Nurbaya, ... Rusli
+DISIPLIN:Taat aturan
+PEPSIN:Enzim lambung pemecah protein
+HARMONIKA:Alat musik yang ditiup dan diisap
+DANTE:Penulis Komedi Ilahi
+SIMBAL:Piringan logam pada drum
 ASTROLAB:Alat navigasi bintang kuno
-KARAVEL:Kapal penjelajah Portugis`.split('\n').map(s=>s.split(':'));
+BEKANTAN:Monyet berhidung panjang
+ANGKOR:Kompleks candi di Kamboja
+PILOT:Pengemudi pesawat
+PETIR:Kilatan disertai gemuruh
+GARPUTALA:Alat penyetel nada
+MANDIRI:Tidak bergantung
+JUDO:Bela diri bantingan
+BRAHMS:Komponis Lullaby terkenal
+LEMBAH:Dataran rendah di antara gunung
+HAMURABI:Raja pembuat kitab hukum kuno
+PERU:Negara tempat Machu Picchu
+TEMPO:Cepat lambatnya lagu
+SURABAYA:Kota Pahlawan
+PAGAR:Pembatas halaman
+KORAL:Hewan pembentuk terumbu
+HUJAN:Air yang turun dari awan
+MANDELA:Presiden kulit hitam pertama Afrika Selatan
+PAYUNG:Dipakai agar tidak kehujanan
+APENDIKS:Nama lain usus buntu
+RENDRA:Penyair berjuluk Si Burung Merak
+ATLANTIK:Samudra pemisah Amerika dan Eropa
+SAMBA:Tari karnaval Brasil
+PINISI:Kapal layar Bugis
+ACEH:Provinsi Serambi Mekah
+PERISKOP:Alat intip kapal selam
+MERKAT:Hewan gurun yang berdiri berjaga
+KOMPAS:Penunjuk arah
+EDELWEIS:Bunga abadi pegunungan
+HOLOGRAM:Gambar tiga dimensi dari cahaya
+HOMER:Penyair Iliad dan Odisei
+PETUALANG:Penyuka tantangan
+HANBOK:Busana tradisional Korea
+SUMERIA:Peradaban pencipta tulisan paku
+MALAYSIA:Negara beribu kota Kuala Lumpur
+KURS:Nilai tukar
+FLEMING:Penemu penisilin
+MORSE:Sandi titik dan garis
+FIKSI:Cerita rekaan
+EMAIL:Lapisan terluar gigi
+BALADA:Lagu yang bercerita
+TUKAN:Burung berparuh besar warna-warni
+KRES:Tanda naik setengah nada
+ORATORIO:Drama musik suci tanpa akting
+VOYAGER:Wahana antariksa pembawa piringan emas
+POLO:Olahraga bola dari atas kuda
+AYAM:Unggas yang berkokok
+BERANDA:Teras rumah
+PLATINA:Logam mulia putih keperakan
+SURAT:Pesan yang dikirim lewat pos
+GUTENBERG:Perintis mesin cetak di Eropa
+TASHKENT:Ibu kota Uzbekistan
+SPHINX:Patung berbadan singa berkepala manusia
+MERDEKA:Bebas dari penjajahan
+MIKROFON:Alat penangkap suara
+ANTIGEN:Pemicu pembentukan antibodi
+METRONOM:Alat penjaga tempo
+QUINOA:Biji pangan dari Andes
+SPORA:Alat perkembangbiakan jamur
+BRUSSEL:Ibu kota Belgia
+MAZURKA:Tari rakyat Polandia
+TRAKTAT:Perjanjian antarnegara
+VOKAL:Suara penyanyi
+TEKNOLOGI:Penerapan ilmu
+BALALAIKA:Alat petik segitiga Rusia
+PERAMBAN:Padanan kata browser
+CERVANTES:Penulis Don Quixote
+GOOGOL:Angka satu diikuti seratus nol
+FLAMENCO:Tari Spanyol bertepuk dan berhentak
+OBELISK:Tugu batu runcing Mesir
+PIANO:Alat musik bertuts
+MODUS:Nilai yang paling sering muncul
+FLAMINGO:Burung merah muda berkaki jenjang
+MEZZO:Jenis suara antara sopran dan alto
+SAMPE:Alat petik khas Dayak
+RIBOSOM:Tempat sintesis protein
+MATCHA:Bubuk teh hijau Jepang
+REBAB:Alat gesek gamelan
+PESIMIS:Berpandangan buruk ke depan
+PARSEC:Satuan jarak sekitar 3,26 tahun cahaya
+BERING:Selat pemisah Asia dan Amerika
+SAJAK:Puisi
+TABLA:Sepasang gendang India
+ARKTIK:Wilayah kutub utara
+PAMERAN:Pertunjukan karya
+HAYDN:Bapak simfoni
+NEON:Gas lampu reklame
+DEBUSSY:Komponis Clair de Lune
+AKUSTIK:Musik tanpa penguat listrik
+MANUSKRIP:Naskah tulisan tangan
+IGUANA:Kadal hijau dari Amerika
+SEROTONIN:Zat otak terkait suasana hati
+KUARSA:Mineral silika pada jam
+SINAPSIS:Celah sambungan antarsel saraf
+PIKTOGRAM:Gambar pengganti kata
+KREATIF:Punya banyak gagasan
+OTTOMAN:Kekaisaran Turki Usmani
+GANDHI:Tokoh perlawanan tanpa kekerasan
+KARIER:Perjalanan pekerjaan
+SONATA:Karya untuk instrumen dalam beberapa bagian
+KEPLER:Perumus tiga hukum gerak planet
+NOKTURNAL:Aktif di malam hari
+SIMPATI:Rasa peduli
+MAMUT:Gajah purba berbulu
+HIPERBOLA:Majas yang melebih-lebihkan
+PERANGKAT:Alat atau gawai
+BELALANG:Serangga pelompat
+CAKRAWALA:Batas pandang langit
+AKRONIM:Singkatan yang dibaca sebagai kata
+WAGNER:Komponis opera Jerman bertema mitologi
+ALJABAR:Cabang matematika berhuruf
+BAUKSIT:Bijih aluminium
+CHAIRIL:Penyair Aku, ... Anwar
+KLORIN:Pembersih air kolam
+EUROPA:Satelit Yupiter berlapis es
+BADMINTON:Bulu tangkis dalam bahasa Inggris
+KLENTENG:Tempat ibadah umat Konghucu
+KANTONG:Nama depan tumbuhan pemakan serangga ... semar
+PEMILU:Pesta demokrasi
+DONATELLO:Pematung Italia awal Renaisans
+JAGUAR:Kucing besar dari Amerika
+BAIKAL:Danau terdalam di dunia
+DUGONG:Mamalia laut pemakan lamun
+BALET:Tari berjinjit
+BOLERO:Karya Ravel berirama berulang
+TAMASYA:Jalan-jalan
+LONTAR:Daun untuk naskah kuno
+TIKET:Karcis
+BIMBO:Grup musik religi asal Bandung
+AREN:Pohon penghasil kolang-kaling
+UKULELE:Gitar kecil dari Hawaii
+JERUK:Buah sumber vitamin C
+HULA:Tarian Hawaii
+MADRID:Ibu kota Spanyol
+ORGAN:Alat musik bertuts di gereja
+NADIR:Titik langit tepat di bawah kaki
+GOLEK:Wayang kayu khas Sunda
+IODIN:Unsur penting bagi kelenjar gondok
+KUDUS:Kota kretek
+PULSAR:Bintang neutron yang memancarkan denyut
+APOLLO:Program pendaratan manusia di Bulan
+LITERASI:Kemampuan baca tulis
+KARNAVAL:Pawai meriah
+SIANG:Waktu matahari tinggi
+RAMAYANA:Kisah Rama dan Sinta
+BARA:Arang yang masih menyala
+KONDUKTOR:Penghantar panas atau listrik
+KONSTITUSI:Hukum dasar suatu negara
+WAYANG:Pertunjukan yang dimainkan dalang
+MOZART:Komponis ajaib dari Salzburg
+GRAFENA:Lembaran karbon setebal satu atom
+SONETA:Puisi empat belas baris
+INTEGRITAS:Jujur dan berprinsip
+OKTAF:Jarak delapan nada
+KORONA:Lapisan terluar atmosfer Matahari
+PEGON:Huruf Arab untuk bahasa Jawa
+MELATONIN:Hormon pengatur tidur
+DISKON:Potongan harga
+PROBIOTIK:Bakteri baik pada yoghurt
+KAKAO:Bahan baku cokelat
+SENYAWA:Zat gabungan unsur secara kimia
+PRANGKO:Ditempel di amplop
+QUITO:Ibu kota Ekuador
+STOCKHOLM:Ibu kota Swedia
+PASTEL:Kapur warna lembut
+EKSPEDISI:Perjalanan penjelajahan
+FIBONACCI:Deret tiap angka jumlah dua sebelumnya
+EPOS:Syair kepahlawanan
+LITOGRAFI:Cetak dari permukaan batu
+APLIKASI:Program di ponsel
+VARIABEL:Lambang pengganti nilai yang belum diketahui
+BEBER:Wayang berupa gulungan gambar
+MANGGA:Indramayu terkenal dengan buah ini
+AKSARA:Sistem tulisan
+DELTA:Endapan di muara sungai
+KRIKET:Olahraga pemukul populer di India
+KLASIK:Aliran musik Mozart
+HAIKU:Puisi pendek Jepang
+NATUNA:Kepulauan di Laut Cina Selatan
+KOALA:Hewan Australia pemakan daun eukaliptus
+LALAT:Serangga yang hinggap di sampah
+PALU:Alat pemukul paku
+CABAI:Sumber rasa pedas
+GRAFIS:Seni cetak
+DJEMBE:Gendang Afrika Barat
+APOTEMA:Jarak pusat lingkaran ke tali busur
+BAHT:Mata uang Thailand
+KEKERINGAN:Lama tanpa air
+MENDEL:Bapak genetika
+RENOIR:Pelukis impresionis Prancis yang gemar melukis pesta
+PENDULUM:Bandul
+KABUKI:Teater Jepang berias tebal
+ALPEN:Pegunungan di Eropa Tengah
+FLUTE:Seruling logam
+SALMON:Ikan yang pulang ke hulu untuk bertelur
+CALUNG:Alat bambu pukul khas Sunda
+LAMUN:Rumput laut berbunga
+ASPAL:Tambang utama Buton
+KECAPI:Alat petik khas Sunda
+AURORA:Cahaya warna-warni di langit kutub
+KUTAI:Kerajaan Hindu tertua di Indonesia
+GIBRALTAR:Selat antara Spanyol dan Maroko
+GOBI:Gurun luas di Mongolia
+LITIUM:Logam ringan pada baterai ponsel
+SIMETRI:Keseimbangan bentuk cermin
+PALINDROM:Kata yang sama dibaca terbalik
+KATALIS:Zat pemercepat reaksi
+AMBER:Getah purba yang membatu
+ANION:Ion negatif
+HANDEL:Pencipta oratorio Messiah
+TELAGA:Danau kecil
+OASE:Sumber air di gurun
+KUBISME:Aliran bentuk geometris
+JUMAT:Hari sebelum Sabtu
+ORIGAMI:Seni melipat kertas
+PICASSO:Pelopor kubisme
+ORCA:Paus pembunuh
+BERUANG:Hewan besar yang tidur di musim dingin
+SENDRATARI:Seni drama dan tari
+ZENIT:Titik langit tepat di atas kepala
+BAGASI:Barang bawaan
+VERMEER:Pelukis Gadis Beranting Mutiara
+VANILI:Rempah dari buah anggrek
+BAGPIPE:Tiupan berkantong khas Skotlandia
+FENISIA:Bangsa pelaut penyebar abjad
+SARON:Bilah logam gamelan
+PUPIL:Lubang di tengah mata
+ALBUM:Kumpulan lagu
+CAMPURSARI:Perpaduan gamelan dan musik modern
+MARATON:Lari sekitar 42 kilometer
+STRATOSFER:Lapisan atmosfer tempat ozon
+BIZANTIUM:Romawi Timur
+MERCUSUAR:Menara pemandu kapal
+SATWA:Sebutan lain hewan
+BASOEKI:Pelukis naturalis Indonesia, ... Abdullah
+OKAPI:Kerabat jerapah bergaris di kaki
+SIMFONI:Karya besar untuk orkestra
+AMBON:Kota manise
+PROMOSI:Upaya mengenalkan dagangan
+REGGAE:Musik Jamaika yang dipopulerkan Bob Marley
+GORONTALO:Provinsi berjuluk Serambi Madinah
+HUBBLE:Teleskop antariksa yang diluncurkan 1990
+BRAILLE:Huruf timbul untuk tunanetra
+PARLEMEN:Lembaga perwakilan rakyat
+ILIAD:Epos perang Troya
+PIZZA:Roti pipih bertopping dari Italia
+DIPLOMASI:Seni berunding antarnegara
+SONAR:Pengukur jarak dengan bunyi di air
+PALUNG:Jurang di dasar laut
+PARTAI:Organisasi peserta pemilu
+ISOTOP:Atom seunsur dengan jumlah neutron berbeda
+SUHU:Derajat panas
+KOMEDI:Drama jenaka
+GARANSI:Jaminan barang
+PANTAI:Tepi laut
+KATEDRAL:Gereja besar pusat uskup
+NARWHAL:Paus bertanduk panjang
+REMBRANDT:Pelukis Belanda Ronda Malam
+TANGGA:Alat untuk naik ke atap
+PANAMA:Terusan penghubung Atlantik dan Pasifik
+NEUTRINO:Partikel hampir tanpa massa
+ALHAMBRA:Istana Moor di Spanyol
+ARSIP:Dokumen yang disimpan
+MALAM:Waktu untuk tidur
+ENKRIPSI:Pengacakan data agar rahasia
+AKUAREL:Lukisan cat air
+PRODUSEN:Pembuat makanan dalam rantai
+KUANTUM:Paket energi terkecil
+AKSOLOTL:Salamander Meksiko yang bisa menumbuhkan kaki
+PIRANTI:Alat kerja
+SINGKONG:Bahan tape dan getuk
+JENEWA:Kota kantor PBB di Swiss
+AMONIT:Fosil bercangkang spiral
+TRAGEDI:Drama berakhir sedih
+MENTARI:Sebutan puitis matahari
+KUKANG:Primata lambat berbisa
+DIPLOMA:Ijazah
+PELABUHAN:Tempat kapal berlabuh
+FABEL:Cerita dengan tokoh hewan
+BATIK:Kain bermotif yang dibuat dengan malam
+DUTA:Wakil negara di luar negeri
+MERIDIAN:Garis bujur
+DARWIN:Pencetus teori evolusi
+AFFANDI:Maestro lukis yang memencet cat langsung
+HIEROGLIF:Tulisan Mesir kuno
+ROKOKO:Gaya hias ringan abad ke-18
+BALON:Terbang berisi udara panas atau gas
+VIENTIANE:Ibu kota Laos
+SUMSUM:Pengisi rongga tulang
+TAMBUR:Genderang kecil
+YUDIKATIF:Kekuasaan kehakiman
+VIBRATO:Getaran halus pada nada
+BAROMETER:Alat pengukur tekanan udara
+SINGASARI:Kerajaan yang didirikan Ken Arok
+COPERNICUS:Pencetus model Matahari sebagai pusat
+ETNA:Gunung api aktif di Sisilia
+AURUM:Nama Latin emas
+DELMAN:Kereta yang ditarik kuda
+LIRIK:Kata-kata lagu
+MAGNESIUM:Logam pusat molekul klorofil
+EUCLID:Bapak geometri
+PARASIT:Hidup merugikan inang
+DANGDUT:Musik bercengkok dengan gendang
+MAYA:Peradaban ahli kalender di Mesoamerika
+ANDERSEN:Pendongeng dari Denmark
+DRONE:Pesawat tanpa awak
+VERDI:Komponis opera Aida
+FADO:Musik sendu Portugal
+PLATIPUS:Mamalia bertelur berparuh bebek
+REDUKSI:Penerimaan elektron
+LONGSOR:Runtuhnya tanah lereng
+FOTON:Partikel cahaya
+NILON:Serat sintetis untuk tali
+GIROSKOP:Alat penjaga orientasi
+KLOROFORM:Zat bius zaman dulu
+KURIKULUM:Rencana pelajaran
+TOLSTOY:Penulis Perang dan Damai
+SERIGALA:Hewan yang melolong
+DICKENS:Penulis Oliver Twist
+LINCOLN:Presiden Amerika penghapus perbudakan
+FUJI:Gunung suci Jepang
+HIBERNASI:Tidur panjang di musim dingin
+BONSAI:Seni mengerdilkan pohon
+GRAFIT:Bentuk karbon pengisi pensil
+RESISTOR:Komponen penghambat arus
+JARINGAN:Hubungan antarkomputer
+BEASISWA:Bantuan biaya belajar
+TITANIUM:Logam ringan kuat untuk implan
+POLKA:Tari lincah dari Bohemia
+TESLA:Perintis listrik arus bolak-balik
+SINGA:Si raja hutan
+XILOFON:Alat musik bilah kayu
+KALIMBA:Alat musik petik jempol dari Afrika
+PARTHENON:Kuil di bukit Akropolis
+PIRING:Wadah nasi saat makan
+PORI:Lubang halus kulit
+PAGODA:Menara bertingkat Asia
+BHUTAN:Negeri kebahagiaan di Himalaya
+LAMBUNG:Organ tempat makanan dicerna dengan asam
+KORAN:Berita cetak harian
+TARANTELLA:Tari cepat Italia
+AKORDEON:Alat musik bertuts yang dipompa
+ARLOJI:Jam tangan
+MEJA:Teman kursi
+MATISSE:Tokoh utama fauvisme
+KOBALT:Logam pemberi warna biru pada kaca
+OZON:Molekul tiga atom oksigen
+KOLASE:Tempelan aneka bahan
+ARCA:Patung peninggalan kuno
+ASAP:Muncul dari pembakaran
+GLADIATOR:Petarung di arena Romawi
+MANDOLIN:Alat petik kecil dari Italia
+MUSKAT:Ibu kota Oman
+ARGON:Gas mulia pengisi bohlam
+WARHOL:Ikon seni pop Amerika
+GAGAK:Burung berbulu hitam legam
+KYOTO:Bekas ibu kota Jepang berkuil banyak
+KENYA:Negara Afrika terkenal dengan safari
+PLATO:Guru Aristoteles
+TAGORE:Penyair India peraih Nobel
+WIRAUSAHA:Membuka usaha sendiri
+BAGHDAD:Ibu kota Irak
+GOTIK:Gaya katedral berkubah runcing
+GAYUNG:Alat mandi untuk mengambil air
+MASKAPAI:Perusahaan penerbangan
+KLARINET:Alat tiup kayu berlidah tunggal
+OKSITOSIN:Hormon ikatan kasih sayang
+SEMINAR:Pertemuan membahas topik
+UDANG:Bahan utama terasi
+CELLO:Nama asing selo
+TULIP:Bunga terkenal dari Belanda
+MARCOPOLO:Pengelana Venesia ke Tiongkok
+GAGARIN:Manusia pertama di luar angkasa
+TARSIUS:Primata mungil bermata besar
+ABSTRAKSI:Penyederhanaan bentuk nyata
+SARI:Kain lilit wanita India
+DIKOTIL:Tumbuhan berkeping biji dua
+RAGI:Pengembang adonan
+SUREALISME:Aliran alam mimpi
+DIAMETER:Dua kali jari-jari
+TERABYTE:Seribu gigabyte
+FESTIVAL:Pesta rakyat
+DERMAWAN:Orang yang suka memberi
+NOKTURNO:Karya bernuansa malam
+LOUVRE:Museum tempat Mona Lisa
+ALGORITME:Langkah pemecahan masalah, ejaan baku
+CLEOPATRA:Ratu terakhir Mesir kuno
+PLUTO:Planet kerdil terkenal
+SILA:Butir Pancasila
+SEMERU:Puncak tertinggi di Jawa
+BUNRAKU:Teater boneka Jepang
+INOVASI:Pembaruan
+FISIKA:Ilmu tentang materi dan energi
+DETRITUS:Sisa organisme yang hancur
+LINNAEUS:Bapak tata nama makhluk hidup
+GAGAKU:Musik istana Jepang
+ORDINAT:Nilai sumbu y
+NOH:Teater topeng Jepang
+STASIUN:Tempat kereta berhenti
+KARAVEL:Kapal penjelajah Portugis
+ROMUSHA:Kerja paksa zaman Jepang
+INVENTARIS:Daftar barang milik
+SEMESTER:Setengah tahun ajaran
+OBOE:Alat tiup berlidah ganda
+LAVENDER:Bunga ungu beraroma menenangkan
+EMU:Burung besar Australia
+KOPERASI:Badan usaha berasas kekeluargaan
+PASPOR:Dokumen perjalanan antarnegara
+WATERLOO:Tempat kekalahan terakhir Napoleon
+KATHAK:Tari klasik India Utara`.split('\n').map(s=>s.split(':'));
 const $=s=>document.querySelector(s);
 let mode='down',dur=45,jeda,lv=1,word,clue,tiles,pick,over,sec,timer,n=0,ac;
 try{lv=Math.min(BANK.length,+localStorage.getItem('anagram-lv')||1)}catch{}
