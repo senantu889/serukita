@@ -1,5 +1,5 @@
 const CACHE = 'serukita-v1';
-const FILES = ['./', 'index.html', 'catur.html', 'analisa.js', 'online.js', 'tictactoe.html', 'tts.html', 'sudoku.html', 'manifest.json', 'icon-192.png', 'tts.webmanifest', 'tts-192.png', 'tts-512.png'];
+const FILES = ['./', 'index.html', 'catur.html', 'analisa.js', 'online.js', 'tictactoe.html', 'tts.html', 'anagram.html', 'anagram-192.png', 'sudoku.html', 'sudoku-192.png', 'manifest.json', 'icon-192.png', 'tts.webmanifest', 'tts-192.png', 'tts-512.png'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
