@@ -658,13 +658,14 @@ function tap(i){if(over||pick.includes(i))return;pick.push(i);draw();
  if(pick.length<word.length)return;
  if(pick.map(j=>tiles[j]).join('')===word){over=true;clearInterval(timer);$('#ans').className='tiles ok';$('#msg').textContent='BENAR! 🎉';if(lv>won){won=lv;pts+=50;$('#msg').textContent+=' +50 poin';save()}chime();if(mode!=='down')jeda=setTimeout(next,2000)}
  else{$('#ans').className='tiles no';$('#msg').textContent='Belum tepat'}}
-function reveal(t){if(over)return;over=true;clearInterval(timer);const used=[];pick=[...word].map(l=>{const j=tiles.findIndex((x,i)=>x===l&&!used.includes(i));used.push(j);return j});draw();$('#ans').className='tiles ok';$('#msg').textContent=t}
+function reveal(t){if(over)return;over=true;clearInterval(timer);const used=[];pick=[...word].map(l=>{const j=tiles.findIndex((x,i)=>x===l&&!used.includes(i));used.push(j);return j});draw();$('#ans').className='tiles ok';$('#msg').textContent=t;if(mode!=='down')jeda=setTimeout(next,3000)}
 function chime(){try{ac??=new AudioContext();ac.resume();[523,659,784,1047].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.1;o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.25)})}catch{}}
 $('#clue').onclick=()=>$('#clue').textContent=clue;
 $('#hint').onclick=()=>{
  if(over)return;let k=0;while(k<pick.length&&tiles[pick[k]]===word[k])k++;
  if(pts<75){$('#msg').textContent='Poin belum cukup (perlu 75).';return}
  pick.length=k;const j=tiles.findIndex((x,i)=>x===word[k]&&!pick.includes(i));pts-=75;save();$('#msg').textContent='';tap(j)};
+try{mode=localStorage.getItem('anagram-mode')||mode}catch{}
 let pts=300,won=0;try{const p=localStorage.getItem('anagram-pts');if(p!==null)pts=+p;won=+localStorage.getItem('anagram-won')||0}catch{}
 function save(){$('#pts').textContent=pts;try{localStorage.setItem('anagram-pts',pts);localStorage.setItem('anagram-won',won)}catch{}}
 save();
@@ -672,7 +673,7 @@ $('#del').onclick=()=>{if(!over){pick.pop();$('#msg').textContent='';draw()}};
 $('#shuf').onclick=()=>{if(!over){pick=[];mix(tiles);draw()}};
 $('#show').onclick=()=>reveal('Jawabannya: '+word);
 $('#next').onclick=()=>{over=true;next()};
-for(const b of $('#mode').children)b.onclick=()=>{mode=b.dataset.v;if(!over)run();else pilih()};
+for(const b of $('#mode').children)b.onclick=()=>{mode=b.dataset.v;try{localStorage.setItem('anagram-mode',mode)}catch{}clearTimeout(jeda);if(!over)run();else if(mode!=='down')next();else pilih()};
 for(const b of $('#dur').children)b.onclick=()=>{dur=+b.dataset.v;if(!over)run();else pilih()};
 next();
 </script><script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
