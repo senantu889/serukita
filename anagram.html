@@ -41,6 +41,10 @@ button,select{font:700 1rem system-ui;color:#fff;background:#222a55;border:2px s
 <div class="tiles" id="ans"></div><p id="msg" role="status"></p><div class="tiles" id="mix"></div>
 <div class="row"><button id="del">⌫ Hapus</button><button id="shuf">🔀 Acak</button><button id="hint">💡 Huruf (75)</button></div>
 <div class="row"><button id="show">Buka jawaban</button><button id="next" class="big">Soal berikutnya ▶</button></div>
+<h2 style="color:#ffcf33;font-size:1.2rem;margin:18px 0 6px">🏆 Papan Skor</h2>
+<form class="row" id="tambah"><input id="nama" maxlength="18" placeholder="Nama pemenang" aria-label="Nama pemenang" style="flex:3;min-width:0;font:600 1rem system-ui;border-radius:12px;border:2px solid #46549c;background:#fff;color:#16205a;padding:10px"><button class="big">+10</button></form>
+<div id="skor"></div>
+<div class="row"><button id="batal">↩ Batalkan</button><button id="nol">Reset skor</button></div>
 <p><a href="index.html" style="color:#aab4e8;font-weight:700;text-decoration:none">‹ Serukita</a></p>
 </main><script>
 const BANK=`MOLUSKA:Filum hewan bertubuh lunak
@@ -635,7 +639,214 @@ EMU:Burung besar Australia
 KOPERASI:Badan usaha berasas kekeluargaan
 PASPOR:Dokumen perjalanan antarnegara
 WATERLOO:Tempat kekalahan terakhir Napoleon
-KATHAK:Tari klasik India Utara`.split('\n').map(s=>s.split(':'));
+KATHAK:Tari klasik India Utara
+SIKU:Sendi di tengah lengan
+CERPEN:Cerita pendek
+CARAVAGGIO:Maestro gelap terang dari Italia
+FAJAR:Cahaya awal pagi
+BUAYA:Reptil pemangsa di sungai
+ADIK:Saudara yang lebih muda
+BLANGKON:Penutup kepala pria Jawa
+YUPITER:Planet terbesar di tata surya
+AUSTEN:Penulis Pride and Prejudice
+PERIODE:Waktu satu getaran
+PORTRET:Lukisan wajah
+PERSPEKTIF:Teknik memberi kesan jauh dekat
+ANIMASI:Gambar yang digerakkan
+SAINI:Pencipta Gugur Bunga, Ismail
+BOTICELLI:Pelukis Kelahiran Venus
+CUACA:Keadaan udara sesaat
+DIODA:Penyearah arus
+EDISON:Penemu yang mengembangkan lampu pijar
+GALERI:Ruang pajang karya
+TETIKUS:Padanan kata mouse
+MASSA:Jumlah materi benda
+OMBAK:Gerakan air di pantai
+DIALEK:Ragam bahasa daerah
+DEBU:Partikel halus beterbangan
+MALEO:Burung Sulawesi yang mengubur telurnya
+ACCRA:Ibu kota Ghana
+HUMERUS:Tulang lengan atas
+TEMBANG:Nyanyian puisi Jawa
+BAYAM:Sayur kesukaan Popeye
+DOLMEN:Meja batu purba
+STAKATO:Dimainkan pendek terputus
+TIROID:Kelenjar gondok
+PETANI:Orang yang menggarap sawah
+PAMAN:Saudara laki-laki orang tua
+DOYLE:Pencipta Sherlock Holmes
+OTAK:Pusat kendali tubuh
+AMADEUS:Nama tengah Mozart
+KONDUKSI:Perpindahan panas lewat sentuhan
+RITUAL:Tata cara keagamaan
+GAMELAN:Seperangkat alat musik Jawa dan Bali
+BASA:Lawan asam
+MACAPAT:Tembang Jawa bermetrum
+LARUTAN:Campuran homogen cair
+INSTALASI:Seni yang memenuhi ruang
+SARKOFAGUS:Peti batu kubur
+CEZANNE:Pelukis yang dijuluki bapak seni modern
+PINTU:Jalan masuk rumah
+KABUL:Ibu kota Afganistan
+FOTOGRAFI:Seni melukis dengan cahaya
+BOGOR:Kota hujan
+GARUT:Kota dodol
+MUTUALISME:Hubungan yang saling menguntungkan
+MENHIR:Tugu batu tunggal purba
+METANA:Gas rawa
+VOLI:Olahraga dengan smes di atas net
+SUPRATMAN:Pencipta Indonesia Raya
+GARAM:Bumbu asin dari air laut
+KEDAULATAN:Kekuasaan tertinggi
+KUBIS:Nama lain kol
+BABILONIA:Kerajaan dengan Taman Gantung
+SEMEN:Perekat bangunan
+KONFLIK:Pertentangan
+KUBAH:Atap setengah bola
+ARPEGIO:Nada akor dibunyikan berurutan
+PUSAKA:Benda warisan berharga
+PENDOPO:Balai terbuka Jawa
+DALANG:Penggerak wayang
+BANGAU:Burung berkaki panjang di sawah
+ROBOT:Mesin yang bisa bekerja otomatis
+KOROSI:Perkaratan logam
+GAPURA:Pintu gerbang
+MONOKOTIL:Tumbuhan berkeping biji satu
+ELEKTRON:Partikel bermuatan negatif
+SABANA:Padang rumput berpohon jarang
+FASAD:Wajah depan bangunan
+SEKATEN:Perayaan Maulid di Yogyakarta
+SABUN:Pembersih yang berbusa
+PORSELEN:Keramik putih halus
+RIAU:Provinsi beribu kota Pekanbaru
+DOKUMENTER:Film kenyataan
+VIRUS:Hanya berkembang di sel hidup
+BOLA:Bangun tanpa rusuk
+LANSKAP:Lukisan pemandangan
+SELAT:Laut sempit di antara pulau
+GERGAJI:Alat pemotong kayu
+VERNE:Penulis Dua Puluh Ribu Liga
+POLISI:Pengatur lalu lintas
+MUMI:Jasad yang diawetkan
+AMILUM:Zat pati
+KOMPOSISI:Penataan unsur dalam karya
+SINONIM:Persamaan kata
+LIBRETO:Naskah teks opera
+PANAHAN:Olahraga busur
+MERAK:Burung berekor indah
+VAKUOLA:Rongga penyimpan pada sel
+KECAK:Tarian Bali dengan seruan cak
+ARANSEMEN:Penataan ulang lagu
+ABJAD:Deretan huruf
+TWAIN:Penulis Tom Sawyer
+RAKYAT:Warga suatu negara
+PARIBASAN:Peribahasa Jawa
+EVEREST:Puncak tertinggi di dunia
+BERNINI:Pematung barok Roma
+VILI:Jonjot usus
+KUSBINI:Pencipta Bagimu Negeri
+KERATON:Kediaman raja Jawa
+XILEM:Pengangkut air pada tumbuhan
+TESIS:Karya ilmiah magister
+KULINER:Urusan masakan
+ESPERANTO:Bahasa buatan internasional
+VITAMIN:Zat gizi dalam buah
+RUMI:Penyair sufi dari Persia
+BEATLES:Grup legendaris dari Liverpool
+BARISTA:Peracik kopi
+MUNCH:Pelukis Jeritan
+HOKUSAI:Pelukis Ombak Besar Kanagawa
+HAMKA:Penulis Tenggelamnya Kapal Van der Wijck
+KAFKA:Penulis Metamorfosis
+PELOG:Laras gamelan tujuh nada
+SANSKERTA:Bahasa kuno India
+HEMINGWAY:Penulis Lelaki Tua dan Laut
+SULAMAN:Hiasan jahitan benang
+ANGIN:Udara yang bergerak
+LEGATO:Dimainkan bersambung
+KAHLO:Pelukis potret diri asal Meksiko
+VIRGIL:Penyair Aeneid
+PEDAGANG:Orang yang berjualan
+TEMBIKAR:Barang dari tanah liat bakar
+SILUET:Gambar bayangan hitam
+SEPUR:Sebutan Jawa untuk kereta
+TEKSTUR:Sifat permukaan
+KARNIVORA:Hewan pemakan daging
+KOMPOSER:Pencipta musik
+IKLIM:Rata-rata cuaca jangka panjang
+PREMIS:Dasar penalaran
+SOLMISASI:Menyanyi dengan do re mi
+PERKAMEN:Kulit untuk ditulisi
+SKENARIO:Naskah film
+SIOMAY:Kukusan ikan bersaus kacang
+ARSITEKTUR:Seni merancang bangunan
+APOGEUM:Titik terjauh orbit Bulan
+ARTEFAK:Benda buatan manusia purba
+PUPUH:Bentuk tembang Sunda
+POLLOCK:Pelukis tetesan cat
+GASTRONOMI:Seni dan ilmu boga
+GAUDI:Arsitek Sagrada Familia
+GESANG:Pencipta Bengawan Solo
+GRAFITI:Coretan seni di tembok
+AMSTERDAM:Ibu kota Belanda
+SATIRE:Karya bernada sindiran
+IMPROVISASI:Bermain tanpa persiapan
+KAMERA:Alat memotret
+MEGALIT:Batu besar prasejarah
+TUMPU:Titik penahan tuas
+SLENDRO:Laras gamelan lima nada
+MARZUKI:Komponis Halo Halo Bandung, Ismail
+NIYAGA:Penabuh gamelan
+DEFISIT:Kekurangan anggaran
+GORDANG:Gendang besar Mandailing
+AESOP:Pendongeng fabel Yunani
+EPILOG:Bagian penutup cerita
+OLIGARKI:Pemerintahan oleh segelintir orang
+BAKSO:Bola daging berkuah
+RAWA:Lahan basah berlumpur
+RAJUTAN:Hasil kaitan benang
+PEPATAH:Ungkapan berisi nasihat
+ASTEROID:Batuan kecil pengorbit Matahari
+LEUKOSIT:Sel darah putih
+BISON:Sapi liar Amerika Utara
+LINTANG:Garis sejajar khatulistiwa
+FARING:Pangkal tenggorokan
+JENDELA:Lubang angin berdaun kaca
+PROSA:Karangan bebas
+PAPIRUS:Kertas Mesir kuno
+KRESENDO:Makin lama makin keras
+UPACARA:Rangkaian acara resmi
+TOTEM:Tiang lambang suku
+GURITA:Hewan laut berlengan delapan
+SINDEN:Penyanyi wanita pengiring gamelan
+KURATOR:Pengelola pameran seni
+BUDAPEST:Ibu kota Hungaria
+PILAR:Tiang penyangga
+TABUNG:Bangun seperti kaleng
+NERUDA:Penyair Cile peraih Nobel
+ELVIS:Raja rock and roll
+SUBSIDI:Bantuan pemerintah untuk menekan harga
+HIRATA:Penulis Laskar Pelangi
+GAUGUIN:Pelukis yang pindah ke Tahiti
+KALIGRAM:Puisi berbentuk gambar
+MENARA:Bangunan tinggi ramping
+MOSAIK:Gambar dari pecahan kecil
+IQBAL:Penyair dan filsuf Pakistan
+BASHO:Maestro haiku Jepang
+GRADASI:Peralihan warna bertahap
+DHAKA:Ibu kota Bangladesh
+HOMONIM:Kata sama ejaan dan bunyi, beda arti
+MELON:Buah berkulit jaring
+PERMADANI:Karpet indah
+ANALOGI:Persamaan antara dua hal
+VERTEBRA:Ruas tulang belakang
+OTTAWA:Ibu kota Kanada
+CENGKEH:Rempah harum khas Maluku
+DUKU:Buah kecil bulat khas Palembang
+GIBRAN:Penulis Sang Nabi
+GURAME:Ikan tawar favorit restoran Sunda
+SINEMA:Seni film
+ORWELL:Penulis 1984`.split('\n').map(s=>s.split(':'));
 const $=s=>document.querySelector(s);
 let mode='down',dur=45,jeda,lv=1,word,clue,tiles,pick,over,sec,timer,n=0,ac;
 try{lv=Math.min(BANK.length,+localStorage.getItem('anagram-lv')||1)}catch{}
@@ -672,6 +883,14 @@ save();
 $('#del').onclick=()=>{if(!over){pick.pop();$('#msg').textContent='';draw()}};
 $('#shuf').onclick=()=>{if(!over){pick=[];mix(tiles);draw()}};
 $('#show').onclick=()=>reveal('Jawabannya: '+word);
+let skor={},akhir,yakin;try{skor=JSON.parse(localStorage.getItem('anagram-skor')||'{}')}catch{}
+function papan(){try{localStorage.setItem('anagram-skor',JSON.stringify(skor))}catch{}
+ $('#skor').replaceChildren(...Object.entries(skor).sort((a,b)=>b[1]-a[1]).map(([nm,v],i)=>{const b=btn((['🥇','🥈','🥉'][i]||i+1+'.')+' '+nm+' — '+v,()=>beri(nm));b.style.cssText='display:block;width:100%;margin-bottom:6px;text-align:left';return b}))}
+function beri(nm){skor[nm]=(Object.hasOwn(skor,nm)?skor[nm]:0)+10;akhir=nm;papan()}
+$('#tambah').onsubmit=e=>{e.preventDefault();const nm=$('#nama').value.trim();if(!nm)return;beri(Object.keys(skor).find(k=>k.toLowerCase()===nm.toLowerCase())||nm);$('#nama').value='';$('#nama').blur()};
+$('#batal').onclick=()=>{if(!akhir)return;skor[akhir]-=10;if(skor[akhir]<=0)delete skor[akhir];akhir=null;papan()};
+$('#nol').onclick=()=>{if(yakin){skor={};yakin=0;$('#nol').textContent='Reset skor';papan()}else{yakin=1;$('#nol').textContent='Ketuk lagi untuk hapus';setTimeout(()=>{yakin=0;$('#nol').textContent='Reset skor'},3000)}};
+papan();
 $('#next').onclick=()=>{over=true;next()};
 for(const b of $('#mode').children)b.onclick=()=>{mode=b.dataset.v;try{localStorage.setItem('anagram-mode',mode)}catch{}clearTimeout(jeda);if(!over)run();else if(mode!=='down')next();else pilih()};
 for(const b of $('#dur').children)b.onclick=()=>{dur=+b.dataset.v;if(!over)run();else pilih()};
